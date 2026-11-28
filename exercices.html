@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Séries d'exercices corrigés étape par étape en Analyse, Algèbre et Probabilités — MathExcellence." />
+  <meta name="description" content="Séries d'exercices corrigés étape par étape en Analyse, Algèbre, Logique et Probabilités — MathExcellence." />
   <title>Exercices Corrigés — MathExcellence</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -50,17 +50,20 @@
   <!-- Filtres par matière -->
   <div class="max-w-5xl mx-auto px-4 pt-8">
     <div class="flex flex-wrap gap-3 justify-center">
-      <button onclick="filtrerExos('tous', this)" class="filtre-btn px-5 py-2 rounded-full text-sm font-semibold bg-indigo-600 text-white shadow-sm transition">
+      <button type="button" onclick="filtrerExos('tous', this)" class="filtre-btn px-5 py-2 rounded-full text-sm font-semibold bg-indigo-600 text-white shadow-sm transition">
         Tous les exercices
       </button>
-      <button onclick="filtrerExos('analyse', this)" class="filtre-btn px-5 py-2 rounded-full text-sm font-semibold bg-white text-slate-700 border border-slate-300 hover:border-indigo-500 transition">
+      <button type="button" onclick="filtrerExos('analyse', this)" class="filtre-btn px-5 py-2 rounded-full text-sm font-semibold bg-white text-slate-700 border border-slate-300 hover:border-indigo-500 transition">
         Analyse
       </button>
-      <button onclick="filtrerExos('algebre', this)" class="filtre-btn px-5 py-2 rounded-full text-sm font-semibold bg-white text-slate-700 border border-slate-300 hover:border-indigo-500 transition">
+      <button type="button" onclick="filtrerExos('algebre', this)" class="filtre-btn px-5 py-2 rounded-full text-sm font-semibold bg-white text-slate-700 border border-slate-300 hover:border-indigo-500 transition">
         Algèbre
       </button>
-      <button onclick="filtrerExos('probabilites', this)" class="filtre-btn px-5 py-2 rounded-full text-sm font-semibold bg-white text-slate-700 border border-slate-300 hover:border-indigo-500 transition">
+      <button type="button" onclick="filtrerExos('probabilites', this)" class="filtre-btn px-5 py-2 rounded-full text-sm font-semibold bg-white text-slate-700 border border-slate-300 hover:border-indigo-500 transition">
         Probabilités
+      </button>
+      <button type="button" onclick="filtrerExos('logique', this)" class="filtre-btn px-5 py-2 rounded-full text-sm font-semibold bg-white text-slate-700 border border-slate-300 hover:border-indigo-500 transition">
+        Logique
       </button>
     </div>
   </div>
@@ -91,10 +94,10 @@
       </div>
 
       <div class="flex flex-wrap gap-3">
-        <button onclick="toggleBloc('indice-1')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">
+        <button type="button" onclick="toggleBloc('indice-1')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 transition">
           💡 Indice
         </button>
-        <button onclick="toggleBloc('corr-1')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition">
+        <button type="button" onclick="toggleBloc('corr-1')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 transition">
           ✓ Afficher / Masquer la correction
         </button>
       </div>
@@ -133,10 +136,10 @@
       </div>
 
       <div class="flex flex-wrap gap-3">
-        <button onclick="toggleBloc('indice-2')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">
+        <button type="button" onclick="toggleBloc('indice-2')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 transition">
           💡 Indice
         </button>
-        <button onclick="toggleBloc('corr-2')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition">
+        <button type="button" onclick="toggleBloc('corr-2')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 transition">
           ✓ Afficher / Masquer la correction
         </button>
       </div>
@@ -180,10 +183,10 @@
       </div>
 
       <div class="flex flex-wrap gap-3">
-        <button onclick="toggleBloc('indice-3')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">
+        <button type="button" onclick="toggleBloc('indice-3')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 transition">
           💡 Indice
         </button>
-        <button onclick="toggleBloc('corr-3')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition">
+        <button type="button" onclick="toggleBloc('corr-3')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 transition">
           ✓ Afficher / Masquer la correction
         </button>
       </div>
@@ -206,7 +209,8 @@
         </p>
       </div>
     </article>
-<!-- EXERCICE 4 : Algèbre (Arithmétique dans Z) -->
+
+    <!-- EXERCICE 4 : Algèbre (Arithmétique dans Z) -->
     <article data-categorie="algebre" class="exo-card bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div class="flex items-center gap-2">
@@ -227,10 +231,10 @@
       </div>
 
       <div class="flex flex-wrap gap-3">
-        <button onclick="toggleBloc('indice-4')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">
+        <button type="button" onclick="toggleBloc('indice-4')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 transition">
           💡 Indice
         </button>
-        <button onclick="toggleBloc('corr-4')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition">
+        <button type="button" onclick="toggleBloc('corr-4')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 transition">
           ✓ Afficher / Masquer la correction
         </button>
       </div>
@@ -276,10 +280,10 @@
       </div>
 
       <div class="flex flex-wrap gap-3">
-        <button onclick="toggleBloc('indice-5')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">
+        <button type="button" onclick="toggleBloc('indice-5')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 transition">
           💡 Indice
         </button>
-        <button onclick="toggleBloc('corr-5')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition">
+        <button type="button" onclick="toggleBloc('corr-5')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 transition">
           ✓ Afficher / Masquer la correction
         </button>
       </div>
@@ -326,10 +330,10 @@
       </div>
 
       <div class="flex flex-wrap gap-3">
-        <button onclick="toggleBloc('indice-6')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">
+        <button type="button" onclick="toggleBloc('indice-6')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 transition">
           💡 Indice
         </button>
-        <button onclick="toggleBloc('corr-6')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition">
+        <button type="button" onclick="toggleBloc('corr-6')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 transition">
           ✓ Afficher / Masquer la correction
         </button>
       </div>
@@ -356,8 +360,9 @@
         </p>
       </div>
     </article>
-          <!-- EXERCICE LIMITE 1 : 1ère Bac SE/T - Limite à gauche, à droite et asymptote verticale -->
-    <article data-matiere="analyse" class="exo-card bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
+
+    <!-- EXERCICE LIMITE 1 : 1ère Bac SE/T - Limite à gauche, à droite et asymptote verticale -->
+    <article data-categorie="analyse" class="exo-card bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div class="flex items-center gap-2">
           <span class="px-3 py-1 text-xs font-bold rounded-full bg-blue-100 text-blue-700">1ʳᵉ Bac SE / T • Limites</span>
@@ -378,10 +383,10 @@
       </div>
 
       <div class="flex flex-wrap gap-3">
-        <button onclick="toggleExo('ind-lim1')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">
+        <button type="button" onclick="toggleExo('ind-lim1')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 transition">
           💡 Indice
         </button>
-        <button onclick="toggleExo('cor-lim1')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition">
+        <button type="button" onclick="toggleExo('cor-lim1')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 transition">
           ✓ Afficher / Masquer le corrigé
         </button>
       </div>
@@ -403,7 +408,7 @@
     </article>
 
     <!-- EXERCICE LIMITE 2 : 1ère Bac SE/T - Formes indéterminées (factorisation & conjugué) -->
-    <article data-matiere="analyse" class="exo-card bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
+    <article data-categorie="analyse" class="exo-card bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div class="flex items-center gap-2">
           <span class="px-3 py-1 text-xs font-bold rounded-full bg-blue-100 text-blue-700">1ʳᵉ Bac SE / T • Limites</span>
@@ -423,10 +428,10 @@
       </div>
 
       <div class="flex flex-wrap gap-3">
-        <button onclick="toggleExo('ind-lim2')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">
+        <button type="button" onclick="toggleExo('ind-lim2')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 transition">
           💡 Indice
         </button>
-        <button onclick="toggleExo('cor-lim2')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition">
+        <button type="button" onclick="toggleExo('cor-lim2')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 transition">
           ✓ Afficher / Masquer le corrigé
         </button>
       </div>
@@ -448,8 +453,9 @@
         </p>
       </div>
     </article>
-            <!-- EXERCICE DERIVATION 1 : 1ère Bac SE/T - Nombre dérivé, dérivabilité latérale et tangente -->
-    <article data-matiere="analyse" class="exo-card bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
+
+    <!-- EXERCICE DERIVATION 1 : 1ère Bac SE/T - Nombre dérivé, dérivabilité latérale et tangente -->
+    <article data-categorie="analyse" class="exo-card bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div class="flex items-center gap-2">
           <span class="px-3 py-1 text-xs font-bold rounded-full bg-blue-100 text-blue-700">1ʳᵉ Bac SE / T • Dérivation</span>
@@ -468,275 +474,124 @@
       </div>
 
       <div class="flex flex-wrap gap-3">
-        <button onclick="toggleExo('ind-der1')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">
+        <button type="button" onclick="toggleExo('ind-der1')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 transition">
           💡 Indice
         </button>
-        <button onclick="toggleExo('cor-der1')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition">
+        <button type="button" onclick="toggleExo('cor-der1')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 transition">
           ✓ Afficher / Masquer le corrigé
         </button>
       </div>
 
       <div id="ind-der1" class="hidden mt-4 p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-sm text-amber-950">
-        <strong>Indice :</strong> (1) Multipliez le taux d'accroissement $\frac{\sqrt{2x + 1} - 3}{x - 4}$ par l'expression conjuguée $\sqrt{2x + 1} + 3$. (2) Remarquez que $9{,}06 = 2(4{,}03) + 1$, soit $h = 0{,}03$. (3) Exprimez $g(x)$ sans valeur absolue pour $x &lt; 2$ et pour $x &gt; 2$.
+        <strong>Indice :</strong> (1) Multipliez le taux d'accroissement $\frac{\sqrt{2x+1} - 3}{x - 4}$ par la quantité conjuguée $\sqrt{2x+1} + 3$. (2) Utilisez $y = f'(4)(x - 4) + f(4)$ et remarquez que $2(4{,}03) + 1 = 9{,}06$. (3) Séparez les cas $x > 2$ et $x < 2$.
       </div>
 
       <div id="cor-der1" class="hidden mt-4 p-5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 space-y-3">
         <p class="font-bold text-indigo-700">Corrigé détaillé :</p>
-        <p><strong>1. Nombre dérivé en $4$ :</strong> On a $f(4) = \sqrt{9} = 3$. Pour $x \in \left[-\frac{1}{2}, +\infty\right[ \setminus \{4\}$ :
-          $$\frac{f(x) - f(4)}{x - 4} = \frac{\sqrt{2x + 1} - 3}{x - 4} = \frac{(2x + 1) - 9}{(x - 4)(\sqrt{2x + 1} + 3)} = \frac{2(x - 4)}{(x - 4)(\sqrt{2x + 1} + 3)} = \frac{2}{\sqrt{2x + 1} + 3}$$
-          Lorsque $x \to 4$, ce quotient tend vers $\frac{2}{3 + 3} = \frac{1}{3} \in \mathbb{R}$. Donc $f$ est dérivable en $4$ et $f'(4) = \frac{1}{3}$.</p>
-        <p><strong>2. Tangente et approximation affine :</strong>
-          $$(T) : y = f'(4)(x - 4) + f(4) = \frac{1}{3}(x - 4) + 3 \iff y = \frac{1}{3}x + \frac{5}{3}$$
-          Pour $h = 0{,}03$, $\sqrt{9{,}06} = f(4 + 0{,}03) \approx f(4) + 0{,}03 \times f'(4) = 3 + 0{,}03 \times \frac{1}{3} = 3{,}01$.</p>
-        <p><strong>3. Dérivabilité de $g$ en $2$ :</strong> On a $g(2) = 2$.
-          <br>• Pour $x &lt; 2$ : $g(x) = -(x - 2) + x = 2$, donc $\lim_{x \to 2^-} \frac{g(x) - g(2)}{x - 2} = \lim_{x \to 2^-} \frac{2 - 2}{x - 2} = 0$, soit $g'_g(2) = 0$.
-          <br>• Pour $x &gt; 2$ : $g(x) = (x - 2) + x = 2x - 2$, donc $\lim_{x \to 2^+} \frac{g(x) - g(2)}{x - 2} = \lim_{x \to 2^+} \frac{2x - 4}{x - 2} = 2$, soit $g'_d(2) = 2$.
-          <br>Comme $g'_g(2) \neq g'_d(2)$, la fonction $g$ <strong>n'est pas dérivable en $2$</strong> (la courbe $(\mathcal{C}_g)$ admet un point anguleux en $x = 2$).</p>
+        <p><strong>1. Dérivabilité en $4$ :</strong> On a $f(4) = \sqrt{9} = 3$. Pour $x \ge -\frac{1}{2}$ et $x \neq 4$ :
+          $$\frac{f(x) - f(4)}{x - 4} = \frac{\sqrt{2x+1} - 3}{x - 4} = \frac{(2x + 1) - 9}{(x - 4)(\sqrt{2x+1} + 3)} = \frac{2(x - 4)}{(x - 4)(\sqrt{2x+1} + 3)} = \frac{2}{\sqrt{2x+1} + 3}$$
+          Lorsque $x \to 4$, $\frac{2}{\sqrt{2x+1} + 3} \to \frac{2}{3 + 3} = \frac{1}{3}$ (fini). Donc $f$ est dérivable en $4$ et $f'(4) = \frac{1}{3}$.</p>
+        <p><strong>2. Tangente et approximation affine :</strong> L'équation réduite de $(T)$ est :
+          $$y = f'(4)(x - 4) + f(4) = \frac{1}{3}(x - 4) + 3 = \frac{1}{3}x + \frac{5}{3}$$
+          Pour $x = 4 + 0{,}03 = 4{,}03$, on a $2x + 1 = 9{,}06$, d'où :
+          $$\sqrt{9{,}06} \approx f(4) + 0{,}03 \times f'(4) = 3 + 0{,}03 \times \frac{1}{3} = 3{,}01$$
+        </p>
+        <p><strong>3. Dérivabilité latérale de $g$ en $2$ :</strong> On a $g(2) = 2$.
+          <br>• Pour $x > 2$, $g(x) = (x - 2) + x = 2x - 2$, donc $\lim_{x \to 2^+} \frac{g(x) - g(2)}{x - 2} = \lim_{x \to 2^+} \frac{2(x - 2)}{x - 2} = 2$ ($g_d'(2) = 2$).
+          <br>• Pour $x < 2$, $g(x) = -(x - 2) + x = 2$, donc $\lim_{x \to 2^-} \frac{g(x) - g(2)}{x - 2} = \lim_{x \to 2^-} \frac{0}{x - 2} = 0$ ($g_g'(2) = 0$).
+          <br>Comme $g_g'(2) \neq g_d'(2)$, la fonction $g$ <strong>n'est pas dérivable</strong> en $2$ (point anguleux).</p>
       </div>
     </article>
 
-    <!-- EXERCICE DERIVATION 2 : 1ère Bac SE/T - Calcul de dérivées, variations et extremums -->
-    <article data-matiere="analyse" class="exo-card bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
+    <!-- DERNIER EXERCICE : Logique mathématique (Intuition, Contraposée & Absurde) -->
+    <article data-categorie="logique" class="exo-card bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div class="flex items-center gap-2">
-          <span class="px-3 py-1 text-xs font-bold rounded-full bg-blue-100 text-blue-700">1ʳᵉ Bac SE / T • Dérivation</span>
-          <span class="px-3 py-1 text-xs font-semibold rounded-full bg-amber-100 text-amber-800">Niveau : Approfondi</span>
+          <span class="px-3 py-1 text-xs font-bold rounded-full bg-amber-100 text-amber-800">1ʳᵉ Bac SE / T • Logique</span>
+          <span class="px-3 py-1 text-xs font-semibold rounded-full bg-slate-100 text-slate-700">Niveau : Intuition & Raisonnement</span>
         </div>
-        <span class="text-xs text-slate-400">Exercice Dérivation #02</span>
+        <span class="text-xs text-slate-400">Exercice Logique #Final</span>
       </div>
 
-      <h2 class="text-xl font-bold text-slate-900 mb-3">Calcul de fonction dérivée, étude de variations et extremums</h2>
+      <h2 class="text-xl font-bold text-slate-900 mb-3">Développer l'intuition logique : contre-exemple, contraposée et absurde</h2>
       <div class="text-slate-700 text-sm md:text-base space-y-2 mb-6">
-        <p>Soit <span class="font-semibold">$f$</span> la fonction définie sur <span class="font-semibold">$D_f = \mathbb{R} \setminus \{1\}$</span> par :</p>
-        <p class="text-center">$$f(x) = \frac{x^2 - 3x + 6}{x - 1}$$</p>
         <ol class="list-decimal pl-5 space-y-1">
-          <li>Calculer les limites de <span class="font-semibold">$f$</span> aux bornes de <span class="font-semibold">$D_f$</span> (<span class="font-semibold">$-\infty$</span>, <span class="font-semibold">$1^-$</span>, <span class="font-semibold">$1^+$</span> et <span class="font-semibold">$+\infty$</span>).</li>
-          <li>Montrer que pour tout <span class="font-semibold">$x \in \mathbb{R} \setminus \{1\}$</span> :
-            $$f'(x) = \frac{(x + 1)(x - 3)}{(x - 1)^2}$$
-          </li>
-          <li>Étudier le signe de <span class="font-semibold">$f'(x)$</span>, dresser le tableau de variations de <span class="font-semibold">$f$</span> et préciser ses extremums locaux.</li>
+          <li><strong>Intuition &amp; quantificateurs :</strong> Dire si les propositions suivantes sont vraies ou fausses (justifier avec un contre-exemple si fausse) :
+            <br>$P_1 : (\forall x \in \mathbb{R}) : \sqrt{x^2} = x$ ; $\quad P_2 : (\exists x \in ]0, 1[) : x^2 &gt; x$.</li>
+          <li><strong>Contraposée :</strong> Soit $n \in \mathbb{Z}$. Montrer par contraposée que si $n^2$ est pair, alors $n$ est pair.</li>
+          <li><strong>Raisonnement par l'absurde :</strong> Montrer qu'il n'existe aucun couple d'entiers relatifs $(x, y)$ tel que $x^2 - y^2 = 2$.</li>
         </ol>
       </div>
 
       <div class="flex flex-wrap gap-3">
-        <button onclick="toggleExo('ind-der2')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">
+        <button type="button" onclick="toggleBloc('indice-log-final')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 transition">
           💡 Indice
         </button>
-        <button onclick="toggleExo('cor-der2')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition">
-          ✓ Afficher / Masquer le corrigé
+        <button type="button" onclick="toggleBloc('corr-log-final')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 transition">
+          ✓ Afficher / Masquer la correction
         </button>
       </div>
 
-      <div id="ind-der2" class="hidden mt-4 p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-sm text-amber-950">
-        <strong>Indice :</strong> Appliquez $\left(\frac{u}{v}\right)' = \frac{u'v - uv'}{v^2}$ avec $u(x) = x^2 - 3x + 6$ et $v(x) = x - 1$, développez le numérateur pour obtenir $x^2 - 2x - 3$, puis factorisez.
+      <div id="indice-log-final" class="hidden mt-4 p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-sm text-amber-950">
+        <strong>Indice :</strong> (1) Testez un nombre négatif pour $P_1$ et comparez $x^2$ à $x$ sur $]0, 1[$ pour $P_2$. (2) Écrivez la négation d'un entier impair ($2k + 1$). (3) Factorisez $x^2 - y^2 = (x - y)(x + y) = 2$ et comparez la parité des deux facteurs.
       </div>
 
-      <div id="cor-der2" class="hidden mt-4 p-5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 space-y-3">
-        <p class="font-bold text-indigo-700">Corrigé détaillé :</p>
-        <p><strong>1. Limites aux bornes de $D_f$ :</strong>
-          <br>• $\lim_{x \to -\infty} f(x) = \lim_{x \to -\infty} \frac{x^2}{x} = \lim_{x \to -\infty} x = -\infty$ et $\lim_{x \to +\infty} f(x) = +\infty$.
-          <br>• En $1$, $\lim_{x \to 1} (x^2 - 3x + 6) = 4 &gt; 0$ ; comme $\lim_{x \to 1^-} (x - 1) = 0^-$ et $\lim_{x \to 1^+} (x - 1) = 0^+$, on obtient $\lim_{x \to 1^-} f(x) = -\infty$ et $\lim_{x \to 1^+} f(x) = +\infty$.</p>
-        <p><strong>2. Calcul de $f'(x)$ :</strong> $f$ est dérivable sur $\mathbb{R} \setminus \{1\}$ comme quotient de fonctions dérivables dont le dénominateur ne s'annule pas :
-          $$f'(x) = \frac{(2x - 3)(x - 1) - (x^2 - 3x + 6)(1)}{(x - 1)^2} = \frac{2x^2 - 5x + 3 - x^2 + 3x - 6}{(x - 1)^2} = \frac{x^2 - 2x - 3}{(x - 1)^2}$$
-          Or $(x + 1)(x - 3) = x^2 - 3x + x - 3 = x^2 - 2x - 3$, d'où $f'(x) = \frac{(x + 1)(x - 3)}{(x - 1)^2}$.</p>
-        <p><strong>3. Signe de $f'(x)$, variations et extremums :</strong> Pour tout $x \neq 1$, $(x - 1)^2 &gt; 0$, donc $f'(x)$ a le signe du trinôme $(x + 1)(x - 3)$ :
-          <br>• $f'(x) &gt; 0$ sur $]-\infty, -1[$ et sur $]3, +\infty[$ : $f$ est <strong>strictement croissante</strong> sur $]-\infty, -1]$ et sur $[3, +\infty[$.
-          <br>• $f'(x) &lt; 0$ sur $]-1, 1[$ et sur $]1, 3[$ : $f$ est <strong>strictement décroissante</strong> sur $[-1, 1[$ et sur $]1, 3]$.
-          <br>• <strong>Extremums locaux :</strong> $f$ admet un <strong>maximum local</strong> en $x = -1$ égal à $f(-1) = \frac{1 + 3 + 6}{-2} = -5$, et un <strong>minimum local</strong> en $x = 3$ égal à $f(3) = \frac{9 - 9 + 6}{2} = 3$.</p>
+      <div id="corr-log-final" class="hidden mt-4 p-5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 space-y-3">
+        <p class="font-bold text-indigo-700">Correction détaillée :</p>
+        <p><strong>1. Valeurs de vérité :</strong>
+          <br>• $P_1$ est <strong>fausse</strong> : pour $x = -3$, $\sqrt{(-3)^2} = 3 \neq -3$.
+          <br>• $P_2$ est <strong>fausse</strong> : si $0 &lt; x &lt; 1$, en multipliant $x &lt; 1$ par $x &gt; 0$, on a $x^2 &lt; x$.</p>
+        <p><strong>2. Par contraposée :</strong> La contraposée est : « Si $n$ est impair, alors $n^2$ est impair ». Si $n = 2k + 1$ ($k \in \mathbb{Z}$), alors $n^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1$, qui est impair. L'implication initiale est donc vraie.</p>
+        <p><strong>3. Par l'absurde :</strong> Supposons qu'il existe $(x, y) \in \mathbb{Z}^2$ tel que $(x - y)(x + y) = 2$. Comme $(x + y) - (x - y) = 2y$ est pair, $x - y$ et $x + y$ ont la même parité : leur produit est soit multiple de $4$, soit impair, donc jamais égal à $2$. Contradiction : aucun tel couple n'existe.</p>
       </div>
     </article>
-            <!-- EXERCICES CORRIGÉS 1BSET : Notions de logique mathématique (Intuition & Rigueur) -->
-    <section data-theme="logique" class="exercice-section bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8 space-y-6">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
-        <div>
-          <span class="px-3 py-1 text-xs font-bold rounded-full bg-emerald-100 text-emerald-700">1ʳᵉ Bac SE / T • Exercices Approfondis</span>
-          <h2 class="text-xl font-bold text-slate-900 mt-2">Logique mathématique — Développer l'intuition et la rigueur</h2>
-        </div>
-        <span class="text-xs text-slate-400">4 exercices progressifs</span>
-      </div>
 
-      <!-- Exercice 1 -->
-      <div class="space-y-3 border-b border-slate-100 pb-6">
-        <h3 class="font-bold text-slate-900 text-base md:text-lg">Exercice 1 : Tester l'intuition et trouver le bon contre-exemple</h3>
-        <p class="text-sm md:text-base text-slate-700">
-          Les propositions suivantes sont-elles vraies ou fausses ? Lorsqu'une proposition est fausse, justifier à l'aide d'un contre-exemple précis ; lorsqu'elle est vraie, donner une démonstration courte :
-        </p>
-        <ol class="list-[lower-alpha] pl-6 space-y-1.5 text-sm md:text-base text-slate-700">
-          <li>$P_1 : (\forall x \in \mathbb{R}) : \sqrt{x^2} = x$</li>
-          <li>$P_2 : (\forall (a,b) \in \mathbb{R}^2) : (a + b)^2 \ge 4ab$</li>
-          <li>$P_3 : (\exists x \in ]0, 1[) : x^2 &gt; x$</li>
-          <li>$P_4 : (\forall n \in \mathbb{N}) : n^2 + n + 41 \text{ est un nombre premier}$</li>
-        </ol>
-
-        <div class="flex flex-wrap gap-3 pt-2">
-          <button type="button" onclick="window.toggleBloc('indice-ex-log-1')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs sm:text-sm font-semibold hover:bg-amber-100 transition">
-            Indice
-          </button>
-          <button type="button" onclick="window.toggleBloc('corrige-ex-log-1')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs sm:text-sm font-semibold hover:bg-emerald-800 transition">
-            Afficher / Masquer la proposition de corrigé
-          </button>
-        </div>
-
-        <div id="indice-ex-log-1" class="hidden p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 text-xs md:text-sm text-amber-950">
-          Réflexe d'intuition : pour $\sqrt{x^2}$, pensez aux nombres négatifs. Pour $(a+b)^2 - 4ab$, développez pour voir apparaître un carré. Pour $n^2 + n + 41$, testez des valeurs simples comme $n = 0, 1, 2$, puis cherchez quand $41$ divise l'expression.
-        </div>
-
-        <div id="corrige-ex-log-1" class="hidden p-4 rounded-xl bg-emerald-50/80 border border-emerald-200 text-xs md:text-sm text-emerald-950 space-y-2">
-          <p><strong>a) $P_1$ est fausse :</strong> Pour tout $x \in \mathbb{R}$, $\sqrt{x^2} = |x|$. Par exemple, pour $x = -3$, $\sqrt{(-3)^2} = 3 \neq -3$.</p>
-          <p><strong>b) $P_2$ est vraie :</strong> Pour tous $a, b \in \mathbb{R}$, $(a+b)^2 - 4ab = a^2 + 2ab + b^2 - 4ab = (a-b)^2 \ge 0$, donc $(a+b)^2 \ge 4ab$.</p>
-          <p><strong>c) $P_3$ est fausse :</strong> Si $0 &lt; x &lt; 1$, en multipliant l'inégalité $x &lt; 1$ par $x &gt; 0$, on obtient $x^2 &lt; x$. Aucun réel de $]0, 1[$ ne vérifie $x^2 &gt; x$.</p>
-          <p><strong>d) $P_4$ est fausse :</strong> Même si $n = 0 \to 41$ (premier) et $n = 1 \to 43$ (premier), pour $n = 40$ on a $40^2 + 40 + 41 = 40(40+1) + 41 = 41 \times 41 = 41^2$, qui n'est pas premier. (Ou dès $n = 41$ : $41^2 + 41 + 41 = 41 \times 43$.)</p>
-        </div>
-      </div>
-
-      <!-- Exercice 2 -->
-      <div class="space-y-3 border-b border-slate-100 pb-6">
-        <h3 class="font-bold text-slate-900 text-base md:text-lg">Exercice 2 : Changer de point de vue avec la contraposée</h3>
-        <p class="text-sm md:text-base text-slate-700">
-          Soient $x$ et $y$ deux nombres réels. Démontrer par <strong>contraposée</strong> chacune des implications suivantes :
-        </p>
-        <ol class="list-[lower-alpha] pl-6 space-y-1.5 text-sm md:text-base text-slate-700">
-          <li>Si $x \neq y$, alors $(x - 1)(y + 1) \neq (y - 1)(x + 1)$ (en supposant $y - x \neq 0$, préciser les cas utiles).</li>
-          <li>Si $x^2 + y^2 \neq 0$, alors $(x, y) \neq (0, 0)$.</li>
-          <li>Soit $n \in \mathbb{Z}$. Si $n^2$ est divisible par $3$, alors $n$ est divisible par $3$.</li>
-        </ol>
-
-        <div class="flex flex-wrap gap-3 pt-2">
-          <button type="button" onclick="window.toggleBloc('indice-ex-log-2')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs sm:text-sm font-semibold hover:bg-amber-100 transition">
-            Indice
-          </button>
-          <button type="button" onclick="window.toggleBloc('corrige-ex-log-2')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs sm:text-sm font-semibold hover:bg-emerald-800 transition">
-            Afficher / Masquer la proposition de corrigé
-          </button>
-        </div>
-
-        <div id="indice-ex-log-2" class="hidden p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 text-xs md:text-sm text-amber-950">
-          Règle d'or : la contraposée de « $A \Rightarrow B$ » est « $\text{non}(B) \Rightarrow \text{non}(A)$ ». Partir d'une égalité est souvent beaucoup plus simple que partir d'une inégalité ou d'une différence.
-        </div>
-
-        <div id="corrige-ex-log-2" class="hidden p-4 rounded-xl bg-emerald-50/80 border border-emerald-200 text-xs md:text-sm text-emerald-950 space-y-2">
-          <p><strong>a)</strong> La contraposée est : « Si $(x - 1)(y + 1) = (y - 1)(x + 1)$, alors $x = y$ ».<br>
-          Développons : $xy + x - y - 1 = xy + y - x - 1 \iff 2x = 2y \iff x = y$. L'implication initiale est donc vraie.</p>
-          <p><strong>b)</strong> La contraposée est : « Si $(x, y) = (0, 0)$, alors $x^2 + y^2 = 0$ ».<br>
-          Si $x = 0$ et $y = 0$, alors $x^2 + y^2 = 0^2 + 0^2 = 0$. C'est immédiat et vrai.</p>
-          <p><strong>c)</strong> La contraposée est : « Si $n$ n'est pas divisible par $3$, alors $n^2$ n'est pas divisible par $3$ ».<br>
-          Si $3$ ne divise pas $n$, alors le reste de la division euclidienne de $n$ par $3$ est $1$ ou $2$ : $n = 3k + 1$ ou $n = 3k + 2$ ($k \in \mathbb{Z}$).<br>
-          - Si $n = 3k + 1$, $n^2 = 9k^2 + 6k + 1 = 3(3k^2 + 2k) + 1$ (reste $1$).<br>
-          - Si $n = 3k + 2$, $n^2 = 9k^2 + 12k + 4 = 3(3k^2 + 4k + 1) + 1$ (reste $1$).<br>
-          Dans les deux cas, $3$ ne divise pas $n^2$.</p>
-        </div>
-      </div>
-
-      <!-- Exercice 3 -->
-      <div class="space-y-3 border-b border-slate-100 pb-6">
-        <h3 class="font-bold text-slate-900 text-base md:text-lg">Exercice 3 : Disjonction des cas</h3>
-        <p class="text-sm md:text-base text-slate-700">
-          Résoudre dans $\mathbb{R}$, en utilisant un raisonnement par disjonction des cas, l'équation suivante :
-          $$|2x - 1| + |x + 3| = 6$$
-        </p>
-
-        <div class="flex flex-wrap gap-3 pt-2">
-          <button type="button" onclick="window.toggleBloc('indice-ex-log-3')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs sm:text-sm font-semibold hover:bg-amber-100 transition">
-            Indice
-          </button>
-          <button type="button" onclick="window.toggleBloc('corrige-ex-log-3')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs sm:text-sm font-semibold hover:bg-emerald-800 transition">
-            Afficher / Masquer la proposition de corrigé
-          </button>
-        </div>
-
-        <div id="indice-ex-log-3" class="hidden p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 text-xs md:text-sm text-amber-950">
-          Repérez les valeurs qui annulent l'intérieur des valeurs absolues : $2x - 1 = 0 \iff x = \frac{1}{2}$ et $x + 3 = 0 \iff x = -3$. Elles découpent $\mathbb{R}$ en $3$ intervalles : $]-\infty, -3]$, $[-3, \frac{1}{2}]$ et $[\frac{1}{2}, +\infty[$. À la fin, vérifiez toujours que la solution trouvée appartient bien à l'intervalle étudié !
-        </div>
-
-        <div id="corrige-ex-log-3" class="hidden p-4 rounded-xl bg-emerald-50/80 border border-emerald-200 text-xs md:text-sm text-emerald-950 space-y-2">
-          <p>Les points critiques sont $x = -3$ et $x = \frac{1}{2}$.</p>
-          <p><strong>Cas 1 : $x \in ]-\infty, -3]$.</strong> Alors $2x - 1 &lt; 0$ et $x + 3 \le 0$, donc $|2x - 1| = 1 - 2x$ et $|x + 3| = -x - 3$.<br>
-          L'équation devient : $(1 - 2x) + (-x - 3) = 6 \iff -3x - 2 = 6 \iff -3x = 8 \iff x = -\frac{8}{3}$.<br>
-          Or $-\frac{8}{3} \approx -2,67 \notin ]-\infty, -3]$. Pas de solution dans ce cas.</p>
-          <p><strong>Cas 2 : $x \in \left[-3, \frac{1}{2}\right]$.</strong> Alors $2x - 1 \le 0$ et $x + 3 \ge 0$, donc $|2x - 1| = 1 - 2x$ et $|x + 3| = x + 3$.<br>
-          L'équation devient : $(1 - 2x) + (x + 3) = 6 \iff -x + 4 = 6 \iff x = -2$.<br>
-          Or $-2 \in \left[-3, \frac{1}{2}\right]$. C'est donc une solution valide.</p>
-          <p><strong>Cas 3 : $x \in \left[\frac{1}{2}, +\infty\right[$.</strong> Alors $2x - 1 \ge 0$ et $x + 3 &gt; 0$, donc $|2x - 1| = 2x - 1$ et $|x + 3| = x + 3$.<br>
-          L'équation devient : $(2x - 1) + (x + 3) = 6 \iff 3x + 2 = 6 \iff 3x = 4 \iff x = \frac{4}{3}$.<br>
-          Or $\frac{4}{3} \in \left[\frac{1}{2}, +\infty\right[$. C'est aussi une solution valide.</p>
-          <p><strong>Conclusion :</strong> L'ensemble des solutions est $S = \left\{-2 \,;\, \frac{4}{3}\right\}$.</p>
-        </div>
-      </div>
-
-      <!-- Exercice 4 -->
-      <div class="space-y-3">
-        <h3 class="font-bold text-slate-900 text-base md:text-lg">Exercice 4 : Raisonnement par l'absurde et parité</h3>
-        <p class="text-sm md:text-base text-slate-700">
-          Montrer par l'<strong>absurde</strong> qu'il n'existe aucun couple d'entiers relatifs $(x, y)$ vérifiant :
-          $$x^2 - y^2 = 2$$
-        </p>
-
-        <div class="flex flex-wrap gap-3 pt-2">
-          <button type="button" onclick="window.toggleBloc('indice-ex-log-4')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs sm:text-sm font-semibold hover:bg-amber-100 transition">
-            Indice
-          </button>
-          <button type="button" onclick="window.toggleBloc('corrige-ex-log-4')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs sm:text-sm font-semibold hover:bg-emerald-800 transition">
-            Afficher / Masquer la proposition de corrigé
-          </button>
-        </div>
-
-        <div id="indice-ex-log-4" class="hidden p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 text-xs md:text-sm text-amber-950">
-          Factorisez $x^2 - y^2 = (x - y)(x + y) = 2$ dans $\mathbb{Z}$ et comparez la parité des deux entiers $(x - y)$ et $(x + y)$ en calculant leur différence $(x + y) - (x - y) = 2y$.
-        </div>
-
-        <div id="corrige-ex-log-4" class="hidden p-4 rounded-xl bg-emerald-50/80 border border-emerald-200 text-xs md:text-sm text-emerald-950 space-y-2">
-          <p>Supposons par l'absurde qu'il existe $(x, y) \in \mathbb{Z}^2$ tel que $x^2 - y^2 = 2$, c'est-à-dire $(x - y)(x + y) = 2$.</p>
-          <p>Remarquons que $(x + y) - (x - y) = 2y$ est un entier pair. Par conséquent, les deux entiers $(x - y)$ et $(x + y)$ ont nécessairement la <strong>même parité</strong> :</p>
-          <p>- Si $(x - y)$ et $(x + y)$ sont tous deux pairs, leur produit est divisible par $4$, donc ne peut pas valoir $2$.<br>
-          - Si $(x - y)$ et $(x + y)$ sont tous deux impairs, leur produit est impair, donc ne peut pas valoir $2$.</p>
-          <p>Dans les deux cas, on aboutit à une contradiction. Il n'existe donc aucun couple $(x, y) \in \mathbb{Z}^2$ vérifiant $x^2 - y^2 = 2$.</p>
-        </div>
-      </div>
-    </section>
   </main>
 
-  <!-- Pied de page -->
-  <footer class="border-t border-slate-200 bg-white py-8 px-4 text-center text-sm text-slate-500">
-    <p>© 2026 <strong>MathExcellence</strong> — Plateforme de Cours, Résumés & Exercices Corrigés de Mathématiques.</p>
-  </footer>
-
-  <!-- Scripts interactifs -->
   <script>
-    function toggleBloc(id) {
-      const el = document.getElementById(id);
-      el.classList.toggle('hidden');
-    }
+    window.toggleBloc = function(id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      var hidden = el.classList.contains("hidden") || window.getComputedStyle(el).display === "none";
+      if (hidden) {
+        el.classList.remove("hidden");
+        el.style.display = "block";
+        if (window.MathJax && MathJax.typesetPromise) {
+          MathJax.typesetPromise([el]).catch(function() {});
+        }
+      } else {
+        el.classList.add("hidden");
+        el.style.display = "none";
+      }
+    };
 
-    function filtrerExos(categorie, boutonActif) {
-      const cartes = document.querySelectorAll('.exo-card');
-      const boutons = document.querySelectorAll('.filtre-btn');
+    window.toggleExo = window.toggleBloc;
 
-      boutons.forEach(btn => {
-        btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
-        btn.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-300');
-      });
-
-      boutonActif.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-300');
-      boutonActif.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
-
-      cartes.forEach(carte => {
-        if (categorie === 'tous' || carte.dataset.categorie === categorie) {
-          carte.classList.remove('hidden');
+    window.filtrerExos = function(categorie, btn) {
+      var cartes = document.querySelectorAll(".exo-card");
+      cartes.forEach(function(carte) {
+        var cat = carte.getAttribute("data-categorie");
+        if (categorie === "tous" || cat === categorie) {
+          carte.classList.remove("hidden");
+          carte.style.display = "";
         } else {
-          carte.classList.add('hidden');
+          carte.classList.add("hidden");
+          carte.style.display = "none";
         }
       });
-    }
+
+      var boutons = document.querySelectorAll(".filtre-btn");
+      boutons.forEach(function(b) {
+        b.classList.remove("bg-indigo-600", "text-white", "shadow-sm");
+        b.classList.add("bg-white", "text-slate-700", "border", "border-slate-300");
+      });
+
+      if (btn) {
+        btn.classList.remove("bg-white", "text-slate-700", "border", "border-slate-300");
+        btn.classList.add("bg-indigo-600", "text-white", "shadow-sm");
+      }
+    };
   </script>
-            <script>
-function toggleExo(id) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  el.classList.toggle("hidden");
-  if (window.MathJax && MathJax.typesetPromise) {
-    MathJax.typesetPromise([el]).catch(() => {});
-  }
-}
-</script>
 </body>
 </html>
+
