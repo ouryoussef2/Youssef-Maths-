@@ -420,16 +420,16 @@
           <li>$P_3 : (\forall n \in \mathbb{N}) : n^2 - n \text{ est pair}$</li>
           <li>$P_4 : (\forall x \in \mathbb{Q}^+) : \sqrt{x} \notin \mathbb{Q}$</li>
         </ol>
-
         <div class="flex flex-wrap gap-3 pt-2">
-          <button type="button" onclick="toggleBloc('indice-dl-log-1')" class="px-3.5 py-1.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold hover:bg-amber-100 transition">
-            Indice
+          <button type="button" onclick="window.toggleBloc('indice-dl-log-1')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs sm:text-sm font-semibold hover:bg-amber-100 transition">
+    Indice
           </button>
-          <button type="button" onclick="toggleBloc('corrige-dl-log-1')" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 transition">
-            Afficher / Masquer le corrigé
+          <button type="button" onclick="window.toggleBloc('corrige-dl-log-1')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs sm:text-sm font-semibold hover:bg-emerald-800 transition">
+    Afficher / Masquer la proposition de corrigé
           </button>
         </div>
 
+        
         <div id="indice-dl-log-1" class="hidden p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 text-xs md:text-sm text-amber-950">
           Pour $P_2$, factorisez $x^2 - 5x + 6$. Pour $P_3$, remarquez que $n^2 - n = n(n - 1)$ est le produit de deux entiers consécutifs. Pour $P_4$, cherchez un carré parfait.
         </div>
@@ -453,16 +453,16 @@
           <li>Soit $n \in \mathbb{Z}$. Montrer par <strong>contraposée</strong> que si $n^2$ est impair, alors $n$ est impair.</li>
           <li>Montrer par l'<strong>absurde</strong> que $\sqrt{3} \notin \mathbb{Q}$.</li>
         </ol>
-
         <div class="flex flex-wrap gap-3 pt-2">
-          <button type="button" onclick="toggleBloc('indice-dl-log-2')" class="px-3.5 py-1.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold hover:bg-amber-100 transition">
-            Indice
+          <button type="button" onclick="window.toggleBloc('indice-dl-log-1')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs sm:text-sm font-semibold hover:bg-amber-100 transition">
+    Indice
           </button>
-          <button type="button" onclick="toggleBloc('corrige-dl-log-2')" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 transition">
-            Afficher / Masquer le corrigé
+          <button type="button" onclick="window.toggleBloc('corrige-dl-log-1')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs sm:text-sm font-semibold hover:bg-emerald-800 transition">
+    Afficher / Masquer la proposition de corrigé
           </button>
         </div>
 
+       
         <div id="indice-dl-log-2" class="hidden p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 text-xs md:text-sm text-amber-950">
           La contraposée de « $n^2 \text{ impair} \Rightarrow n \text{ impair}$ » est « $n \text{ pair} \Rightarrow n^2 \text{ pair}$ ». Pour $\sqrt{3}$, posez $\sqrt{3} = \frac{p}{q}$ avec $p \in \mathbb{Z}$, $q \in \mathbb{N}^*$ premiers entre eux.
         </div>
