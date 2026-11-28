@@ -545,6 +545,154 @@
           <br>• <strong>Extremums locaux :</strong> $f$ admet un <strong>maximum local</strong> en $x = -1$ égal à $f(-1) = \frac{1 + 3 + 6}{-2} = -5$, et un <strong>minimum local</strong> en $x = 3$ égal à $f(3) = \frac{9 - 9 + 6}{2} = 3$.</p>
       </div>
     </article>
+            <!-- EXERCICES CORRIGÉS 1BSET : Notions de logique mathématique (Intuition & Rigueur) -->
+    <section data-theme="logique" class="exercice-section bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+        <div>
+          <span class="px-3 py-1 text-xs font-bold rounded-full bg-emerald-100 text-emerald-700">1ʳᵉ Bac SE / T • Exercices Approfondis</span>
+          <h2 class="text-xl font-bold text-slate-900 mt-2">Logique mathématique — Développer l'intuition et la rigueur</h2>
+        </div>
+        <span class="text-xs text-slate-400">4 exercices progressifs</span>
+      </div>
+
+      <!-- Exercice 1 -->
+      <div class="space-y-3 border-b border-slate-100 pb-6">
+        <h3 class="font-bold text-slate-900 text-base md:text-lg">Exercice 1 : Tester l'intuition et trouver le bon contre-exemple</h3>
+        <p class="text-sm md:text-base text-slate-700">
+          Les propositions suivantes sont-elles vraies ou fausses ? Lorsqu'une proposition est fausse, justifier à l'aide d'un contre-exemple précis ; lorsqu'elle est vraie, donner une démonstration courte :
+        </p>
+        <ol class="list-[lower-alpha] pl-6 space-y-1.5 text-sm md:text-base text-slate-700">
+          <li>$P_1 : (\forall x \in \mathbb{R}) : \sqrt{x^2} = x$</li>
+          <li>$P_2 : (\forall (a,b) \in \mathbb{R}^2) : (a + b)^2 \ge 4ab$</li>
+          <li>$P_3 : (\exists x \in ]0, 1[) : x^2 &gt; x$</li>
+          <li>$P_4 : (\forall n \in \mathbb{N}) : n^2 + n + 41 \text{ est un nombre premier}$</li>
+        </ol>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <button type="button" onclick="window.toggleBloc('indice-ex-log-1')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs sm:text-sm font-semibold hover:bg-amber-100 transition">
+            Indice
+          </button>
+          <button type="button" onclick="window.toggleBloc('corrige-ex-log-1')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs sm:text-sm font-semibold hover:bg-emerald-800 transition">
+            Afficher / Masquer la proposition de corrigé
+          </button>
+        </div>
+
+        <div id="indice-ex-log-1" class="hidden p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 text-xs md:text-sm text-amber-950">
+          Réflexe d'intuition : pour $\sqrt{x^2}$, pensez aux nombres négatifs. Pour $(a+b)^2 - 4ab$, développez pour voir apparaître un carré. Pour $n^2 + n + 41$, testez des valeurs simples comme $n = 0, 1, 2$, puis cherchez quand $41$ divise l'expression.
+        </div>
+
+        <div id="corrige-ex-log-1" class="hidden p-4 rounded-xl bg-emerald-50/80 border border-emerald-200 text-xs md:text-sm text-emerald-950 space-y-2">
+          <p><strong>a) $P_1$ est fausse :</strong> Pour tout $x \in \mathbb{R}$, $\sqrt{x^2} = |x|$. Par exemple, pour $x = -3$, $\sqrt{(-3)^2} = 3 \neq -3$.</p>
+          <p><strong>b) $P_2$ est vraie :</strong> Pour tous $a, b \in \mathbb{R}$, $(a+b)^2 - 4ab = a^2 + 2ab + b^2 - 4ab = (a-b)^2 \ge 0$, donc $(a+b)^2 \ge 4ab$.</p>
+          <p><strong>c) $P_3$ est fausse :</strong> Si $0 &lt; x &lt; 1$, en multipliant l'inégalité $x &lt; 1$ par $x &gt; 0$, on obtient $x^2 &lt; x$. Aucun réel de $]0, 1[$ ne vérifie $x^2 &gt; x$.</p>
+          <p><strong>d) $P_4$ est fausse :</strong> Même si $n = 0 \to 41$ (premier) et $n = 1 \to 43$ (premier), pour $n = 40$ on a $40^2 + 40 + 41 = 40(40+1) + 41 = 41 \times 41 = 41^2$, qui n'est pas premier. (Ou dès $n = 41$ : $41^2 + 41 + 41 = 41 \times 43$.)</p>
+        </div>
+      </div>
+
+      <!-- Exercice 2 -->
+      <div class="space-y-3 border-b border-slate-100 pb-6">
+        <h3 class="font-bold text-slate-900 text-base md:text-lg">Exercice 2 : Changer de point de vue avec la contraposée</h3>
+        <p class="text-sm md:text-base text-slate-700">
+          Soient $x$ et $y$ deux nombres réels. Démontrer par <strong>contraposée</strong> chacune des implications suivantes :
+        </p>
+        <ol class="list-[lower-alpha] pl-6 space-y-1.5 text-sm md:text-base text-slate-700">
+          <li>Si $x \neq y$, alors $(x - 1)(y + 1) \neq (y - 1)(x + 1)$ (en supposant $y - x \neq 0$, préciser les cas utiles).</li>
+          <li>Si $x^2 + y^2 \neq 0$, alors $(x, y) \neq (0, 0)$.</li>
+          <li>Soit $n \in \mathbb{Z}$. Si $n^2$ est divisible par $3$, alors $n$ est divisible par $3$.</li>
+        </ol>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <button type="button" onclick="window.toggleBloc('indice-ex-log-2')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs sm:text-sm font-semibold hover:bg-amber-100 transition">
+            Indice
+          </button>
+          <button type="button" onclick="window.toggleBloc('corrige-ex-log-2')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs sm:text-sm font-semibold hover:bg-emerald-800 transition">
+            Afficher / Masquer la proposition de corrigé
+          </button>
+        </div>
+
+        <div id="indice-ex-log-2" class="hidden p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 text-xs md:text-sm text-amber-950">
+          Règle d'or : la contraposée de « $A \Rightarrow B$ » est « $\text{non}(B) \Rightarrow \text{non}(A)$ ». Partir d'une égalité est souvent beaucoup plus simple que partir d'une inégalité ou d'une différence.
+        </div>
+
+        <div id="corrige-ex-log-2" class="hidden p-4 rounded-xl bg-emerald-50/80 border border-emerald-200 text-xs md:text-sm text-emerald-950 space-y-2">
+          <p><strong>a)</strong> La contraposée est : « Si $(x - 1)(y + 1) = (y - 1)(x + 1)$, alors $x = y$ ».<br>
+          Développons : $xy + x - y - 1 = xy + y - x - 1 \iff 2x = 2y \iff x = y$. L'implication initiale est donc vraie.</p>
+          <p><strong>b)</strong> La contraposée est : « Si $(x, y) = (0, 0)$, alors $x^2 + y^2 = 0$ ».<br>
+          Si $x = 0$ et $y = 0$, alors $x^2 + y^2 = 0^2 + 0^2 = 0$. C'est immédiat et vrai.</p>
+          <p><strong>c)</strong> La contraposée est : « Si $n$ n'est pas divisible par $3$, alors $n^2$ n'est pas divisible par $3$ ».<br>
+          Si $3$ ne divise pas $n$, alors le reste de la division euclidienne de $n$ par $3$ est $1$ ou $2$ : $n = 3k + 1$ ou $n = 3k + 2$ ($k \in \mathbb{Z}$).<br>
+          - Si $n = 3k + 1$, $n^2 = 9k^2 + 6k + 1 = 3(3k^2 + 2k) + 1$ (reste $1$).<br>
+          - Si $n = 3k + 2$, $n^2 = 9k^2 + 12k + 4 = 3(3k^2 + 4k + 1) + 1$ (reste $1$).<br>
+          Dans les deux cas, $3$ ne divise pas $n^2$.</p>
+        </div>
+      </div>
+
+      <!-- Exercice 3 -->
+      <div class="space-y-3 border-b border-slate-100 pb-6">
+        <h3 class="font-bold text-slate-900 text-base md:text-lg">Exercice 3 : Disjonction des cas</h3>
+        <p class="text-sm md:text-base text-slate-700">
+          Résoudre dans $\mathbb{R}$, en utilisant un raisonnement par disjonction des cas, l'équation suivante :
+          $$|2x - 1| + |x + 3| = 6$$
+        </p>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <button type="button" onclick="window.toggleBloc('indice-ex-log-3')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs sm:text-sm font-semibold hover:bg-amber-100 transition">
+            Indice
+          </button>
+          <button type="button" onclick="window.toggleBloc('corrige-ex-log-3')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs sm:text-sm font-semibold hover:bg-emerald-800 transition">
+            Afficher / Masquer la proposition de corrigé
+          </button>
+        </div>
+
+        <div id="indice-ex-log-3" class="hidden p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 text-xs md:text-sm text-amber-950">
+          Repérez les valeurs qui annulent l'intérieur des valeurs absolues : $2x - 1 = 0 \iff x = \frac{1}{2}$ et $x + 3 = 0 \iff x = -3$. Elles découpent $\mathbb{R}$ en $3$ intervalles : $]-\infty, -3]$, $[-3, \frac{1}{2}]$ et $[\frac{1}{2}, +\infty[$. À la fin, vérifiez toujours que la solution trouvée appartient bien à l'intervalle étudié !
+        </div>
+
+        <div id="corrige-ex-log-3" class="hidden p-4 rounded-xl bg-emerald-50/80 border border-emerald-200 text-xs md:text-sm text-emerald-950 space-y-2">
+          <p>Les points critiques sont $x = -3$ et $x = \frac{1}{2}$.</p>
+          <p><strong>Cas 1 : $x \in ]-\infty, -3]$.</strong> Alors $2x - 1 &lt; 0$ et $x + 3 \le 0$, donc $|2x - 1| = 1 - 2x$ et $|x + 3| = -x - 3$.<br>
+          L'équation devient : $(1 - 2x) + (-x - 3) = 6 \iff -3x - 2 = 6 \iff -3x = 8 \iff x = -\frac{8}{3}$.<br>
+          Or $-\frac{8}{3} \approx -2,67 \notin ]-\infty, -3]$. Pas de solution dans ce cas.</p>
+          <p><strong>Cas 2 : $x \in \left[-3, \frac{1}{2}\right]$.</strong> Alors $2x - 1 \le 0$ et $x + 3 \ge 0$, donc $|2x - 1| = 1 - 2x$ et $|x + 3| = x + 3$.<br>
+          L'équation devient : $(1 - 2x) + (x + 3) = 6 \iff -x + 4 = 6 \iff x = -2$.<br>
+          Or $-2 \in \left[-3, \frac{1}{2}\right]$. C'est donc une solution valide.</p>
+          <p><strong>Cas 3 : $x \in \left[\frac{1}{2}, +\infty\right[$.</strong> Alors $2x - 1 \ge 0$ et $x + 3 &gt; 0$, donc $|2x - 1| = 2x - 1$ et $|x + 3| = x + 3$.<br>
+          L'équation devient : $(2x - 1) + (x + 3) = 6 \iff 3x + 2 = 6 \iff 3x = 4 \iff x = \frac{4}{3}$.<br>
+          Or $\frac{4}{3} \in \left[\frac{1}{2}, +\infty\right[$. C'est aussi une solution valide.</p>
+          <p><strong>Conclusion :</strong> L'ensemble des solutions est $S = \left\{-2 \,;\, \frac{4}{3}\right\}$.</p>
+        </div>
+      </div>
+
+      <!-- Exercice 4 -->
+      <div class="space-y-3">
+        <h3 class="font-bold text-slate-900 text-base md:text-lg">Exercice 4 : Raisonnement par l'absurde et parité</h3>
+        <p class="text-sm md:text-base text-slate-700">
+          Montrer par l'<strong>absurde</strong> qu'il n'existe aucun couple d'entiers relatifs $(x, y)$ vérifiant :
+          $$x^2 - y^2 = 2$$
+        </p>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <button type="button" onclick="window.toggleBloc('indice-ex-log-4')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs sm:text-sm font-semibold hover:bg-amber-100 transition">
+            Indice
+          </button>
+          <button type="button" onclick="window.toggleBloc('corrige-ex-log-4')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs sm:text-sm font-semibold hover:bg-emerald-800 transition">
+            Afficher / Masquer la proposition de corrigé
+          </button>
+        </div>
+
+        <div id="indice-ex-log-4" class="hidden p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 text-xs md:text-sm text-amber-950">
+          Factorisez $x^2 - y^2 = (x - y)(x + y) = 2$ dans $\mathbb{Z}$ et comparez la parité des deux entiers $(x - y)$ et $(x + y)$ en calculant leur différence $(x + y) - (x - y) = 2y$.
+        </div>
+
+        <div id="corrige-ex-log-4" class="hidden p-4 rounded-xl bg-emerald-50/80 border border-emerald-200 text-xs md:text-sm text-emerald-950 space-y-2">
+          <p>Supposons par l'absurde qu'il existe $(x, y) \in \mathbb{Z}^2$ tel que $x^2 - y^2 = 2$, c'est-à-dire $(x - y)(x + y) = 2$.</p>
+          <p>Remarquons que $(x + y) - (x - y) = 2y$ est un entier pair. Par conséquent, les deux entiers $(x - y)$ et $(x + y)$ ont nécessairement la <strong>même parité</strong> :</p>
+          <p>- Si $(x - y)$ et $(x + y)$ sont tous deux pairs, leur produit est divisible par $4$, donc ne peut pas valoir $2$.<br>
+          - Si $(x - y)$ et $(x + y)$ sont tous deux impairs, leur produit est impair, donc ne peut pas valoir $2$.</p>
+          <p>Dans les deux cas, on aboutit à une contradiction. Il n'existe donc aucun couple $(x, y) \in \mathbb{Z}^2$ vérifiant $x^2 - y^2 = 2$.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Pied de page -->
