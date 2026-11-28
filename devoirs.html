@@ -600,5 +600,22 @@ window.toggleBloc = function(id) {
   }
 };
 </script>
+          <script>
+window.toggleBloc = function(id) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  var hidden = el.classList.contains("hidden") || window.getComputedStyle(el).display === "none";
+  if (hidden) {
+    el.classList.remove("hidden");
+    el.style.display = "block";
+    if (window.MathJax && MathJax.typesetPromise) {
+      MathJax.typesetPromise([el]).catch(function() {});
+    }
+  } else {
+    el.classList.add("hidden");
+    el.style.display = "none";
+  }
+};
+</script>
 </body>
 </html>
