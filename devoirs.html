@@ -483,16 +483,14 @@
           Démontrer par récurrence que pour tout entier naturel $n \ge 1$ :
           $$\sum_{k=1}^{n} k^2 = 1^2 + 2^2 + \dots + n^2 = \frac{n(n+1)(2n+1)}{6}$$
         </p>
-
         <div class="flex flex-wrap gap-3 pt-2">
-  <button type="button" onclick="toggleBloc('indice-dl-log-1')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs sm:text-sm font-semibold hover:bg-amber-100 transition">
-    💡 Indice
-  </button>
-  <button type="button" onclick="toggleBloc('corrige-dl-log-1')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs sm:text-sm font-semibold hover:bg-emerald-800 transition">
-    ✓ Afficher / Masquer la proposition de corrigé
-  </button>
-</div>
-        
+          <button type="button" onclick="toggleBloc('indice-dl-log-3')" class="px-3.5 py-1.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold hover:bg-amber-100 transition">
+            Indice
+          </button>
+          <button type="button" onclick="toggleBloc('corrige-dl-log-3')" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 transition">
+            Afficher / Masquer le corrigé
+          </button>
+        </div>
 
         <div id="indice-dl-log-3" class="hidden p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 text-xs md:text-sm text-amber-950">
           Vérifiez le rang $n = 1$, puis ajoutez $(n+1)^2$ à $\frac{n(n+1)(2n+1)}{6}$ et factorisez par $\frac{n+1}{6}$.
