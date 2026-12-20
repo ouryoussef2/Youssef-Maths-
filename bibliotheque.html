@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bibliothèque PDF — MathExcellence</title>
+  <style>
+    :root { --paper:#F7F6F2; --ink:#111827; --muted:#4B5563; --line:#E5E7EB; --cobalt:#1E3A8A; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:var(--paper); color:var(--ink); line-height:1.5; }
+    header { background:#fff; border-bottom:1px solid var(--line); padding:20px 24px; }
+    .wrap { max-width:1160px; margin:0 auto; }
+    .nav { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+    .brand { font-size:1.25rem; font-weight:700; color:var(--cobalt); text-decoration:none; }
+    .links a { margin-left:16px; color:var(--muted); text-decoration:none; font-size:0.95rem; }
+    .links a:hover { color:var(--cobalt); }
+    main { padding:40px 24px 64px; }
+    h1 { font-size:clamp(1.8rem, 3vw, 2.6rem); margin:0 0 8px; }
+    .lead { color:var(--muted); max-width:64ch; margin:0 0 32px; }
+    .section { margin-top:40px; }
+    .section h2 { font-size:1.35rem; margin:0 0 16px; padding-bottom:8px; border-bottom:1px solid var(--line); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:16px; }
+    .card { display:block; background:#fff; border:1px solid var(--line); border-radius:10px; padding:18px; text-decoration:none; color:inherit; transition:border-color 0.15s ease; }
+    .card:hover { border-color:var(--cobalt); }
+    .meta { font-size:0.78rem; color:#6B7280; margin-bottom:6px; font-variant-numeric:tabular-nums; }
+    .card h3 { font-size:1.05rem; margin:0 0 6px; color:var(--ink); }
+    .card p { font-size:0.88rem; color:var(--muted); margin:0; }
+    footer { border-top:1px solid var(--line); padding:24px; color:var(--muted); font-size:0.85rem; text-align:center; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="./index.html">MathExcellence</a>
+      <nav class="links">
+        <a href="./index.html">Accueil</a>
+        <a href="./cours.html">Cours</a>
+        <a href="./exercices.html">Exercices</a>
+        <a href="./devoirs.html">Devoirs</a>
+        <a href="./annales.html">Annales</a>
+        <a href="./qcm.html">QCM</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>Bibliothèque complète des PDF et cours</h1>
+    <p class="lead">Tous les 34 documents PDF et les 6 cours HTML de la plateforme MathExcellence, accessibles directement sur GitHub Pages sans Python ni serveur Flask.</p>
+    
+    <section class="section">
+      <h2>Présentation & Sommaire</h2>
+      <div class="grid">
+        
+        <a class="card" href="./00-presentation-et-sommaire.pdf" target="_blank" rel="noopener">
+          <div class="meta">Chapitre 00 · PDF · 133 Ko</div>
+          <h3>Présentation et sommaire</h3>
+          <p>Vue d’ensemble du programme complet, organisation des 28 chapitres et mode d’emploi du cours.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Analyse</h2>
+      <div class="grid">
+        
+        <a class="card" href="./04-fonctions-usuelles.pdf" target="_blank" rel="noopener">
+          <div class="meta">Chapitre 04 · PDF · 374 Ko</div>
+          <h3>Fonctions usuelles</h3>
+          <p>Exponentielle, logarithme, puissances, fonctions trigonométriques, hyperboliques et leurs réciproques.</p>
+        </a>
+        <a class="card" href="./05-equations-differentielles-lineaires.pdf" target="_blank" rel="noopener">
+          <div class="meta">Chapitre 05 · PDF · 372 Ko</div>
+          <h3>Équations différentielles linéaires</h3>
+          <p>Équations linéaires du premier ordre et du second ordre à coefficients constants, problème de Cauchy.</p>
+        </a>
+        <a class="card" href="./09-corps-r-des-nombres-reels.pdf" target="_blank" rel="noopener">
+          <div class="meta">Chapitre 09 · PDF · 177 Ko</div>
+          <h3>Corps ℝ des nombres réels</h3>
+          <p>Relation d’ordre, borne supérieure, intervalles, densité de ℚ et propriété d’Archimède.</p>
+        </a>
+        <a class="card" href="./10-suites-de-nombres-reels.pdf" target="_blank" rel="noopener">
+          <div class="meta">Chapitre 10 · PDF · 569 Ko</div>
+          <h3>Suites de nombres réels</h3>
+          <p>Convergence, théorèmes d’encadrement, suites monotones, suites adjacentes et suites récurrentes.</p>
+        </a>
+        <a class="card" href="./11-fonctions-d-une-variable-reelle.pdf" target="_blank" rel="noopener">
+          <div class="meta">Chapitre 11 · PDF · 533 Ko</div>
+          <h3>Fonctions d’une variable réelle</h3>
+          <p>Limites, continuité, théorème des valeurs intermédiaires, fonctions monotones et bijection continue.</p>
+        </a>
+        <a class="card" href="./12-derivation.pdf" target="_blank" rel="noopener">
+          <div class="meta">Chapitre 12 · PDF · 462 Ko</div>
+          <h3>Dérivation</h3>
+          <p>Dérivabilité, théorèmes de Rolle et des accroissements finis, classe Cᵏ et convexité.</p>
+        </a>
+        <a class="card" href="./13-integration-sur-un-segment.pdf" target="_blank" rel="noopener">
+          <div class="meta">Chapitre 13 · PDF · 755 Ko</div>
+          <h3>Intégration sur un segment</h3>
+          <p>Intégrale de Riemann, sommes de Riemann, primitives, intégration par parties et changement de variable.</p>
+        </a>
+        <a class="card" href="./14-developpements-limites.pdf" target="_blank" rel="noopener">
+          <div class="meta">Chapitre 14 · PDF · 327 Ko</div>
+          <h3>Développements limités</h3>
+          <p>Formule de Taylor-Young, opérations sur les DL, équivalents, limites et étude locale des courbes.</p>
+        </a>
+        <a class="card" href="./15-proprietes-metriques-des-arcs.pdf" target="_blank" rel="noopener">
+          <div class="meta">Chapitre 15 · PDF · 157 Ko</div>
+          <h3>Propriétés métriques des arcs</h3>
+          <p>Abscisse curviligne, repère de Frenet, courbure, centre de courbure et développée d’une courbe.</p>
+        </a>
+        <a class="card" href="./16-suites-et-fonctions-a-valeurs-complexes.pdf" target="_blank" rel="noopener">
+          <div class="meta">Chapitre 16 · PDF · 115 Ko</div>
+          <h3>Suites et fonctions à valeurs complexes</h3>
+          <p>Convergence, continuité, dérivation, formule de Taylor et intégration des fonctions à valeurs complexes.</p>
+        </a>
+        <a class="card" href="./17-fonctions-de-deux-variables-reelles.pdf" target="_blank" rel="noopener">
+          <div class="meta">Chapitre 17 · PDF · 427 Ko</div>
+          <h3>Fonctions de deux variables réelles</h3>
+          <p>Topologie de ℝ², dérivées partielles, différentiabilité, gradient, règle de la chaîne et extrema.</p>
+        </a>
+        <a class="card" href="./18-integrales-multiples.pdf" target="_blank" rel="noopener">
+          <div class="meta">Chapitre 18 · PDF · 174 Ko</div>
+          <h3>Intégrales multiples</h3>
+          <p>Intégrales doubles, théorème de Fubini, changement de variables en coordonnées polaires et applications.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Algèbre & Arithmétique</h2>
+      <div class="grid">
+        
+        <a class="card" href="./08-entiers-naturels-ensembles-finis-denombrements.pdf" target="_blank" rel="noopener">
+          <div class="meta">Chapitre 08 · PDF · 342 Ko</div>
+          <h3>Entiers naturels, ensembles finis et dénombrements</h3>
+          <p>Récurrence, cardinal, combinaisons, permutations, formule du binôme et principes de dénombrement.</p>
+        </a>
+        <a class="card" href="./19-structures-algebriques.pdf" target="_blank" rel="noopener">
+          <div class="meta">Chapitre 19 · PDF · 357 Ko</div>
+          <h3>Structures algébriques</h3>
+          <p>Lois de composition interne, groupes, sous-groupes, morphismes, anneaux et corps.</p>
+        </a>
+        <a class="card" href="./20-arithmetique.pdf" target="_blank" rel="noopener">
+          <div class="meta">Chapitre 20 · PDF · 276 Ko</div>
+          <h3>Arithmétique</h3>
+          <p>Divisibilité dans ℤ, division euclidienne, Bézout, Gauss, nombres premiers et congruences.</p>
+        </a>
+        <a class="card" href="./21-polynomes.pdf" target="_blank" rel="noopener">
+          <div class="meta">Chapitre 21 · PDF · 450 Ko</div>
+          <h3>Polynômes</h3>
+          <p>Anneau K[X], division euclidienne, racines, multiplicité, factorisation et théorème de d’Alembert-Gauss.</p>
+        </a>
+        <a class="card" href="./22-fractions-rationnelles.pdf" target="_blank" rel="noopener">
+          <div class="meta">Chapitre 22 · PDF · 326 Ko</div>
+          <h3>Fractions rationnelles</h3>
+          <p>Corps K(X), pôles et zéros, décomposition en éléments simples sur ℂ et sur ℝ.</p>
+        </a>
+        <a class="card" href="./23-espaces-vectoriels.pdf" target="_blank" rel="noopener">
+          <div class="meta">Chapitre 23 · PDF · 518 Ko</div>
+          <h3>Espaces vectoriels</h3>
+          <p>Sous-espaces vectoriels, sommes directes, familles libres et génératrices, applications linéaires.</p>
+        </a>
+        <a class="card" href="./24-dimension-des-espaces-vectoriels.pdf" target="_blank" rel="noopener">
+          <div class="meta">Chapitre 24 · PDF · 561 Ko</div>
+          <h3>Dimension des espaces vectoriels</h3>
+          <p>Bases, théorème de la base incomplète, théorème du rang, hyperplans et formes linéaires.</p>
+        </a>
+        <a class="card" href="./25-calcul-matriciel.pdf" target="_blank" rel="noopener">
+          <div class="meta">Chapitre 25 · PDF · 739 Ko</div>
+          <h3>Calcul matriciel</h3>
+          <p>Opérations sur les matrices, inversibilité, matrices d’applications linéaires, changement de base et rang.</p>
+        </a>
+        <a class="card" href="./26-groupe-symetrique-determinant.pdf" target="_blank" rel="noopener">
+          <div class="meta">Chapitre 26 · PDF · 304 Ko</div>
+          <h3>Groupe symétrique et déterminant</h3>
+          <p>Permutations, signature, formes multilinéaires alternées, calcul et propriétés des déterminants.</p>
+        </a>
+        <a class="card" href="./27-produit-scalaire-groupe-orthogonal.pdf" target="_blank" rel="noopener">
+          <div class="meta">Chapitre 27 · PDF · 355 Ko</div>
+          <h3>Produit scalaire et groupe orthogonal</h3>
+          <p>Espaces euclidiens, orthonormalisation de Gram-Schmidt, projections orthogonales et isométries.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Géométrie & Nombres complexes</h2>
+      <div class="grid">
+        
+        <a class="card" href="./01-nombres-complexes.pdf" target="_blank" rel="noopener">
+          <div class="meta">Chapitre 01 · PDF · 469 Ko</div>
+          <h3>Nombres complexes</h3>
+          <p>Formes algébrique et trigonométrique, exponentielle complexe, racines n-ièmes et applications géométriques.</p>
+        </a>
+        <a class="card" href="./02-geometrie-elementaire-du-plan.pdf" target="_blank" rel="noopener">
+          <div class="meta">Chapitre 02 · PDF · 540 Ko</div>
+          <h3>Géométrie élémentaire du plan</h3>
+          <p>Vecteurs, produit scalaire, déterminant, droites, cercles et transformations planes.</p>
+        </a>
+        <a class="card" href="./03-geometrie-elementaire-de-l-espace.pdf" target="_blank" rel="noopener">
+          <div class="meta">Chapitre 03 · PDF · 348 Ko</div>
+          <h3>Géométrie élémentaire de l’espace</h3>
+          <p>Repères, produit vectoriel, produit mixte, plans, droites et sphères dans l’espace euclidien.</p>
+        </a>
+        <a class="card" href="./06-etude-des-courbes-planes.pdf" target="_blank" rel="noopener">
+          <div class="meta">Chapitre 06 · PDF · 411 Ko</div>
+          <h3>Étude des courbes planes</h3>
+          <p>Courbes paramétrées et polaires, branches infinies, points stationnaires et tracés détaillés.</p>
+        </a>
+        <a class="card" href="./07-coniques.pdf" target="_blank" rel="noopener">
+          <div class="meta">Chapitre 07 · PDF · 444 Ko</div>
+          <h3>Coniques</h3>
+          <p>Ellipse, hyperbole et parabole : définitions bifocale et par foyer-directrice, équations réduites et tangentes.</p>
+        </a>
+        <a class="card" href="./28-geometrie-affine.pdf" target="_blank" rel="noopener">
+          <div class="meta">Chapitre 28 · PDF · 297 Ko</div>
+          <h3>Géométrie affine</h3>
+          <p>Sous-espaces affines, barycentres, repères affines, parallélisme et applications affines.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Annexes & Méthodologie</h2>
+      <div class="grid">
+        
+        <a class="card" href="./annexe-a-techniques-de-demonstration.pdf" target="_blank" rel="noopener">
+          <div class="meta">Chapitre A · PDF · 256 Ko</div>
+          <h3>Annexe A — Techniques de démonstration</h3>
+          <p>Raisonnement direct, contraposée, absurde, récurrence, analyse-synthèse et contre-exemples.</p>
+        </a>
+        <a class="card" href="./annexe-b-techniques-d-algebre.pdf" target="_blank" rel="noopener">
+          <div class="meta">Chapitre B · PDF · 274 Ko</div>
+          <h3>Annexe B — Techniques d’algèbre</h3>
+          <p>Méthodes types pour résoudre les exercices d’arithmétique, polynômes, espaces vectoriels et matrices.</p>
+        </a>
+        <a class="card" href="./annexe-c-techniques-d-analyse.pdf" target="_blank" rel="noopener">
+          <div class="meta">Chapitre C · PDF · 432 Ko</div>
+          <h3>Annexe C — Techniques d’analyse</h3>
+          <p>Réflexes pour les suites, limites, majorations, inégalités classiques, intégrales et équations différentielles.</p>
+        </a>
+        <a class="card" href="./annexe-d-conseils.pdf" target="_blank" rel="noopener">
+          <div class="meta">Chapitre D · PDF · 66 Ko</div>
+          <h3>Annexe D — Conseils</h3>
+          <p>Organisation du travail, rédaction rigoureuse des copies et préparation efficace aux concours.</p>
+        </a>
+        <a class="card" href="./annexe-e-formulaires.pdf" target="_blank" rel="noopener">
+          <div class="meta">Chapitre E · PDF · 176 Ko</div>
+          <h3>Annexe E — Formulaires</h3>
+          <p>Aide-mémoire complet : trigonométrie, dérivées, primitives, développements limités et identités usuelles.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Cours HTML — 1ère Bac SE / T</h2>
+      <div class="grid">
+        
+        <a class="card" href="./cours-logique-1bset.html" target="_blank" rel="noopener">
+          <div class="meta">1ère Bac SE / T · HTML · 12 Ko</div>
+          <h3>Notions de logique mathématique</h3>
+          <p>Propositions, connecteurs logiques, quantificateurs et types de raisonnements pour la 1ère Bac.</p>
+        </a>
+        <a class="card" href="./cours-trigo-1bset.html" target="_blank" rel="noopener">
+          <div class="meta">1ère Bac SE / T · HTML · 11 Ko</div>
+          <h3>Calcul trigonométrique</h3>
+          <p>Formules de transformation, équations et inéquations trigonométriques détaillées.</p>
+        </a>
+        <a class="card" href="./cours-suites-1bset.html" target="_blank" rel="noopener">
+          <div class="meta">1ère Bac SE / T · HTML · 23 Ko</div>
+          <h3>Suites numériques</h3>
+          <p>Suites arithmétiques, géométriques, monotonie et études récurrentes.</p>
+        </a>
+        <a class="card" href="./cours-limites-1bset.html" target="_blank" rel="noopener">
+          <div class="meta">1ère Bac SE / T · HTML · 20 Ko</div>
+          <h3>Limites d’une fonction numérique</h3>
+          <p>Calcul de limites en un point et à l’infini, formes indéterminées et asymptotes.</p>
+        </a>
+        <a class="card" href="./cours-derivation-1bset.html" target="_blank" rel="noopener">
+          <div class="meta">1ère Bac SE / T · HTML · 17 Ko</div>
+          <h3>Dérivation d’une fonction numérique</h3>
+          <p>Nombre dérivé, tangente, opérations sur les dérivées et tableau de variations.</p>
+        </a>
+        <a class="card" href="./cours-produit-scalaire-1bset.html" target="_blank" rel="noopener">
+          <div class="meta">1ère Bac SE / T · HTML · 11 Ko</div>
+          <h3>Étude analytique du produit scalaire</h3>
+          <p>Expressions analytiques, orthogonalité, droites et équations de cercles dans le plan.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer>MathExcellence — Youssef-Maths- · Page statique compatible GitHub Pages</footer>
+</body>
+</html>
