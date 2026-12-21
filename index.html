@@ -332,8 +332,7 @@
 
   <script>
     const TRACKS = [
-      { id: "1bac-sex", level: "1ère Bac", specialty: "Sciences Expérimentales", short: "1Bac S.Ex", cycle: "lycee", icon: "flask-conical", color: "indigo" },
-      { id: "1bac-tech", level: "1ère Bac", specialty: "STE / STM", short: "1Bac Tech", cycle: "lycee", icon: "cog", color: "indigo" },
+      { id: "1bac-sex", level: "1ère Bac", specialty: "Sciences Expérimentales · STE / STM", short: "1Bac S.Ex / Tech", cycle: "lycee", icon: "flask-conical", color: "indigo" },
       { id: "1bac-sm", level: "1ère Bac", specialty: "Sciences Maths", short: "1Bac SM", cycle: "lycee", icon: "pi", color: "indigo" },
       { id: "tcs", level: "Tronc Commun", specialty: "Sciences", short: "TCS", cycle: "lycee", icon: "atom", color: "indigo" },
       { id: "2bac-sm", level: "2ème Bac", specialty: "Sciences Maths", short: "2Bac SM", cycle: "lycee", icon: "sigma", color: "indigo" },
@@ -410,7 +409,7 @@
           id: "1bac-sex-" + ch.slug,
           trackId: "1bac-sex",
           type: "Cours Complet",
-          title: `${ch.title} (1Bac Sciences Expérimentales)`,
+          title: `${ch.title} (1Bac S.Ex · STE / STM)`,
           pdfUrl: `./static/pdfs/1bac-sex/${ch.pdfName}`,
           exoPdfUrl: ch.exoPdf,
           desc: ch.desc,
@@ -418,21 +417,7 @@
           exercices: `<p>Série d'exercices associée : ouvrez le <strong>PDF Série</strong> pour pratiquer tous les exercices de <strong>${ch.title}</strong>.</p>`,
           resume: `<p>Cours PDF : <strong>${ch.pdfName}</strong>.</p>`,
           astuces: `<p>Commencez par les exercices d'application directe avant de passer aux questions de synthèse.</p>`
-        },
-        {
-          id: "1bac-tech-" + ch.slug,
-          trackId: "1bac-tech",
-          type: "Cours Complet",
-          title: `${ch.title} (1Bac STE / STM)`,
-          pdfUrl: `./static/pdfs/1bac-tech/${realFile}`,
-          exoPdfUrl: ch.exoPdf ? ch.exoPdf.replace("./static/pdfs/1bac-sex/exercices/", "./static/pdfs/1bac-tech/exercices/") : "",
-          desc: ch.desc,
-          cours: ch.latex,
-          exercices: `<p>Exercices d'application sur <strong>${ch.title}</strong> (1Bac STE / STM).</p>`,
-          resume: `<p>Document PDF officiel : <strong>${realFile}</strong> (1ère Bac — STE / STM).</p>`,
-          astuces: `<p>Relisez les propriétés clés avant chaque contrôle continu.</p>`
-        }
-      ];
+        }];
     });
 
     const DEFAULT_COURSES = [
