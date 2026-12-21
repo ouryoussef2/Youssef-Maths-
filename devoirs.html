@@ -505,6 +505,218 @@
         </div>
       </div>
     </section>
+    <!-- DEVOIR LIBRE S1 -->
+    <article data-theme="analyse" class="devoir-card bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1 text-xs font-bold rounded-full bg-blue-100 text-blue-700">Analyse</span>
+          <span class="px-3 py-1 text-xs font-semibold rounded-full bg-teal-50 text-teal-800">Temps conseillé : 20 min</span>
+        </div>
+        <span class="text-xs text-slate-400">1ʳᵉ Bac S.Ex · STE / STM • Exercice S1</span>
+      </div>
+      <h2 class="text-xl font-bold text-slate-900 mb-3">Suites Numériques — Exercice 1 : Suite avec racine carrée</h2>
+      <div class="text-slate-700 text-sm md:text-base space-y-2 mb-6">
+        <p>On considère la suite $(u_n)$ définie par $u_0 = 1$ et $u_{n+1} = \sqrt{2 + u_n}$ pour tout $n \in \mathbb{N}$.</p>
+        <ol class="list-decimal pl-5 space-y-1">
+          <li>Calculer $u_1$ et $u_2$.</li>
+          <li>Montrer par récurrence que $1 \le u_n &lt; 2$ pour tout $n \in \mathbb{N}$.</li>
+          <li>(a) Vérifier que $u_{n+1}^2 - u_n^2 = (2 - u_n)(1 + u_n)$ pour tout $n \in \mathbb{N}$. (b) En déduire que la suite $(u_n)$ est croissante.</li>
+        </ol>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <button onclick="toggleDevoir('ind-dl-s1')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">💡 Indice</button>
+        <button onclick="toggleDevoir('cor-dl-s1')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-teal-600 text-white hover:bg-teal-700 transition">✓ Afficher / Masquer la proposition de corrigé</button>
+      </div>
+      <div id="ind-dl-s1" class="hidden mt-4 p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-sm text-amber-950">
+        <strong>Indice :</strong> Pour la récurrence, utilisez la croissance de la fonction racine carrée sur $[0, +\infty[$. Pour 3(b), factorisez $u_{n+1}^2 - u_n^2 = (u_{n+1} - u_n)(u_{n+1} + u_n)$ et notez que $u_{n+1} + u_n &gt; 0$.
+      </div>
+      <div id="cor-dl-s1" class="hidden mt-4 p-5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 space-y-3">
+        <p class="font-bold text-teal-700">Proposition de corrigé :</p>
+        <p><strong>1.</strong> $u_1 = \sqrt{2 + 1} = \sqrt{3}$ et $u_2 = \sqrt{2 + \sqrt{3}}$.</p>
+        <p><strong>2.</strong> Initialisation ($n = 0$) : $u_0 = 1$ et $1 \le 1 &lt; 2$. Hérédité : si $1 \le u_n &lt; 2$, alors $3 \le 2 + u_n &lt; 4$, donc $1 &lt; \sqrt{3} \le u_{n+1} &lt; 2$. Par récurrence, $1 \le u_n &lt; 2$ pour tout $n \in \mathbb{N}$.</p>
+        <p><strong>3. (a)</strong> $u_{n+1}^2 - u_n^2 = 2 + u_n - u_n^2 = (2 - u_n)(1 + u_n)$.</p>
+        <p><strong>3. (b)</strong> Comme $1 \le u_n &lt; 2$, on a $2 - u_n &gt; 0$ et $1 + u_n &gt; 0$, donc $(u_{n+1} - u_n)(u_{n+1} + u_n) &gt; 0$. Or $u_{n+1} + u_n &gt; 0$, donc $u_{n+1} - u_n &gt; 0$ : $(u_n)$ est strictement croissante.</p>
+      </div>
+    </article>
+
+    <!-- DEVOIR LIBRE S2 -->
+    <article data-theme="analyse" class="devoir-card bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1 text-xs font-bold rounded-full bg-blue-100 text-blue-700">Analyse</span>
+          <span class="px-3 py-1 text-xs font-semibold rounded-full bg-teal-50 text-teal-800">Temps conseillé : 15 min</span>
+        </div>
+        <span class="text-xs text-slate-400">1ʳᵉ Bac S.Ex · STE / STM • Exercice S2</span>
+      </div>
+      <h2 class="text-xl font-bold text-slate-900 mb-3">Suites Numériques — Exercice 2 : Suite arithmétique et somme</h2>
+      <div class="text-slate-700 text-sm md:text-base space-y-2 mb-6">
+        <p>Soit $(u_n)_{n \in \mathbb{N}}$ une suite arithmétique telle que $u_5 = 17$ et $u_0 + u_1 + \cdots + u_9 = 155$.</p>
+        <ol class="list-decimal pl-5 space-y-1">
+          <li>Déterminer la raison $r$ et le premier terme $u_0$.</li>
+          <li>Écrire $u_n$ en fonction de $n$.</li>
+          <li>Calculer la somme $S = u_{10} + u_{11} + \cdots + u_{30}$.</li>
+          <li>Déterminer le plus petit entier naturel $n$ tel que $u_n &gt; 100$.</li>
+        </ol>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <button onclick="toggleDevoir('ind-dl-s2')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">💡 Indice</button>
+        <button onclick="toggleDevoir('cor-dl-s2')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-teal-600 text-white hover:bg-teal-700 transition">✓ Afficher / Masquer la proposition de corrigé</button>
+      </div>
+      <div id="ind-dl-s2" class="hidden mt-4 p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-sm text-amber-950">
+        <strong>Indice :</strong> Écrivez $u_5 = u_0 + 5r = 17$, puis utilisez $10 \times \frac{u_0 + u_9}{2} = 155$ avec $u_9 = u_0 + 9r$.
+      </div>
+      <div id="cor-dl-s2" class="hidden mt-4 p-5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 space-y-3">
+        <p class="font-bold text-teal-700">Proposition de corrigé :</p>
+        <p><strong>1.</strong> Système $\begin{cases} u_0 + 5r = 17 \\ 2u_0 + 9r = 31 \end{cases}$. En substituant $u_0 = 17 - 5r$, on trouve $r = 3$ puis $u_0 = 2$.</p>
+        <p><strong>2.</strong> $u_n = u_0 + nr = 2 + 3n$.</p>
+        <p><strong>3.</strong> Nombre de termes : $30 - 10 + 1 = 21$. Avec $u_{10} = 32$ et $u_{30} = 92$, $S = 21 \times \frac{32 + 92}{2} = 1302$.</p>
+        <p><strong>4.</strong> $2 + 3n &gt; 100 \iff n &gt; \frac{98}{3} \approx 32{,}67$, donc $n = 33$.</p>
+      </div>
+    </article>
+
+    <!-- DEVOIR LIBRE S3 -->
+    <article data-theme="analyse" class="devoir-card bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1 text-xs font-bold rounded-full bg-blue-100 text-blue-700">Analyse</span>
+          <span class="px-3 py-1 text-xs font-semibold rounded-full bg-teal-50 text-teal-800">Temps conseillé : 15 min</span>
+        </div>
+        <span class="text-xs text-slate-400">1ʳᵉ Bac S.Ex · STE / STM • Exercice S3</span>
+      </div>
+      <h2 class="text-xl font-bold text-slate-900 mb-3">Suites Numériques — Exercice 3 : Rebonds d’une balle</h2>
+      <div class="text-slate-700 text-sm md:text-base space-y-2 mb-6">
+        <p>On lâche une balle d’une hauteur de $8\,\text{m}$. Après chaque rebond, elle remonte à la moitié de la hauteur atteinte précédemment. On note $h_0 = 8$ et $h_n$ la hauteur (en mètres) atteinte après le $n$-ième rebond.</p>
+        <ol class="list-decimal pl-5 space-y-1">
+          <li>Montrer que $(h_n)$ est une suite géométrique et préciser sa raison.</li>
+          <li>Exprimer $h_n$ en fonction de $n$, puis calculer $h_5$.</li>
+          <li>Déterminer le plus petit entier naturel $n$ tel que $h_n &lt; 0{,}01$.</li>
+          <li>Calculer la somme $S = h_0 + h_1 + \cdots + h_5$.</li>
+        </ol>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <button onclick="toggleDevoir('ind-dl-s3')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">💡 Indice</button>
+        <button onclick="toggleDevoir('cor-dl-s3')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-teal-600 text-white hover:bg-teal-700 transition">✓ Afficher / Masquer la proposition de corrigé</button>
+      </div>
+      <div id="ind-dl-s3" class="hidden mt-4 p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-sm text-amber-950">
+        <strong>Indice :</strong> Chaque hauteur vaut la moitié de la précédente, donc $h_{n+1} = \frac{1}{2} h_n$. Pour la question 3, comparez $2^n$ à $800$ ($2^9 = 512$, $2^{10} = 1024$).
+      </div>
+      <div id="cor-dl-s3" class="hidden mt-4 p-5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 space-y-3">
+        <p class="font-bold text-teal-700">Proposition de corrigé :</p>
+        <p><strong>1.</strong> $h_{n+1} = \frac{1}{2} h_n$, donc $(h_n)$ est géométrique de raison $q = \frac{1}{2}$ et de premier terme $h_0 = 8$.</p>
+        <p><strong>2.</strong> $h_n = 8\left(\frac{1}{2}\right)^n = \frac{8}{2^n}$. Pour $n = 5$, $h_5 = \frac{8}{32} = 0{,}25\,\text{m}$.</p>
+        <p><strong>3.</strong> $\frac{8}{2^n} &lt; \frac{1}{100} \iff 2^n &gt; 800$. Comme $2^9 = 512 &lt; 800 &lt; 1024 = 2^{10}$, on trouve $n = 10$.</p>
+        <p><strong>4.</strong> $S = 8 \times \frac{1 - (1/2)^6}{1 - 1/2} = 16 \times \frac{63}{64} = \frac{63}{4} = 15{,}75\,\text{m}$.</p>
+      </div>
+    </article>
+
+    <!-- DEVOIR LIBRE S4 -->
+    <article data-theme="analyse" class="devoir-card bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1 text-xs font-bold rounded-full bg-blue-100 text-blue-700">Analyse</span>
+          <span class="px-3 py-1 text-xs font-semibold rounded-full bg-teal-50 text-teal-800">Temps conseillé : 15 min</span>
+        </div>
+        <span class="text-xs text-slate-400">1ʳᵉ Bac S.Ex · STE / STM • Exercice S4</span>
+      </div>
+      <h2 class="text-xl font-bold text-slate-900 mb-3">Suites Numériques — Exercice 4 : Suite homographique explicite</h2>
+      <div class="text-slate-700 text-sm md:text-base space-y-2 mb-6">
+        <p>Soit $(u_n)$ la suite définie par $u_n = \frac{3n - 1}{n + 2}$ pour tout $n \in \mathbb{N}$.</p>
+        <ol class="list-decimal pl-5 space-y-1">
+          <li>Calculer $u_0$, $u_1$ et $u_2$.</li>
+          <li>Vérifier que $u_n = 3 - \frac{7}{n + 2}$ pour tout $n \in \mathbb{N}$.</li>
+          <li>Étudier la monotonie de la suite $(u_n)$.</li>
+          <li>Montrer que $-\frac{1}{2} \le u_n &lt; 3$ pour tout $n \in \mathbb{N}$. La suite $(u_n)$ est-elle bornée ?</li>
+          <li>Le nombre $2$ est-il un terme de la suite $(u_n)$ ?</li>
+        </ol>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <button onclick="toggleDevoir('ind-dl-s4')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">💡 Indice</button>
+        <button onclick="toggleDevoir('cor-dl-s4')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-teal-600 text-white hover:bg-teal-700 transition">✓ Afficher / Masquer la proposition de corrigé</button>
+      </div>
+      <div id="ind-dl-s4" class="hidden mt-4 p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-sm text-amber-950">
+        <strong>Indice :</strong> Mettez $3 - \frac{7}{n+2}$ au même dénominateur, puis calculez $u_{n+1} - u_n$ à partir de cette forme.
+      </div>
+      <div id="cor-dl-s4" class="hidden mt-4 p-5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 space-y-3">
+        <p class="font-bold text-teal-700">Proposition de corrigé :</p>
+        <p><strong>1.</strong> $u_0 = -\frac{1}{2}$, $u_1 = \frac{2}{3}$, $u_2 = \frac{5}{4}$.</p>
+        <p><strong>2.</strong> $3 - \frac{7}{n+2} = \frac{3(n+2) - 7}{n+2} = \frac{3n - 1}{n+2} = u_n$.</p>
+        <p><strong>3.</strong> $u_{n+1} - u_n = \frac{7}{n+2} - \frac{7}{n+3} = \frac{7}{(n+2)(n+3)} &gt; 0$ : $(u_n)$ est strictement croissante.</p>
+        <p><strong>4.</strong> Comme $(u_n)$ est croissante, $u_n \ge u_0 = -\frac{1}{2}$, et comme $\frac{7}{n+2} &gt; 0$, $u_n &lt; 3$. Donc $(u_n)$ est bornée.</p>
+        <p><strong>5.</strong> $\frac{3n - 1}{n + 2} = 2 \iff n = 5 \in \mathbb{N}$ : oui, $2 = u_5$.</p>
+      </div>
+    </article>
+
+    <!-- DEVOIR LIBRE S5 -->
+    <article data-theme="analyse" class="devoir-card bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1 text-xs font-bold rounded-full bg-blue-100 text-blue-700">Analyse</span>
+          <span class="px-3 py-1 text-xs font-semibold rounded-full bg-teal-50 text-teal-800">Temps conseillé : 15 min</span>
+        </div>
+        <span class="text-xs text-slate-400">1ʳᵉ Bac S.Ex · STE / STM • Exercice S5</span>
+      </div>
+      <h2 class="text-xl font-bold text-slate-900 mb-3">Suites Numériques — Exercice 5 : Suite arithmético-géométrique</h2>
+      <div class="text-slate-700 text-sm md:text-base space-y-2 mb-6">
+        <p>On considère la suite $(u_n)$ définie par $u_0 = 6$ et $u_{n+1} = \frac{1}{3} u_n + 2$ pour tout $n \in \mathbb{N}$.</p>
+        <ol class="list-decimal pl-5 space-y-1">
+          <li>Calculer $u_1$ et $u_2$.</li>
+          <li>Pour tout $n \in \mathbb{N}$, on pose $v_n = u_n - 3$. Montrer que $(v_n)$ est une suite géométrique ; préciser sa raison et son premier terme.</li>
+          <li>Exprimer $v_n$ puis $u_n$ en fonction de $n$.</li>
+          <li>Calculer $S = v_0 + v_1 + \cdots + v_n$ en fonction de $n$, puis en déduire $T = u_0 + u_1 + \cdots + u_n$.</li>
+        </ol>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <button onclick="toggleDevoir('ind-dl-s5')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">💡 Indice</button>
+        <button onclick="toggleDevoir('cor-dl-s5')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-teal-600 text-white hover:bg-teal-700 transition">✓ Afficher / Masquer la proposition de corrigé</button>
+      </div>
+      <div id="ind-dl-s5" class="hidden mt-4 p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-sm text-amber-950">
+        <strong>Indice :</strong> Calculez $v_{n+1} = u_{n+1} - 3$ et factorisez par $\frac{1}{3}$. Pour $T$, remarquez que $u_k = v_k + 3$ (il y a $n + 1$ termes).
+      </div>
+      <div id="cor-dl-s5" class="hidden mt-4 p-5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 space-y-3">
+        <p class="font-bold text-teal-700">Proposition de corrigé :</p>
+        <p><strong>1.</strong> $u_1 = 4$ et $u_2 = \frac{10}{3}$.</p>
+        <p><strong>2.</strong> $v_{n+1} = \frac{1}{3} u_n - 1 = \frac{1}{3}(u_n - 3) = \frac{1}{3} v_n$, donc $(v_n)$ est géométrique de raison $q = \frac{1}{3}$ et de premier terme $v_0 = 3$.</p>
+        <p><strong>3.</strong> $v_n = 3\left(\frac{1}{3}\right)^n$ et $u_n = 3\left(\frac{1}{3}\right)^n + 3$.</p>
+        <p><strong>4.</strong> $S = \frac{9}{2}\left(1 - \left(\frac{1}{3}\right)^{n+1}\right)$, puis $T = S + 3(n+1) = \frac{9}{2}\left(1 - \left(\frac{1}{3}\right)^{n+1}\right) + 3n + 3$.</p>
+      </div>
+    </article>
+
+    <!-- DEVOIR LIBRE S6 -->
+    <article data-theme="analyse" class="devoir-card bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1 text-xs font-bold rounded-full bg-blue-100 text-blue-700">Analyse</span>
+          <span class="px-3 py-1 text-xs font-semibold rounded-full bg-teal-50 text-teal-800">Temps conseillé : 20 min</span>
+        </div>
+        <span class="text-xs text-slate-400">1ʳᵉ Bac S.Ex · STE / STM • Exercice S6</span>
+      </div>
+      <h2 class="text-xl font-bold text-slate-900 mb-3">Suites Numériques — Exercice 6 : Suite homographique récurrente</h2>
+      <div class="text-slate-700 text-sm md:text-base space-y-2 mb-6">
+        <p>On considère la suite $(u_n)$ définie par $u_0 = 2$ et $u_{n+1} = \frac{4u_n - 1}{u_n + 2}$ pour tout $n \in \mathbb{N}$.</p>
+        <ol class="list-decimal pl-5 space-y-1">
+          <li>Calculer $u_1$ et $u_2$.</li>
+          <li>Montrer par récurrence que $u_n &gt; 1$ pour tout $n \in \mathbb{N}$.</li>
+          <li>Pour tout $n \in \mathbb{N}$, on pose $v_n = \frac{1}{u_n - 1}$. Montrer que $(v_n)$ est une suite arithmétique ; préciser sa raison et son premier terme.</li>
+          <li>Exprimer $v_n$ puis $u_n$ en fonction de $n$.</li>
+          <li>Calculer la somme $v_0 + v_1 + \cdots + v_{12}$.</li>
+        </ol>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <button onclick="toggleDevoir('ind-dl-s6')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">💡 Indice</button>
+        <button onclick="toggleDevoir('cor-dl-s6')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-teal-600 text-white hover:bg-teal-700 transition">✓ Afficher / Masquer la proposition de corrigé</button>
+      </div>
+      <div id="ind-dl-s6" class="hidden mt-4 p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-sm text-amber-950">
+        <strong>Indice :</strong> Pour l’hérédité, calculez $u_{n+1} - 1 = \frac{3(u_n - 1)}{u_n + 2}$. Inversez ensuite cette fraction pour obtenir $v_{n+1}$.
+      </div>
+      <div id="cor-dl-s6" class="hidden mt-4 p-5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 space-y-3">
+        <p class="font-bold text-teal-700">Proposition de corrigé :</p>
+        <p><strong>1.</strong> $u_1 = \frac{7}{4}$ et $u_2 = \frac{6}{15/4} = \frac{24}{15} = \frac{8}{5}$.</p>
+        <p><strong>2.</strong> Initialisation : $u_0 = 2 &gt; 1$. Hérédité : si $u_n &gt; 1$, alors $u_{n+1} - 1 = \frac{3(u_n - 1)}{u_n + 2} &gt; 0$, donc $u_{n+1} &gt; 1$.</p>
+        <p><strong>3.</strong> $v_{n+1} = \frac{u_n + 2}{3(u_n - 1)} = \frac{1}{3} + \frac{1}{u_n - 1} = v_n + \frac{1}{3}$, donc $(v_n)$ est arithmétique de raison $r = \frac{1}{3}$ et $v_0 = 1$.</p>
+        <p><strong>4.</strong> $v_n = 1 + \frac{n}{3} = \frac{n + 3}{3}$, puis $u_n = 1 + \frac{1}{v_n} = \frac{n + 6}{n + 3}$.</p>
+        <p><strong>5.</strong> $13$ termes, $v_0 = 1$ et $v_{12} = 5$, donc $v_0 + \cdots + v_{12} = 13 \times \frac{1 + 5}{2} = 39$.</p>
+      </div>
+    </article>
   </main>
 
   <!-- Pied de page -->
