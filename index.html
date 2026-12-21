@@ -421,7 +421,7 @@
     });
 
     const DEFAULT_COURSES = [
-      ...COURS_1BAC,
+      ...COURS_1BAC, {"id": "1bac-dl-suites", "trackId": "1bac-sex", "type": "Devoir Libre & Corrigé", "title": "Devoir Libre — Suites Numériques (Vie Quotidienne)", "pdfUrl": "./static/pdfs/1bac-sex/exercices/devoir-libre-suites-numeriques.pdf", "exoPdfUrl": "./static/pdfs/1bac-sex/exercices/devoir-libre-corrige-suites-numeriques.pdf", "desc": "Devoir libre avec corrigé détaillé : problèmes concrets de la vie quotidienne sur les suites numériques (1ère Bac S.Ex · STE / STM).", "cours": "", "exercices": "<p>Ouvrez le <strong>Corrigé PDF</strong> ci-dessus après avoir traité le sujet complet.</p>", "resume": "<p>Énoncé : <strong>devoir-libre-suites-numeriques.pdf</strong><br>Corrigé : <strong>devoir-libre-corrige-suites-numeriques.pdf</strong></p>", "astuces": "<p>Traduisez chaque situation concrète en suite arithmétique ou géométrique avant de calculer.</p>"}, {"id": "1bac-dl-trigo", "trackId": "1bac-sex", "type": "Devoir Libre & Corrigé", "title": "Devoir Libre — Calcul Trigonométrique (Vie Quotidienne)", "pdfUrl": "./static/pdfs/1bac-sex/exercices/devoir-libre-calcul-trigonometrique.pdf", "exoPdfUrl": "./static/pdfs/1bac-sex/exercices/devoir-libre-corrige-calcul-trigonometrique.pdf", "desc": "Devoir libre avec corrigé détaillé : problèmes concrets de la vie quotidienne en trigonométrie (1ère Bac S.Ex · STE / STM).", "cours": "", "exercices": "<p>Ouvrez le <strong>Corrigé PDF</strong> ci-dessus après avoir traité le sujet complet.</p>", "resume": "<p>Énoncé : <strong>devoir-libre-calcul-trigonometrique.pdf</strong><br>Corrigé : <strong>devoir-libre-corrige-calcul-trigonometrique.pdf</strong></p>", "astuces": "<p>Faites un schéma clair (angle, distance, cercle trigonométrique) avant d'appliquer les formules.</p>"},
   {"id": "concours-ensa-01-logique", "trackId": "concours-ensa", "type": "Séries & Correction", "title": "Logique (ENSA / ENSAM)", "pdfUrl": "./static/pdfs/concours/01_logique_planche.pdf", "exoPdfUrl": "./static/pdfs/concours/01_logique_planche_corriges.pdf", "desc": "Séries d'exercices et correction de concours : Logique.", "cours": "", "exercices": "<p>Thème : <strong>Logique</strong>. Ouvrez <strong>Séries d'exercices</strong> puis <strong>Correction des exercices</strong> dans la barre supérieure.</p>", "resume": "<p>Séries d'exercices : <strong>01_logique_planche.pdf</strong><br>Correction : <strong>01_logique_planche_corriges.pdf</strong>.</p>", "astuces": "<p>Traitez d'abord la série d'exercices avant de consulter la correction.</p>"},
   {"id": "concours-med-01-logique", "trackId": "concours-med", "type": "Séries & Correction", "title": "Logique (Médecine)", "pdfUrl": "./static/pdfs/concours/01_logique_planche.pdf", "exoPdfUrl": "./static/pdfs/concours/01_logique_planche_corriges.pdf", "desc": "Séries d'exercices et correction de concours : Logique.", "cours": "", "exercices": "<p>Thème : <strong>Logique</strong>. Ouvrez <strong>Séries d'exercices</strong> puis <strong>Correction des exercices</strong> dans la barre supérieure.</p>", "resume": "<p>Séries d'exercices : <strong>01_logique_planche.pdf</strong><br>Correction : <strong>01_logique_planche_corriges.pdf</strong>.</p>", "astuces": "<p>Traitez d'abord la série d'exercices avant de consulter la correction.</p>"},
   {"id": "concours-ensa-02-ensembles", "trackId": "concours-ensa", "type": "Séries & Correction", "title": "Ensembles (ENSA / ENSAM)", "pdfUrl": "./static/pdfs/concours/02_ensembles_planche.pdf", "exoPdfUrl": "./static/pdfs/concours/02_ensembles_planche_corriges.pdf", "desc": "Séries d'exercices et correction de concours : Ensembles.", "cours": "", "exercices": "<p>Thème : <strong>Ensembles</strong>. Ouvrez <strong>Séries d'exercices</strong> puis <strong>Correction des exercices</strong> dans la barre supérieure.</p>", "resume": "<p>Séries d'exercices : <strong>02_ensembles_planche.pdf</strong><br>Correction : <strong>02_ensembles_planche_corriges.pdf</strong>.</p>", "astuces": "<p>Traitez d'abord la série d'exercices avant de consulter la correction.</p>"},
@@ -591,7 +591,7 @@
       { q: "La négation de $(\forall x \in E, P(x))$ est :", options: ["$(\exists x \in E, \overline{P(x)})$", "$(\forall x \in E, \overline{P(x)})$", "$(\exists x \in E, P(x))$", "Aucune"], correct: 0, explanation: "Changer $\forall$ en $\exists$ et nier le prédicat." }
     ];
 
-    let courses = JSON.parse(localStorage.getItem("mathexcellence_courses_v18")) || DEFAULT_COURSES;
+    let courses = JSON.parse(localStorage.getItem("mathexcellence_courses_v19")) || DEFAULT_COURSES;
     let masteredIds = JSON.parse(localStorage.getItem("mathexcellence_mastered")) || [];
     let currentCycle = "all", currentTrack = "all", currentType = "all", searchQuery = "";
     let activeCourseId = null, quizIndex = 0, quizScore = 0;
@@ -821,13 +821,13 @@
         exercices: "<p>Exercices à compléter.</p>",
         astuces: "<p>Astuces à compléter.</p>"
       });
-      localStorage.setItem("mathexcellence_courses_v18", JSON.stringify(courses));
+      localStorage.setItem("mathexcellence_courses_v19", JSON.stringify(courses));
       document.getElementById("teacher-form").reset();
       updateLivePreview(); renderTracks(); renderCourses(); renderManageCourses();
     }
     function resetDefaultCourses() {
       courses = DEFAULT_COURSES;
-      localStorage.setItem("mathexcellence_courses_v18", JSON.stringify(courses));
+      localStorage.setItem("mathexcellence_courses_v19", JSON.stringify(courses));
       renderTracks(); renderCourses(); renderManageCourses();
     }
     function renderManageCourses() {
