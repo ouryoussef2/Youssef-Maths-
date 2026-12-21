@@ -717,6 +717,292 @@
         <p><strong>5.</strong> $13$ termes, $v_0 = 1$ et $v_{12} = 5$, donc $v_0 + \cdots + v_{12} = 13 \times \frac{1 + 5}{2} = 39$.</p>
       </div>
     </article>
+    <!-- DEVOIR LIBRE T1 -->
+    <article data-theme="analyse" class="devoir-card bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1 text-xs font-bold rounded-full bg-blue-100 text-blue-700">Analyse</span>
+          <span class="px-3 py-1 text-xs font-semibold rounded-full bg-teal-50 text-teal-800">Temps conseillé : 15 min</span>
+        </div>
+        <span class="text-xs text-slate-400">1ʳᵉ Bac S.Ex · STE / STM • Exercice T1</span>
+      </div>
+      <h2 class="text-xl font-bold text-slate-900 mb-3">Calcul Trigonométrique — Exercice 1 : Valeurs exactes et formules d’addition</h2>
+      <div class="text-slate-700 text-sm md:text-base space-y-2 mb-6">
+        <p>Soient $x \in \left]\frac{\pi}{2}, \pi\right[$ et $y \in \left]0, \frac{\pi}{2}\right[$ tels que $\sin x = \frac{3}{5}$ et $\cos y = \frac{12}{13}$.</p>
+        <ol class="list-decimal pl-5 space-y-1">
+          <li>Calculer $\cos x$ et $\sin y$.</li>
+          <li>En déduire les valeurs exactes de $\cos(x - y)$ et $\sin(x + y)$.</li>
+        </ol>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <button onclick="toggleDevoir('ind-dl-t1')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">💡 Indice</button>
+        <button onclick="toggleDevoir('cor-dl-t1')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-teal-600 text-white hover:bg-teal-700 transition">✓ Afficher / Masquer la proposition de corrigé</button>
+      </div>
+      <div id="ind-dl-t1" class="hidden mt-4 p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-sm text-amber-950">
+        <strong>Indice :</strong> Utilisez $\cos^2 x + \sin^2 x = 1$ en faisant attention au signe : sur $]\frac{\pi}{2}, \pi[$, $\cos x &lt; 0$ ; sur $]0, \frac{\pi}{2}[$, $\sin y &gt; 0$.
+      </div>
+      <div id="cor-dl-t1" class="hidden mt-4 p-5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 space-y-3">
+        <p class="font-bold text-teal-700">Proposition de corrigé :</p>
+        <p><strong>1.</strong> $\cos^2 x = 1 - \left(\frac{3}{5}\right)^2 = \frac{16}{25}$ et $\cos x &lt; 0$ donc $\cos x = -\frac{4}{5}$. De même, $\sin^2 y = 1 - \left(\frac{12}{13}\right)^2 = \frac{25}{169}$ et $\sin y &gt; 0$ donc $\sin y = \frac{5}{13}$.</p>
+        <p><strong>2.</strong> $\cos(x - y) = \cos x \cos y + \sin x \sin y = -\frac{48}{65} + \frac{15}{65} = -\frac{33}{65}$, et $\sin(x + y) = \sin x \cos y + \cos x \sin y = \frac{36}{65} - \frac{20}{65} = \frac{16}{65}$.</p>
+      </div>
+    </article>
+
+    <!-- DEVOIR LIBRE T2 -->
+    <article data-theme="analyse" class="devoir-card bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1 text-xs font-bold rounded-full bg-blue-100 text-blue-700">Analyse</span>
+          <span class="px-3 py-1 text-xs font-semibold rounded-full bg-teal-50 text-teal-800">Temps conseillé : 10 min</span>
+        </div>
+        <span class="text-xs text-slate-400">1ʳᵉ Bac S.Ex · STE / STM • Exercice T2</span>
+      </div>
+      <h2 class="text-xl font-bold text-slate-900 mb-3">Calcul Trigonométrique — Exercice 2 : Tangente d’une somme et d’une différence</h2>
+      <div class="text-slate-700 text-sm md:text-base space-y-2 mb-6">
+        <p>On donne $\tan \alpha = \frac{1}{2}$ et $\tan \beta = \frac{1}{3}$ avec $\alpha, \beta \in \left]0, \frac{\pi}{2}\right[$.</p>
+        <ol class="list-decimal pl-5 space-y-1">
+          <li>Calculer $\tan(\alpha + \beta)$ et $\tan(\alpha - \beta)$.</li>
+          <li>En déduire la valeur exacte de $\alpha + \beta$.</li>
+        </ol>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <button onclick="toggleDevoir('ind-dl-t2')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">💡 Indice</button>
+        <button onclick="toggleDevoir('cor-dl-t2')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-teal-600 text-white hover:bg-teal-700 transition">✓ Afficher / Masquer la proposition de corrigé</button>
+      </div>
+      <div id="ind-dl-t2" class="hidden mt-4 p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-sm text-amber-950">
+        <strong>Indice :</strong> Appliquez $\tan(\alpha + \beta) = \frac{\tan \alpha + \tan \beta}{1 - \tan \alpha \tan \beta}$ et encadrez $\alpha + \beta$ dans $]0, \pi[$.
+      </div>
+      <div id="cor-dl-t2" class="hidden mt-4 p-5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 space-y-3">
+        <p class="font-bold text-teal-700">Proposition de corrigé :</p>
+        <p><strong>1.</strong> $\tan(\alpha + \beta) = \frac{5/6}{5/6} = 1$, et $\tan(\alpha - \beta) = \frac{1/6}{7/6} = \frac{1}{7}$.</p>
+        <p><strong>2.</strong> Comme $\alpha + \beta \in ]0, \pi[$ et $\tan(\alpha + \beta) = 1$, on a $\alpha + \beta = \frac{\pi}{4}$.</p>
+      </div>
+    </article>
+
+    <!-- DEVOIR LIBRE T3 -->
+    <article data-theme="analyse" class="devoir-card bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1 text-xs font-bold rounded-full bg-blue-100 text-blue-700">Analyse</span>
+          <span class="px-3 py-1 text-xs font-semibold rounded-full bg-teal-50 text-teal-800">Temps conseillé : 15 min</span>
+        </div>
+        <span class="text-xs text-slate-400">1ʳᵉ Bac S.Ex · STE / STM • Exercice T3</span>
+      </div>
+      <h2 class="text-xl font-bold text-slate-900 mb-3">Calcul Trigonométrique — Exercice 3 : Duplication et identité</h2>
+      <div class="text-slate-700 text-sm md:text-base space-y-2 mb-6">
+        <ol class="list-decimal pl-5 space-y-1">
+          <li>Sachant que $\cos\left(\frac{\pi}{4}\right) = \frac{\sqrt{2}}{2}$, calculer $\cos\left(\frac{\pi}{8}\right)$ et $\sin\left(\frac{\pi}{8}\right)$.</li>
+          <li>Montrer que pour tout réel $x$ : $\sin^4 x + \cos^4 x = 1 - \frac{1}{2}\sin^2(2x)$.</li>
+        </ol>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <button onclick="toggleDevoir('ind-dl-t3')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">💡 Indice</button>
+        <button onclick="toggleDevoir('cor-dl-t3')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-teal-600 text-white hover:bg-teal-700 transition">✓ Afficher / Masquer la proposition de corrigé</button>
+      </div>
+      <div id="ind-dl-t3" class="hidden mt-4 p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-sm text-amber-950">
+        <strong>Indice :</strong> Utilisez $\cos^2 a = \frac{1 + \cos(2a)}{2}$ et $\sin^2 a = \frac{1 - \cos(2a)}{2}$ avec $a = \frac{\pi}{8}$. Pour 2, pensez à $a^2 + b^2 = (a + b)^2 - 2ab$.
+      </div>
+      <div id="cor-dl-t3" class="hidden mt-4 p-5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 space-y-3">
+        <p class="font-bold text-teal-700">Proposition de corrigé :</p>
+        <p><strong>1.</strong> $\cos^2\frac{\pi}{8} = \frac{2 + \sqrt{2}}{4}$ et $\sin^2\frac{\pi}{8} = \frac{2 - \sqrt{2}}{4}$. Comme $\frac{\pi}{8} \in ]0, \frac{\pi}{2}[$, $\cos\frac{\pi}{8} = \frac{\sqrt{2 + \sqrt{2}}}{2}$ et $\sin\frac{\pi}{8} = \frac{\sqrt{2 - \sqrt{2}}}{2}$.</p>
+        <p><strong>2.</strong> $\sin^4 x + \cos^4 x = (\sin^2 x + \cos^2 x)^2 - 2\sin^2 x\cos^2 x = 1 - \frac{1}{2}\sin^2(2x)$.</p>
+      </div>
+    </article>
+
+    <!-- DEVOIR LIBRE T4 -->
+    <article data-theme="analyse" class="devoir-card bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1 text-xs font-bold rounded-full bg-blue-100 text-blue-700">Analyse</span>
+          <span class="px-3 py-1 text-xs font-semibold rounded-full bg-teal-50 text-teal-800">Temps conseillé : 15 min</span>
+        </div>
+        <span class="text-xs text-slate-400">1ʳᵉ Bac S.Ex · STE / STM • Exercice T4</span>
+      </div>
+      <h2 class="text-xl font-bold text-slate-900 mb-3">Calcul Trigonométrique — Exercice 4 : Produit-somme et somme-produit</h2>
+      <div class="text-slate-700 text-sm md:text-base space-y-2 mb-6">
+        <ol class="list-decimal pl-5 space-y-1">
+          <li>Calculer la valeur exacte de $A = \cos\left(\frac{\pi}{12}\right)\cos\left(\frac{5\pi}{12}\right)$.</li>
+          <li>Montrer que pour tout réel $x$ : $\sin x + \sin(3x) + \sin(5x) = \sin(3x)(1 + 2\cos(2x))$.</li>
+        </ol>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <button onclick="toggleDevoir('ind-dl-t4')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">💡 Indice</button>
+        <button onclick="toggleDevoir('cor-dl-t4')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-teal-600 text-white hover:bg-teal-700 transition">✓ Afficher / Masquer la proposition de corrigé</button>
+      </div>
+      <div id="ind-dl-t4" class="hidden mt-4 p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-sm text-amber-950">
+        <strong>Indice :</strong> Pour $A$, utilisez $\cos a\cos b = \frac{1}{2}[\cos(a+b)+\cos(a-b)]$. Pour 2, regroupez $\sin(5x) + \sin x$.
+      </div>
+      <div id="cor-dl-t4" class="hidden mt-4 p-5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 space-y-3">
+        <p class="font-bold text-teal-700">Proposition de corrigé :</p>
+        <p><strong>1.</strong> $A = \frac{1}{2}\left[\cos\frac{\pi}{2} + \cos\frac{\pi}{3}\right] = \frac{1}{2}\left(0 + \frac{1}{2}\right) = \frac{1}{4}$.</p>
+        <p><strong>2.</strong> $\sin(5x) + \sin x = 2\sin(3x)\cos(2x)$, donc $\sin x + \sin(3x) + \sin(5x) = \sin(3x)(1 + 2\cos(2x))$.</p>
+      </div>
+    </article>
+
+    <!-- DEVOIR LIBRE T5 -->
+    <article data-theme="analyse" class="devoir-card bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1 text-xs font-bold rounded-full bg-blue-100 text-blue-700">Analyse</span>
+          <span class="px-3 py-1 text-xs font-semibold rounded-full bg-teal-50 text-teal-800">Temps conseillé : 15 min</span>
+        </div>
+        <span class="text-xs text-slate-400">1ʳᵉ Bac S.Ex · STE / STM • Exercice T5</span>
+      </div>
+      <h2 class="text-xl font-bold text-slate-900 mb-3">Calcul Trigonométrique — Exercice 5 : Réduction $r\cos(x - \varphi)$</h2>
+      <div class="text-slate-700 text-sm md:text-base space-y-2 mb-6">
+        <p>On considère l’expression $f(x) = \sqrt{3}\cos x + \sin x$.</p>
+        <ol class="list-decimal pl-5 space-y-1">
+          <li>Écrire $f(x)$ sous la forme $r\cos(x - \varphi)$ avec $r &gt; 0$ et $\varphi \in ]-\pi, \pi]$.</li>
+          <li>En déduire la valeur maximale de $f(x)$ sur $\mathbb{R}$ ainsi que les réels $x \in [0, 2\pi]$ où elle est atteinte.</li>
+        </ol>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <button onclick="toggleDevoir('ind-dl-t5')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">💡 Indice</button>
+        <button onclick="toggleDevoir('cor-dl-t5')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-teal-600 text-white hover:bg-teal-700 transition">✓ Afficher / Masquer la proposition de corrigé</button>
+      </div>
+      <div id="ind-dl-t5" class="hidden mt-4 p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-sm text-amber-950">
+        <strong>Indice :</strong> Calculez $r = \sqrt{(\sqrt{3})^2 + 1^2} = 2$ puis factorisez $f(x)$ par $2$.
+      </div>
+      <div id="cor-dl-t5" class="hidden mt-4 p-5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 space-y-3">
+        <p class="font-bold text-teal-700">Proposition de corrigé :</p>
+        <p><strong>1.</strong> $f(x) = 2\left(\cos\frac{\pi}{6}\cos x + \sin\frac{\pi}{6}\sin x\right) = 2\cos\left(x - \frac{\pi}{6}\right)$.</p>
+        <p><strong>2.</strong> Le maximum de $f$ sur $\mathbb{R}$ est $2$, atteint sur $[0, 2\pi]$ uniquement en $x = \frac{\pi}{6}$.</p>
+      </div>
+    </article>
+
+    <!-- DEVOIR LIBRE T6 -->
+    <article data-theme="analyse" class="devoir-card bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1 text-xs font-bold rounded-full bg-blue-100 text-blue-700">Analyse</span>
+          <span class="px-3 py-1 text-xs font-semibold rounded-full bg-teal-50 text-teal-800">Temps conseillé : 25 min</span>
+        </div>
+        <span class="text-xs text-slate-400">1ʳᵉ Bac S.Ex · STE / STM • Exercice T6</span>
+      </div>
+      <h2 class="text-xl font-bold text-slate-900 mb-3">Calcul Trigonométrique — Exercice 6 : Équation, inéquation et signe</h2>
+      <div class="text-slate-700 text-sm md:text-base space-y-2 mb-6">
+        <p>Pour tout réel $x$, on pose : $g(x) = \cos x - \cos(3x) + \sqrt{3}\sin(2x)$.</p>
+        <ol class="list-decimal pl-5 space-y-1">
+          <li>En utilisant une formule somme-produit, montrer que $g(x) = \sin(2x)(2\sin x + \sqrt{3})$.</li>
+          <li>Résoudre dans $\mathbb{R}$ l’équation $g(x) = 0$.</li>
+          <li>Résoudre dans $[0, 2\pi]$ l’inéquation $g(x) \ge 0$, puis en déduire le signe de $g\left(\frac{5\pi}{4}\right)$.</li>
+        </ol>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <button onclick="toggleDevoir('ind-dl-t6')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">💡 Indice</button>
+        <button onclick="toggleDevoir('cor-dl-t6')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-teal-600 text-white hover:bg-teal-700 transition">✓ Afficher / Masquer la proposition de corrigé</button>
+      </div>
+      <div id="ind-dl-t6" class="hidden mt-4 p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-sm text-amber-950">
+        <strong>Indice :</strong> Transformez $\cos x - \cos(3x) = -2\sin(2x)\sin(-x) = 2\sin(2x)\sin x$, puis factorisez par $\sin(2x)$.
+      </div>
+      <div id="cor-dl-t6" class="hidden mt-4 p-5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 space-y-3">
+        <p class="font-bold text-teal-700">Proposition de corrigé :</p>
+        <p><strong>1.</strong> $g(x) = 2\sin(2x)\sin x + \sqrt{3}\sin(2x) = \sin(2x)(2\sin x + \sqrt{3})$.</p>
+        <p><strong>2.</strong> $S_{\mathbb{R}} = \left\{\frac{k\pi}{2};\, -\frac{\pi}{3} + 2k\pi;\, \frac{4\pi}{3} + 2k\pi \mid k \in \mathbb{Z}\right\}$.</p>
+        <p><strong>3.</strong> $S_{[0, 2\pi]} = \left[0, \frac{\pi}{2}\right] \cup \left[\pi, \frac{4\pi}{3}\right] \cup \left[\frac{3\pi}{2}, \frac{5\pi}{3}\right] \cup \{2\pi\}$. Comme $\frac{5\pi}{4} \in ]\pi, \frac{4\pi}{3}[$, $g\left(\frac{5\pi}{4}\right) &gt; 0$.</p>
+      </div>
+    </article>
+
+    <!-- DEVOIR LIBRE T7 -->
+    <article data-theme="analyse" class="devoir-card bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1 text-xs font-bold rounded-full bg-blue-100 text-blue-700">Analyse</span>
+          <span class="px-3 py-1 text-xs font-semibold rounded-full bg-teal-50 text-teal-800">Temps conseillé : 20 min</span>
+        </div>
+        <span class="text-xs text-slate-400">1ʳᵉ Bac S.Ex · STE / STM • Synthèse T7</span>
+      </div>
+      <h2 class="text-xl font-bold text-slate-900 mb-3">Calcul Trigonométrique — Exercice 7 : Panneau solaire intelligent</h2>
+      <div class="text-slate-700 text-sm md:text-base space-y-2 mb-6">
+        <p>La puissance (en kW) d’un panneau solaire incliné d’un angle $x \in \left[0, \frac{\pi}{2}\right]$ est modélisée par : $$P(x) = \sqrt{3}\sin(2x) + 2\cos^2 x - 1$$</p>
+        <ol class="list-decimal pl-5 space-y-1">
+          <li>Montrer que $P(x) = \sqrt{3}\sin(2x) + \cos(2x)$, puis l’écrire sous la forme $2\cos\left(2x - \frac{\pi}{3}\right)$.</li>
+          <li>Déterminer la puissance maximale et l’angle optimal $x_0 \in \left[0, \frac{\pi}{2}\right]$.</li>
+          <li>Résoudre dans $\left[0, \frac{\pi}{2}\right]$ l’inéquation $P(x) \ge \sqrt{2}$.</li>
+        </ol>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <button onclick="toggleDevoir('ind-dl-t7')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">💡 Indice</button>
+        <button onclick="toggleDevoir('cor-dl-t7')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-teal-600 text-white hover:bg-teal-700 transition">✓ Afficher / Masquer la proposition de corrigé</button>
+      </div>
+      <div id="ind-dl-t7" class="hidden mt-4 p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-sm text-amber-950">
+        <strong>Indice :</strong> Utilisez $2\cos^2 x - 1 = \cos(2x)$, puis posez $t = 2x - \frac{\pi}{3} \in \left[-\frac{\pi}{3}, \frac{2\pi}{3}\right]$.
+      </div>
+      <div id="cor-dl-t7" class="hidden mt-4 p-5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 space-y-3">
+        <p class="font-bold text-teal-700">Proposition de corrigé :</p>
+        <p><strong>1.</strong> $P(x) = \sqrt{3}\sin(2x) + \cos(2x) = 2\cos\left(2x - \frac{\pi}{3}\right)$.</p>
+        <p><strong>2.</strong> $P_{\max} = 2\,\text{kW}$, atteinte pour $x_0 = \frac{\pi}{6}$ ($30^\circ$).</p>
+        <p><strong>3.</strong> $\cos\left(2x - \frac{\pi}{3}\right) \ge \frac{\sqrt{2}}{2} \iff -\frac{\pi}{4} \le 2x - \frac{\pi}{3} \le \frac{\pi}{4} \iff x \in \left[\frac{\pi}{24}, \frac{7\pi}{24}\right]$ (entre $7{,}5^\circ$ et $52{,}5^\circ$).</p>
+      </div>
+    </article>
+
+    <!-- DEVOIR LIBRE T8 -->
+    <article data-theme="analyse" class="devoir-card bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1 text-xs font-bold rounded-full bg-blue-100 text-blue-700">Analyse</span>
+          <span class="px-3 py-1 text-xs font-semibold rounded-full bg-teal-50 text-teal-800">Temps conseillé : 20 min</span>
+        </div>
+        <span class="text-xs text-slate-400">1ʳᵉ Bac S.Ex · STE / STM • Synthèse T8</span>
+      </div>
+      <h2 class="text-xl font-bold text-slate-900 mb-3">Calcul Trigonométrique — Exercice 8 : La marée au port</h2>
+      <div class="text-slate-700 text-sm md:text-base space-y-2 mb-6">
+        <p>Dans un port, la hauteur d’eau (en m) à l’instant $t \in [0, 12]$ (en h) est : $$h(t) = 4 + \sqrt{3}\cos\left(\frac{\pi}{6}t\right) + \sin\left(\frac{\pi}{6}t\right)$$</p>
+        <ol class="list-decimal pl-5 space-y-1">
+          <li>Réduire $\sqrt{3}\cos\left(\frac{\pi}{6}t\right) + \sin\left(\frac{\pi}{6}t\right)$ et en déduire l’écriture réduite de $h(t)$.</li>
+          <li>Déterminer les hauteurs maximale et minimale ainsi que les heures correspondantes dans $[0, 12]$.</li>
+          <li>Résoudre $h(t) \ge 5$ dans $[0, 12]$ et en déduire les horaires d’accès au port.</li>
+        </ol>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <button onclick="toggleDevoir('ind-dl-t8')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">💡 Indice</button>
+        <button onclick="toggleDevoir('cor-dl-t8')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-teal-600 text-white hover:bg-teal-700 transition">✓ Afficher / Masquer la proposition de corrigé</button>
+      </div>
+      <div id="ind-dl-t8" class="hidden mt-4 p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-sm text-amber-950">
+        <strong>Indice :</strong> Factorisez par $2$ pour obtenir $h(t) = 4 + 2\cos\left(\frac{\pi}{6}(t - 1)\right)$.
+      </div>
+      <div id="cor-dl-t8" class="hidden mt-4 p-5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 space-y-3">
+        <p class="font-bold text-teal-700">Proposition de corrigé :</p>
+        <p><strong>1.</strong> $h(t) = 4 + 2\cos\left(\frac{\pi}{6}t - \frac{\pi}{6}\right) = 4 + 2\cos\left(\frac{\pi}{6}(t - 1)\right)$.</p>
+        <p><strong>2.</strong> $h_{\max} = 6\,\text{m}$ à $t = 1\,\text{h}$, et $h_{\min} = 2\,\text{m}$ à $t = 7\,\text{h}$.</p>
+        <p><strong>3.</strong> $\cos\left(\frac{\pi}{6}(t - 1)\right) \ge \frac{1}{2}$ donne $S = [0, 3] \cup [11, 12]$ (accès possible de $0\,\text{h}$ à $3\,\text{h}$, puis de $11\,\text{h}$ à $12\,\text{h}$).</p>
+      </div>
+    </article>
+
+    <!-- DEVOIR LIBRE T9 -->
+    <article data-theme="analyse" class="devoir-card bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1 text-xs font-bold rounded-full bg-blue-100 text-blue-700">Analyse</span>
+          <span class="px-3 py-1 text-xs font-semibold rounded-full bg-teal-50 text-teal-800">Temps conseillé : 25 min</span>
+        </div>
+        <span class="text-xs text-slate-400">1ʳᵉ Bac S.Ex · STE / STM • Synthèse T9</span>
+      </div>
+      <h2 class="text-xl font-bold text-slate-900 mb-3">Calcul Trigonométrique — Exercice 9 : Terrasse semi-circulaire</h2>
+      <div class="text-slate-700 text-sm md:text-base space-y-2 mb-6">
+        <p>Une terrasse rectangulaire $ABCD$ est inscrite dans un demi-cercle de centre $O$ et de rayon $R = 10\,\text{m}$ ($A, B$ sur le diamètre, $C, D$ sur le demi-cercle), avec $x = (\overrightarrow{OB}, \overrightarrow{OC}) \in \left]0, \frac{\pi}{2}\right[$.</p>
+        <ol class="list-decimal pl-5 space-y-1">
+          <li>Exprimer $AB$ et $BC$ en fonction de $x$.</li>
+          <li>Montrer que l’aire est $S(x) = 100\sin(2x)\,\text{m}^2$, puis déterminer l’aire maximale et l’angle optimal $x_0$.</li>
+          <li>Montrer que la longueur de la balustrade $L(x) = AD + DC + CB$ vaut $20\sqrt{2}\cos\left(x - \frac{\pi}{4}\right)$.</li>
+          <li>Résoudre $S(x) \ge 50$ dans $\left]0, \frac{\pi}{2}\right[$.</li>
+        </ol>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <button onclick="toggleDevoir('ind-dl-t9')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">💡 Indice</button>
+        <button onclick="toggleDevoir('cor-dl-t9')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-teal-600 text-white hover:bg-teal-700 transition">✓ Afficher / Masquer la proposition de corrigé</button>
+      </div>
+      <div id="ind-dl-t9" class="hidden mt-4 p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-sm text-amber-950">
+        <strong>Indice :</strong> Dans $OBC$ rectangle en $B$, $OB = 10\cos x$, $BC = 10\sin x$, et par symétrie $AB = 2OB$. Utilisez ensuite $\sin(2x) = 2\sin x\cos x$.
+      </div>
+      <div id="cor-dl-t9" class="hidden mt-4 p-5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 space-y-3">
+        <p class="font-bold text-teal-700">Proposition de corrigé :</p>
+        <p><strong>1.</strong> $AB = 20\cos x$ et $BC = 10\sin x$.</p>
+        <p><strong>2.</strong> $S(x) = 200\sin x\cos x = 100\sin(2x)\,\text{m}^2$. $S_{\max} = 100\,\text{m}^2$ pour $x_0 = \frac{\pi}{4}$.</p>
+        <p><strong>3.</strong> $L(x) = 20(\sin x + \cos x) = 20\sqrt{2}\cos\left(x - \frac{\pi}{4}\right)$.</p>
+        <p><strong>4.</strong> $\sin(2x) \ge \frac{1}{2}$ sur $]0, \pi[$ donne $S = \left[\frac{\pi}{12}, \frac{5\pi}{12}\right]$ (de $15^\circ$ à $75^\circ$).</p>
+      </div>
+    </article>
   </main>
 
   <!-- Pied de page -->
