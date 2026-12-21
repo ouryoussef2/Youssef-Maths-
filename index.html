@@ -414,7 +414,7 @@
           exoPdfUrl: ch.exoPdf,
           desc: ch.desc,
           cours: ch.latex,
-          exercices: `<p>Série d'exercices associée : ouvrez le <strong>PDF Série</strong> pour pratiquer tous les exercices de <strong>${ch.title}</strong>.</p>`,
+          exercices: `<p>Série d'exercices associée : ouvrez le <strong>PDF Série</strong> pour pratiquer tous les exercices de <strong>${ch.title}</strong>.</p>` + (ch.slug === "suites" ? `<div class="mt-4 flex flex-wrap gap-3"><a href="./static/pdfs/1bac-sex/exercices/devoir-libre-suites-numeriques.pdf" target="_blank" class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700">Devoir Libre — Énoncé (PDF) ↗</a><a href="./static/pdfs/1bac-sex/exercices/devoir-libre-corrige-suites-numeriques.pdf" target="_blank" class="px-4 py-2 rounded-lg bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700">Devoir Libre — Corrigé (PDF) ↗</a></div>` : ch.slug === "trigo" ? `<div class="mt-4 flex flex-wrap gap-3"><a href="./static/pdfs/1bac-sex/exercices/devoir-libre-calcul-trigonometrique.pdf" target="_blank" class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700">Devoir Libre — Énoncé (PDF) ↗</a><a href="./static/pdfs/1bac-sex/exercices/devoir-libre-corrige-calcul-trigonometrique.pdf" target="_blank" class="px-4 py-2 rounded-lg bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700">Devoir Libre — Corrigé (PDF) ↗</a></div>` : ""),
           resume: `<p>Cours PDF : <strong>${ch.pdfName}</strong>.</p>`,
           astuces: `<p>Commencez par les exercices d'application directe avant de passer aux questions de synthèse.</p>`
         }];
@@ -591,7 +591,7 @@
       { q: "La négation de $(\forall x \in E, P(x))$ est :", options: ["$(\exists x \in E, \overline{P(x)})$", "$(\forall x \in E, \overline{P(x)})$", "$(\exists x \in E, P(x))$", "Aucune"], correct: 0, explanation: "Changer $\forall$ en $\exists$ et nier le prédicat." }
     ];
 
-    let courses = JSON.parse(localStorage.getItem("mathexcellence_courses_v19")) || DEFAULT_COURSES;
+    let courses = JSON.parse(localStorage.getItem("mathexcellence_courses_v20")) || DEFAULT_COURSES;
     let masteredIds = JSON.parse(localStorage.getItem("mathexcellence_mastered")) || [];
     let currentCycle = "all", currentTrack = "all", currentType = "all", searchQuery = "";
     let activeCourseId = null, quizIndex = 0, quizScore = 0;
@@ -702,10 +702,10 @@
       const exoPdfBtn = document.getElementById("reader-exo-pdf-btn");
       const isConcoursCard = String(c.trackId || "").startsWith("concours-");
       if (pdfBtn.querySelector("span")) {
-        pdfBtn.querySelector("span").textContent = isConcoursCard ? "Séries d'exercices" : "PDF Cours";
+        pdfBtn.querySelector("span").textContent = isConcoursCard ? "Séries d'exercices" : (c.type === "Devoir Libre & Corrigé" ? "Devoir Libre (PDF)" : "PDF Cours");
       }
       if (exoPdfBtn.querySelector("span")) {
-        exoPdfBtn.querySelector("span").textContent = isConcoursCard ? "Correction des exercices" : "PDF Série";
+        exoPdfBtn.querySelector("span").textContent = isConcoursCard ? "Correction des exercices" : (c.type === "Devoir Libre & Corrigé" ? "Corrigé (PDF)" : "PDF Série");
       }
       if (c.pdfUrl) {
         pdfBtn.href = encodeURI(c.pdfUrl);
@@ -821,13 +821,13 @@
         exercices: "<p>Exercices à compléter.</p>",
         astuces: "<p>Astuces à compléter.</p>"
       });
-      localStorage.setItem("mathexcellence_courses_v19", JSON.stringify(courses));
+      localStorage.setItem("mathexcellence_courses_v20", JSON.stringify(courses));
       document.getElementById("teacher-form").reset();
       updateLivePreview(); renderTracks(); renderCourses(); renderManageCourses();
     }
     function resetDefaultCourses() {
       courses = DEFAULT_COURSES;
-      localStorage.setItem("mathexcellence_courses_v19", JSON.stringify(courses));
+      localStorage.setItem("mathexcellence_courses_v20", JSON.stringify(courses));
       renderTracks(); renderCourses(); renderManageCourses();
     }
     function renderManageCourses() {
