@@ -72,7 +72,8 @@
     const timerEl = document.getElementById('timer');
     const backBtn = document.getElementById('back-btn');
 
-    let selectedBranch = 'lycee';
+    let selectedBranch = new URLSearchParams(location.search).get('branch') || 'lycee';
+    if (!BRANCHES[selectedBranch]) selectedBranch = 'lycee';
     let activeTrack = null;
     let answers = {};
     let checked = {};
@@ -192,7 +193,8 @@
     app.addEventListener('input', e => {
       if (e.target.dataset.input) { answers[e.target.dataset.input] = e.target.value; }
     });
-    window.addEventListener('load', renderHub);
+    renderHub();
+    window.addEventListener('load', renderMath);
   </script>
 </body>
 </html>
