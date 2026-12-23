@@ -1,833 +1,198 @@
-<!DOCTYPE html>
-<html lang="fr" class="scroll-smooth">
+<!doctype html>
+<html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="QCM chronométré de mathématiques pour préparer les concours et le Bac Sciences Maths avec corrections détaillées — MathExcellence." />
-  <title>QCM Chronométré — MathExcellence</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    window.MathJax = {
-      tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']],
-        displayMath: [['$$', '$$'], ['\\[', '\\]']]
-      }
-    };
-  </script>
-  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <title>QCM Chronométré — Lycée, Concours & Supérieur | MathExcellence</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root { --paper:#F7F6F2; --ink:#111827; --muted:#4B5563; --line:#E5E7EB; --cobalt:#1E3A8A; --ok:#047857; --err:#B91C1C; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--paper); color:var(--ink); line-height:1.55; }
+    header { background:#fff; border-bottom:1px solid var(--line); padding:14px 20px; position:sticky; top:0; z-index:20; }
+    .wrap { max-width:1040px; margin:0 auto; }
+    .bar { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .brand { font-weight:700; color:var(--cobalt); text-decoration:none; font-size:1.05rem; }
+    .nav-right { display:flex; align-items:center; gap:12px; }
+    .timer { font-family:ui-monospace,monospace; font-weight:600; color:var(--cobalt); background:#F3F4F6; border:1px solid var(--line); border-radius:6px; padding:4px 10px; font-size:0.9rem; }
+    main { padding:32px 20px 64px; }
+    h1 { font-size:clamp(1.6rem,3vw,2.3rem); margin:0 0 8px; letter-spacing:-0.02em; }
+    .lead { color:var(--muted); margin:0 0 28px; max-width:65ch; }
+    .branches { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin-bottom:28px; }
+    .branch { text-align:left; background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px; cursor:pointer; color:var(--ink); }
+    .branch.active { background:var(--cobalt); border-color:var(--cobalt); color:#fff; }
+    .branch .count { font-family:ui-monospace,monospace; font-size:0.78rem; color:var(--cobalt); margin-bottom:6px; }
+    .branch.active .count { color:#DBEAFE; }
+    .branch h2 { margin:0 0 6px; font-size:1.15rem; }
+    .branch p { margin:0; font-size:0.86rem; color:var(--muted); }
+    .branch.active p { color:#E0E7FF; }
+    .packs { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:16px; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:22px; margin-bottom:16px; }
+    .pack-meta { display:flex; justify-content:space-between; font-size:0.78rem; color:var(--cobalt); font-weight:600; margin-bottom:8px; }
+    .card h3 { margin:0 0 6px; font-size:1.15rem; }
+    .card p { margin:0 0 16px; color:var(--muted); font-size:0.9rem; }
+    .btn { background:var(--cobalt); color:#fff; border:none; border-radius:8px; padding:10px 16px; font-weight:600; cursor:pointer; font-size:0.9rem; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+    .btn:hover { background:#1E40AF; }
+    .btn-outline { background:#fff; color:var(--ink); border:1px solid #D1D5DB; border-radius:8px; padding:9px 14px; font-weight:500; cursor:pointer; font-size:0.88rem; }
+    .btn-outline:hover { border-color:var(--cobalt); color:var(--cobalt); }
+    .opts { display:grid; gap:10px; margin-top:14px; }
+    .opt { display:flex; gap:12px; align-items:center; width:100%; text-align:left; background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px 14px; cursor:pointer; font-size:0.95rem; }
+    .opt:hover { border-color:var(--cobalt); }
+    .opt.selected { border-color:var(--cobalt); background:#EFF6FF; }
+    .opt.correct { border-color:var(--ok); background:#ECFDF5; color:#064E3B; }
+    .opt.wrong { border-color:var(--err); background:#FEF2F2; color:#7F1D1D; }
+    input[type="text"] { width:100%; padding:10px 12px; border:1px solid #D1D5DB; border-radius:8px; font-size:0.95rem; margin-top:10px; }
+    .actions { display:flex; gap:10px; margin-top:14px; flex-wrap:wrap; align-items:center; }
+    .exp { margin-top:14px; padding:14px; border-radius:8px; background:#F9FAFB; border:1px solid var(--line); font-size:0.9rem; }
+    .exp.ok { border-color:#A7F3D0; background:#ECFDF5; }
+    .exp.err { border-color:#FECACA; background:#FEF2F2; }
+    .q-meta { display:flex; justify-content:space-between; font-size:0.78rem; color:#6B7280; margin-bottom:8px; font-weight:600; }
+    .q-prompt { font-size:1.02rem; font-weight:500; color:var(--ink); margin:0; }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased">
-
-  <!-- Barre de navigation -->
-  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-200">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-      <a href="index.html" class="text-xl font-extrabold tracking-tight text-indigo-700">
-        Math<span class="text-slate-900">Excellence</span>
-      </a>
-      <nav class="flex flex-wrap items-center gap-5 text-sm font-medium text-slate-600">
-        <a href="index.html" class="hover:text-indigo-600 transition">Accueil</a>
-        <a href="cours.html" class="hover:text-indigo-600 transition">Fiches de Cours</a>
-        <a href="exercices.html" class="hover:text-indigo-600 transition">Exercices Corrigés</a>
-        <a href="annales.html" class="hover:text-indigo-600 transition">Astuces & Annales</a>
-        <a href="qcm.html" class="text-indigo-600 font-semibold">QCM Chronométré</a>
-      </nav>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="./index.html" id="top-link">← MathExcellence</a>
+      <div class="nav-right">
+        <span id="score" class="timer" style="display:none">Score : 0</span>
+        <span id="timer" class="timer" style="display:none">00:00</span>
+        <button type="button" id="back-btn" class="btn-outline" style="display:none">← Branches QCM</button>
+      </div>
     </div>
   </header>
-
-  <!-- En-tête + Minuteur -->
-  <section class="bg-gradient-to-br from-slate-900 via-indigo-950 to-violet-900 text-white py-12 px-4">
-    <div class="max-w-4xl mx-auto text-center">
-      <span class="inline-block px-3 py-1 text-xs font-semibold uppercase tracking-wider bg-indigo-500/20 border border-indigo-400/30 rounded-full mb-4">
-        Mode Concours • 5 Questions • 10 Minutes
-      </span>
-      <h1 class="text-3xl md:text-4xl font-extrabold mb-3">
-        QCM Chronométré de Mathématiques
-      </h1>
-      <p class="text-indigo-100 text-sm md:text-base max-w-2xl mx-auto mb-6">
-        Répondez aux questions avant la fin du chrono, puis validez votre copie pour obtenir votre score et l'explication détaillée.
-      </p>
-
-      <!-- Barre du chronomètre -->
-      <div class="inline-flex flex-wrap items-center justify-center gap-4 bg-white/10 backdrop-blur border border-white/15 rounded-2xl px-6 py-3">
-        <div class="flex items-center gap-2">
-          <span class="text-xs uppercase tracking-wider text-indigo-200">Temps restant :</span>
-          <span id="timer-display" class="font-mono text-2xl font-extrabold text-amber-300">10:00</span>
-        </div>
-        <button id="btn-start" onclick="demarrerQCM()" class="px-4 py-1.5 rounded-lg text-sm font-semibold bg-emerald-500 hover:bg-emerald-600 text-white transition">
-          ▶ Démarrer le chrono
-        </button>
-        <button onclick="reinitialiserQCM()" class="px-3 py-1.5 rounded-lg text-sm font-medium bg-white/15 hover:bg-white/25 text-white transition">
-          ↺ Réinitialiser
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Zone de résultat -->
-  <div id="resultat-box" class="hidden max-w-4xl mx-auto px-4 pt-8">
-    <div class="bg-white border-2 border-indigo-500 rounded-2xl p-6 shadow-md text-center">
-      <p class="text-sm font-semibold uppercase tracking-wider text-indigo-600 mb-1">Résultat de votre session</p>
-      <p id="score-texte" class="text-3xl font-extrabold text-slate-900 mb-2"></p>
-      <p id="message-score" class="text-sm text-slate-600"></p>
-    </div>
-  </div>
-
-  <!-- Questions du QCM -->
-  <main class="max-w-4xl mx-auto px-4 py-10 space-y-6">
-
-    <!-- Q1 -->
-    <div class="qcm-question bg-white rounded-2xl border border-slate-200 shadow-sm p-6" data-correct="B">
-      <div class="flex items-center justify-between mb-3">
-        <span class="text-xs font-bold px-3 py-1 rounded-full bg-blue-100 text-blue-700">Question 1 • Analyse</span>
-        <span class="text-xs text-slate-400">2 pts</span>
-      </div>
-      <p class="font-semibold text-slate-900 mb-4">Quelle est la limite $\lim_{x \to 0^+} x \ln(x)$ ?</p>
-      <div class="space-y-2 text-sm">
-        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
-          <input type="radio" name="q1" value="A" class="text-indigo-600">
-          <span>A. $-\infty$</span>
-        </label>
-        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
-          <input type="radio" name="q1" value="B" class="text-indigo-600">
-          <span>B. $0$</span>
-        </label>
-        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
-          <input type="radio" name="q1" value="C" class="text-indigo-600">
-          <span>C. $1$</span>
-        </label>
-        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
-          <input type="radio" name="q1" value="D" class="text-indigo-600">
-          <span>D. La limite n'existe pas</span>
-        </label>
-      </div>
-      <div class="explication hidden mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700">
-        <strong>Réponse B :</strong> Par croissance comparée au voisinage de $0^+$, $\lim_{x \to 0^+} x \ln(x) = 0$.
-      </div>
-    </div>
-
-    <!-- Q2 -->
-    <div class="qcm-question bg-white rounded-2xl border border-slate-200 shadow-sm p-6" data-correct="C">
-      <div class="flex items-center justify-between mb-3">
-        <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700">Question 2 • Nombres Complexes</span>
-        <span class="text-xs text-slate-400">2 pts</span>
-      </div>
-      <p class="font-semibold text-slate-900 mb-4">Pour $z = 1 + i\sqrt{3}$, quel est le couple $(\text{module}, \text{argument principal})$ ?</p>
-      <div class="space-y-2 text-sm">
-        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
-          <input type="radio" name="q2" value="A" class="text-indigo-600">
-          <span>A. $\left(2,\, \frac{\pi}{6}\right)$</span>
-        </label>
-        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
-          <input type="radio" name="q2" value="B" class="text-indigo-600">
-          <span>B. $\left(\sqrt{3},\, \frac{\pi}{3}\right)$</span>
-        </label>
-        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
-          <input type="radio" name="q2" value="C" class="text-indigo-600">
-          <span>C. $\left(2,\, \frac{\pi}{3}\right)$</span>
-        </label>
-        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
-          <input type="radio" name="q2" value="D" class="text-indigo-600">
-          <span>D. $\left(4,\, -\frac{\pi}{3}\right)$</span>
-        </label>
-      </div>
-      <div class="explication hidden mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700">
-        <strong>Réponse C :</strong> $|z| = \sqrt{1^2 + (\sqrt{3})^2} = 2$ et $z = 2\left(\frac{1}{2} + i\frac{\sqrt{3}}{2}\right) = 2e^{i\frac{\pi}{3}}$.
-      </div>
-    </div>
-
-    <!-- Q3 -->
-    <div class="qcm-question bg-white rounded-2xl border border-slate-200 shadow-sm p-6" data-correct="A">
-      <div class="flex items-center justify-between mb-3">
-        <span class="text-xs font-bold px-3 py-1 rounded-full bg-purple-100 text-purple-700">Question 3 • Probabilités</span>
-        <span class="text-xs text-slate-400">2 pts</span>
-      </div>
-      <p class="font-semibold text-slate-900 mb-4">Si $A$ et $B$ sont deux événements indépendants tels que $P(A) = 0{,}4$ et $P(B) = 0{,}5$, que vaut $P(A \cup B)$ ?</p>
-      <div class="space-y-2 text-sm">
-        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
-          <input type="radio" name="q3" value="A" class="text-indigo-600">
-          <span>A. $0{,}7$</span>
-        </label>
-        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
-          <input type="radio" name="q3" value="B" class="text-indigo-600">
-          <span>B. $0{,}9$</span>
-        </label>
-        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
-          <input type="radio" name="q3" value="C" class="text-indigo-600">
-          <span>C. $0{,}2$</span>
-        </label>
-        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
-          <input type="radio" name="q3" value="D" class="text-indigo-600">
-          <span>D. $0{,}6$</span>
-        </label>
-      </div>
-      <div class="explication hidden mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700">
-        <strong>Réponse A :</strong> $P(A \cap B) = P(A)P(B) = 0{,}2$, donc $P(A \cup B) = 0{,}4 + 0{,}5 - 0{,}2 = 0{,}7$.
-      </div>
-    </div>
-
-    <!-- Q4 -->
-    <div class="qcm-question bg-white rounded-2xl border border-slate-200 shadow-sm p-6" data-correct="D">
-      <div class="flex items-center justify-between mb-3">
-        <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700">Question 4 • Arithmétique</span>
-        <span class="text-xs text-slate-400">2 pts</span>
-      </div>
-      <p class="font-semibold text-slate-900 mb-4">Quel est le reste de la division euclidienne de $2^{20}$ par $3$ ?</p>
-      <div class="space-y-2 text-sm">
-        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
-          <input type="radio" name="q4" value="A" class="text-indigo-600">
-          <span>A. $0$</span>
-        </label>
-        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
-          <input type="radio" name="q4" value="B" class="text-indigo-600">
-          <span>B. $2$</span>
-        </label>
-        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
-          <input type="radio" name="q4" value="C" class="text-indigo-600">
-          <span>C. $3$</span>
-        </label>
-        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
-          <input type="radio" name="q4" value="D" class="text-indigo-600">
-          <span>D. $1$</span>
-        </label>
-      </div>
-      <div class="explication hidden mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700">
-        <strong>Réponse D :</strong> $2 \equiv -1 \pmod 3$, donc $2^{20} = (2^2)^{10} = 4^{10} \equiv 1^{10} \equiv 1 \pmod 3$.
-      </div>
-    </div>
-
-    <!-- Q5 -->
-    <div class="qcm-question bg-white rounded-2xl border border-slate-200 shadow-sm p-6" data-correct="B">
-      <div class="flex items-center justify-between mb-3">
-        <span class="text-xs font-bold px-3 py-1 rounded-full bg-blue-100 text-blue-700">Question 5 • Calcul Intégral</span>
-        <span class="text-xs text-slate-400">2 pts</span>
-      </div>
-      <p class="font-semibold text-slate-900 mb-4">Que vaut l'intégrale $\int_0^1 2x e^{x^2}\,dx$ ?</p>
-      <div class="space-y-2 text-sm">
-        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
-          <input type="radio" name="q5" value="A" class="text-indigo-600">
-          <span>A. $e - 2$</span>
-        </label>
-        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
-          <input type="radio" name="q5" value="B" class="text-indigo-600">
-          <span>B. $e - 1$</span>
-        </label>
-        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
-          <input type="radio" name="q5" value="C" class="text-indigo-600">
-          <span>C. $e$</span>
-        </label>
-        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
-          <input type="radio" name="q5" value="D" class="text-indigo-600">
-          <span>D. $2(e - 1)$</span>
-        </label>
-      </div>
-      <div class="explication hidden mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700">
-        <strong>Réponse B :</strong> La fonction $x \mapsto e^{x^2}$ est une primitive de $x \mapsto 2x e^{x^2}$, d'où $\Big[e^{x^2}\Big]_0^1 = e^1 - e^0 = e - 1$.
-      </div>
-    </div>
-    <!-- Q6 -->
-    <div class="qcm-question bg-white rounded-2xl border border-slate-200 shadow-sm p-6" data-correct="C">
-      <div class="flex items-center justify-between mb-3">
-        <span class="text-xs font-bold px-3 py-1 rounded-full bg-blue-100 text-blue-700">Question 6 • Suites</span>
-        <span class="text-xs text-slate-400">2 pts</span>
-      </div>
-      <p class="font-semibold text-slate-900 mb-4">Soit $(u_n)_{n \ge 0}$ la suite géométrique de premier terme $u_0 = 3$ et de raison $q = \frac{1}{2}$. Que vaut la somme $S_n = \sum_{k=0}^{n} u_k$ lorsque $n \to +\infty$ ?</p>
-      <div class="space-y-2 text-sm">
-        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
-          <input type="radio" name="q6" value="A" class="text-indigo-600">
-          <span>A. $3$</span>
-        </label>
-        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
-          <input type="radio" name="q6" value="B" class="text-indigo-600">
-          <span>B. $\frac{3}{2}$</span>
-        </label>
-        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
-          <input type="radio" name="q6" value="C" class="text-indigo-600">
-          <span>C. $6$</span>
-        </label>
-        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
-          <input type="radio" name="q6" value="D" class="text-indigo-600">
-          <span>D. $+\infty$</span>
-        </label>
-      </div>
-      <div class="explication hidden mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700">
-        <strong>Réponse C :</strong> Comme $|q| = \frac{1}{2} < 1$, la série géométrique converge vers $\frac{u_0}{1 - q} = \frac{3}{1 - \frac{1}{2}} = \frac{3}{\frac{1}{2}} = 6$.
-      </div>
-    </div>
-
-    <!-- Q7 -->
-    <div class="qcm-question bg-white rounded-2xl border border-slate-200 shadow-sm p-6" data-correct="A">
-      <div class="flex items-center justify-between mb-3">
-        <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700">Question 7 • Matrices</span>
-        <span class="text-xs text-slate-400">2 pts</span>
-      </div>
-      <p class="font-semibold text-slate-900 mb-4">Soit $M = \begin{pmatrix} 2 & 3 \\ 1 & 2 \end{pmatrix}$. Quel est le déterminant $\det(M)$ ?</p>
-      <div class="space-y-2 text-sm">
-        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
-          <input type="radio" name="q7" value="A" class="text-indigo-600">
-          <span>A. $1$</span>
-        </label>
-        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
-          <input type="radio" name="q7" value="B" class="text-indigo-600">
-          <span>B. $7$</span>
-        </label>
-        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
-          <input type="radio" name="q7" value="C" class="text-indigo-600">
-          <span>C. $-1$</span>
-        </label>
-        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
-          <input type="radio" name="q7" value="D" class="text-indigo-600">
-          <span>D. $4$</span>
-        </label>
-      </div>
-      <div class="explication hidden mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700">
-        <strong>Réponse A :</strong> $\det(M) = 2 \times 2 - 3 \times 1 = 4 - 3 = 1$.
-      </div>
-    </div>
-
-    <!-- Q8 -->
-    <div class="qcm-question bg-white rounded-2xl border border-slate-200 shadow-sm p-6" data-correct="D">
-      <div class="flex items-center justify-between mb-3">
-        <span class="text-xs font-bold px-3 py-1 rounded-full bg-blue-100 text-blue-700">Question 8 • Équations Différentielles</span>
-        <span class="text-xs text-slate-400">2 pts</span>
-      </div>
-      <p class="font-semibold text-slate-900 mb-4">Quelle est la solution générale sur $\mathbb{R}$ de l'équation différentielle $y' - 3y = 0$ ?</p>
-      <div class="space-y-2 text-sm">
-        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
-          <input type="radio" name="q8" value="A" class="text-indigo-600">
-          <span>A. $y(x) = C e^{-3x}$ ($C \in \mathbb{R}$)</span>
-        </label>
-        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
-          <input type="radio" name="q8" value="B" class="text-indigo-600">
-          <span>B. $y(x) = C e^{\frac{x}{3}}$ ($C \in \mathbb{R}$)</span>
-        </label>
-        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
-          <input type="radio" name="q8" value="C" class="text-indigo-600">
-          <span>C. $y(x) = 3 C e^{x}$ ($C \in \mathbb{R}$)</span>
-        </label>
-        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
-          <input type="radio" name="q8" value="D" class="text-indigo-600">
-          <span>D. $y(x) = C e^{3x}$ ($C \in \mathbb{R}$)</span>
-        </label>
-      </div>
-      <div class="explication hidden mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700">
-        <strong>Réponse D :</strong> L'équation $y' = ay$ admet pour solutions générales $y(x) = C e^{ax}$ avec $C \in \mathbb{R}$ ; ici $a = 3$.
-      </div>
-    </div>
-    <!-- QCM 1BSET : Limites d'une fonction numérique -->
-    <section data-theme="limites" class="qcm-section bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8 space-y-6">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
-        <div>
-          <span class="px-3 py-1 text-xs font-bold rounded-full bg-blue-100 text-blue-700">1ʳᵉ Bac SE / T • Limites</span>
-          <h2 class="text-xl font-bold text-slate-900 mt-2">QCM — Limites d'une fonction numérique</h2>
-        </div>
-        <span class="text-xs text-slate-400">4 questions</span>
-      </div>
-
-      <!-- Question L1 -->
-      <div class="qcm-item space-y-2" data-correct="b">
-        <p class="font-semibold text-slate-900">1. Soit $f(x) = \frac{4x^2 - 1}{2x - 1}$ pour $x \neq \frac{1}{2}$. Quelle est la valeur de $\lim_{x \to \frac{1}{2}} f(x)$ ?</p>
-        <div class="space-y-1 text-sm text-slate-700 pl-2">
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-lim1" value="a"> a) $0$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-lim1" value="b"> b) $2$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-lim1" value="c"> c) $+\infty$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-lim1" value="d"> d) $\frac{1}{2}$</label>
-        </div>
-        <p class="qcm-explication hidden text-xs md:text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg p-3">
-          <strong>Réponse b) $2$ :</strong> Pour $x \neq \frac{1}{2}$, $f(x) = \frac{(2x - 1)(2x + 1)}{2x - 1} = 2x + 1$, qui tend vers $2\left(\frac{1}{2}\right) + 1 = 2$ quand $x \to \frac{1}{2}$.
-        </p>
-      </div>
-
-      <!-- Question L2 -->
-      <div class="qcm-item space-y-2" data-correct="c">
-        <p class="font-semibold text-slate-900">2. Quelle est la limite $\lim_{x \to -\infty} \frac{6x^3 + 2x - 5}{2x^3 - 3x^2 + 1}$ ?</p>
-        <div class="space-y-1 text-sm text-slate-700 pl-2">
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-lim2" value="a"> a) $-\infty$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-lim2" value="b"> b) $+\infty$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-lim2" value="c"> c) $3$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-lim2" value="d"> d) $0$</label>
-        </div>
-        <p class="qcm-explication hidden text-xs md:text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg p-3">
-          <strong>Réponse c) $3$ :</strong> En l'infini, une fraction rationnelle a la même limite que le quotient de ses termes de plus haut degré : $\lim_{x \to -\infty} \frac{6x^3}{2x^3} = 3$.
-        </p>
-      </div>
-
-      <!-- Question L3 -->
-      <div class="qcm-item space-y-2" data-correct="a">
-        <p class="font-semibold text-slate-900">3. Si $\lim_{x \to 3^+} g(x) = +\infty$, alors la courbe $(\mathcal{C}_g)$ admet :</p>
-        <div class="space-y-1 text-sm text-slate-700 pl-2">
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-lim3" value="a"> a) une asymptote verticale d'équation $x = 3$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-lim3" value="b"> b) une asymptote horizontale d'équation $y = 3$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-lim3" value="c"> c) une asymptote horizontale d'équation $y = 0$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-lim3" value="d"> d) aucune asymptote</label>
-        </div>
-        <p class="qcm-explication hidden text-xs md:text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg p-3">
-          <strong>Réponse a) :</strong> Une limite infinie en un réel $x_0 = 3$ correspond à une asymptote verticale d'équation $x = 3$.
-        </p>
-      </div>
-
-      <!-- Question L4 -->
-      <div class="qcm-item space-y-2" data-correct="b">
-        <p class="font-semibold text-slate-900">4. Quelle est la valeur de $\lim_{x \to 0} \frac{\sin(5x)}{x}$ ?</p>
-        <div class="space-y-1 text-sm text-slate-700 pl-2">
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-lim4" value="a"> a) $1$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-lim4" value="b"> b) $5$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-lim4" value="c"> c) $0$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-lim4" value="d"> d) $\frac{1}{5}$</label>
-        </div>
-        <p class="qcm-explication hidden text-xs md:text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg p-3">
-          <strong>Réponse b) $5$ :</strong> $\frac{\sin(5x)}{x} = 5 \cdot \frac{\sin(5x)}{5x} \xrightarrow[x \to 0]{} 5 \times 1 = 5$.
-        </p>
-      </div>
-    </section>
-
-    <!-- QCM 1BSET : Dérivation d'une fonction numérique -->
-    <section data-theme="derivation" class="qcm-section bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8 space-y-6">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
-        <div>
-          <span class="px-3 py-1 text-xs font-bold rounded-full bg-indigo-100 text-indigo-700">1ʳᵉ Bac SE / T • Dérivation</span>
-          <h2 class="text-xl font-bold text-slate-900 mt-2">QCM — Dérivation d'une fonction numérique</h2>
-        </div>
-        <span class="text-xs text-slate-400">4 questions</span>
-      </div>
-
-      <!-- Question D1 -->
-      <div class="qcm-item space-y-2" data-correct="c">
-        <p class="font-semibold text-slate-900">1. Pour tout $x \in \mathbb{R}$, la dérivée de $f(x) = (2x + 1)^3$ est :</p>
-        <div class="space-y-1 text-sm text-slate-700 pl-2">
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-der1" value="a"> a) $3(2x + 1)^2$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-der1" value="b"> b) $2(2x + 1)^2$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-der1" value="c"> c) $6(2x + 1)^2$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-der1" value="d"> d) $6(2x + 1)^3$</label>
-        </div>
-        <p class="qcm-explication hidden text-xs md:text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg p-3">
-          <strong>Réponse c) $6(2x + 1)^2$ :</strong> Par la dérivée de $u^3$, on a $3 \times u' \times u^2 = 3 \times 2 \times (2x + 1)^2 = 6(2x + 1)^2$.
-        </p>
-      </div>
-
-      <!-- Question D2 -->
-      <div class="qcm-item space-y-2" data-correct="a">
-        <p class="font-semibold text-slate-900">2. Quelle est l'équation réduite de la tangente à $(\mathcal{C}_f)$ au point d'abscisse $x_0 = 1$ si $f(1) = 4$ et $f'(1) = -2$ ?</p>
-        <div class="space-y-1 text-sm text-slate-700 pl-2">
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-der2" value="a"> a) $y = -2x + 6$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-der2" value="b"> b) $y = -2x + 2$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-der2" value="c"> c) $y = 4x - 2$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-der2" value="d"> d) $y = -4x + 8$</label>
-        </div>
-        <p class="qcm-explication hidden text-xs md:text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg p-3">
-          <strong>Réponse a) $y = -2x + 6$ :</strong> $y = f'(1)(x - 1) + f(1) = -2(x - 1) + 4 = -2x + 6$.
-        </p>
-      </div>
-
-      <!-- Question D3 -->
-      <div class="qcm-item space-y-2" data-correct="b">
-        <p class="font-semibold text-slate-900">3. Pour $x &gt; 0$, la dérivée de $h(x) = \sqrt{x^2 + 9}$ est :</p>
-        <div class="space-y-1 text-sm text-slate-700 pl-2">
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-der3" value="a"> a) $\frac{1}{2\sqrt{x^2 + 9}}$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-der3" value="b"> b) $\frac{x}{\sqrt{x^2 + 9}}$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-der3" value="c"> c) $\frac{2x}{\sqrt{x^2 + 9}}$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-der3" value="d"> d) $2x\sqrt{x^2 + 9}$</label>
-        </div>
-        <p class="qcm-explication hidden text-xs md:text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg p-3">
-          <strong>Réponse b) $\frac{x}{\sqrt{x^2 + 9}}$ :</strong> $(\sqrt{u})' = \frac{u'}{2\sqrt{u}} = \frac{2x}{2\sqrt{x^2 + 9}} = \frac{x}{\sqrt{x^2 + 9}}$.
-        </p>
-      </div>
-
-      <!-- Question D4 -->
-      <div class="qcm-item space-y-2" data-correct="d">
-        <p class="font-semibold text-slate-900">4. Si une fonction $f$ est dérivable en $x_0$, alors elle est nécessairement :</p>
-        <div class="space-y-1 text-sm text-slate-700 pl-2">
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-der4" value="a"> a) croissante en $x_0$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-der4" value="b"> b) nulle en $x_0$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-der4" value="c"> c) positive au voisinage de $x_0$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-der4" value="d"> d) continue en $x_0$</label>
-        </div>
-        <p class="qcm-explication hidden text-xs md:text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg p-3">
-          <strong>Réponse d) continue en $x_0$ :</strong> La dérivabilité en un point entraîne toujours la continuité en ce point (la réciproque étant fausse).
-        </p>
-      </div>
-    </section>
-
-   
-<!-- QCM 1BSET : Suites numériques -->
-    <section data-theme="suites" class="qcm-section bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8 space-y-6">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
-        <div>
-          <span class="px-3 py-1 text-xs font-bold rounded-full bg-blue-100 text-blue-700">1ʳᵉ Bac SE / T • Suites numériques</span>
-          <h2 class="text-xl font-bold text-slate-900 mt-2">QCM — Suites numériques</h2>
-        </div>
-        <span class="text-xs text-slate-400">3 questions</span>
-      </div>
-
-      <!-- Question S1 -->
-      <div class="qcm-item space-y-2" data-correct="b">
-        <p class="font-semibold text-slate-900">1. Soit $(u_n)_{n \ge 0}$ une suite arithmétique de premier terme $u_0 = 3$ et de raison $r = -2$. Quelle est la valeur de $u_{10}$ ?</p>
-        <div class="space-y-1 text-sm text-slate-700 pl-2">
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-suit1" value="a"> a) $23$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-suit1" value="b"> b) $-17$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-suit1" value="c"> c) $-19$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-suit1" value="d"> d) $17$</label>
-        </div>
-        <p class="qcm-explication hidden text-xs md:text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg p-3">
-          <strong>Réponse b) $-17$ :</strong> $u_{10} = u_0 + 10r = 3 + 10(-2) = 3 - 20 = -17$.
-        </p>
-      </div>
-
-      <!-- Question S2 -->
-      <div class="qcm-item space-y-2" data-correct="c">
-        <p class="font-semibold text-slate-900">2. Soit $(v_n)_{n \ge 0}$ une suite géométrique de premier terme $v_0 = 2$ et de raison $q = 3$. Quelle est la somme $S = v_0 + v_1 + v_2 + v_3$ ?</p>
-        <div class="space-y-1 text-sm text-slate-700 pl-2">
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-suit2" value="a"> a) $54$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-suit2" value="b"> b) $26$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-suit2" value="c"> c) $80$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-suit2" value="d"> d) $160$</label>
-        </div>
-        <p class="qcm-explication hidden text-xs md:text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg p-3">
-          <strong>Réponse c) $80$ :</strong> Il y a $4$ termes ($n - p + 1 = 3 - 0 + 1 = 4$), donc $S = v_0 \cdot \frac{1 - q^4}{1 - q} = 2 \cdot \frac{1 - 81}{1 - 3} = 2 \times 40 = 80$.
-        </p>
-      </div>
-
-      <!-- Question S3 -->
-      <div class="qcm-item space-y-2" data-correct="a">
-        <p class="font-semibold text-slate-900">3. Pour tout $n \in \mathbb{N}$, la suite définie par $w_n = \frac{2n + 1}{n + 1}$ est :</p>
-        <div class="space-y-1 text-sm text-slate-700 pl-2">
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-suit3" value="a"> a) strictement croissante et bornée</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-suit3" value="b"> b) strictement décroissante et minorée par $2$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-suit3" value="c"> c) arithmétique de raison $2$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-suit3" value="d"> d) géométrique de raison $\frac{1}{2}$</label>
-        </div>
-        <p class="qcm-explication hidden text-xs md:text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg p-3">
-          <strong>Réponse a) :</strong> On écrit $w_n = 2 - \frac{1}{n + 1}$. Comme $\frac{1}{n + 1}$ décroît strictement vers $0$, $w_n$ croît strictement de $w_0 = 1$ vers $2$ : elle est donc strictement croissante et bornée ($1 \le w_n &lt; 2$).
-        </p>
-      </div>
-    </section>
-
-    <a href="./qcm-derivation-1bac.html">QCM La Dérivation — 1BAC BIOF (35 questions)</a>
-
-    <!-- QCM 1BSET : Calcul trigonométrique -->
-    <section data-theme="trigo" class="qcm-section bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8 space-y-6">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
-        <div>
-          <span class="px-3 py-1 text-xs font-bold rounded-full bg-emerald-100 text-emerald-700">1ʳᵉ Bac SE / T • Calcul trigonométrique</span>
-          <h2 class="text-xl font-bold text-slate-900 mt-2">QCM — Calcul trigonométrique</h2>
-        </div>
-        <span class="text-xs text-slate-400">3 questions</span>
-      </div>
-
-      <!-- Question T1 -->
-      <div class="qcm-item space-y-2" data-correct="d">
-        <p class="font-semibold text-slate-900">1. Pour tout réel $x$, l'expression $\cos(2x) + 2\sin^2 x$ est égale à :</p>
-        <div class="space-y-1 text-sm text-slate-700 pl-2">
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-trig1" value="a"> a) $2\cos(2x)$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-trig1" value="b"> b) $4\sin^2 x$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-trig1" value="c"> c) $0$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-trig1" value="d"> d) $1$</label>
-        </div>
-        <p class="qcm-explication hidden text-xs md:text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg p-3">
-          <strong>Réponse d) $1$ :</strong> Comme $\cos(2x) = 1 - 2\sin^2 x$, on a $(1 - 2\sin^2 x) + 2\sin^2 x = 1$.
-        </p>
-      </div>
-
-      <!-- Question T2 -->
-      <div class="qcm-item space-y-2" data-correct="b">
-        <p class="font-semibold text-slate-900">2. Quelle est la valeur de $\cos\left(\frac{\pi}{3}\right)\cos\left(\frac{\pi}{6}\right) - \sin\left(\frac{\pi}{3}\right)\sin\left(\frac{\pi}{6}\right)$ ?</p>
-        <div class="space-y-1 text-sm text-slate-700 pl-2">
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-trig2" value="a"> a) $\frac{1}{2}$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-trig2" value="b"> b) $0$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-trig2" value="c"> c) $1$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-trig2" value="d"> d) $\frac{\sqrt{3}}{2}$</label>
-        </div>
-        <p class="qcm-explication hidden text-xs md:text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg p-3">
-          <strong>Réponse b) $0$ :</strong> C'est la formule d'addition $\cos(a + b)$ avec $a = \frac{\pi}{3}$ et $b = \frac{\pi}{6}$, soit $\cos\left(\frac{\pi}{2}\right) = 0$.
-        </p>
-      </div>
-
-      <!-- Question T3 -->
-      <div class="qcm-item space-y-2" data-correct="c">
-        <p class="font-semibold text-slate-900">3. Dans $[0, 2\pi[$, combien l'équation $\cos x = \frac{\sqrt{2}}{2}$ admet-elle de solutions ?</p>
-        <div class="space-y-1 text-sm text-slate-700 pl-2">
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-trig3" value="a"> a) $0$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-trig3" value="b"> b) $1$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-trig3" value="c"> c) $2$ (les réels $\frac{\pi}{4}$ et $\frac{7\pi}{4}$)</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-trig3" value="d"> d) $4$</label>
-        </div>
-        <p class="qcm-explication hidden text-xs md:text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg p-3">
-          <strong>Réponse c) :</strong> $\cos x = \cos\left(\frac{\pi}{4}\right)$ donne $x \equiv \frac{\pi}{4} \pmod{2\pi}$ ou $x \equiv -\frac{\pi}{4} \equiv \frac{7\pi}{4} \pmod{2\pi}$, soit $2$ solutions dans $[0, 2\pi[$.
-        </p>
-      </div>
-    </section>
-
-    <!-- QCM 1BSET : Étude analytique du produit scalaire -->
-    <section data-theme="produit-scalaire" class="qcm-section bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8 space-y-6">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
-        <div>
-          <span class="px-3 py-1 text-xs font-bold rounded-full bg-indigo-100 text-indigo-700">1ʳᵉ Bac SE / T • Produit scalaire</span>
-          <h2 class="text-xl font-bold text-slate-900 mt-2">QCM — Étude analytique du produit scalaire</h2>
-        </div>
-        <span class="text-xs text-slate-400">3 questions</span>
-      </div>
-
-      <!-- Question PS1 -->
-      <div class="qcm-item space-y-2" data-correct="a">
-        <p class="font-semibold text-slate-900">1. Dans un repère orthonormé, on donne $\vec{u}(3, -2)$ et $\vec{v}(4, k)$. Pour quelle valeur de $k$ les vecteurs $\vec{u}$ et $\vec{v}$ sont-ils orthogonaux ?</p>
-        <div class="space-y-1 text-sm text-slate-700 pl-2">
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-ps1" value="a"> a) $k = 6$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-ps1" value="b"> b) $k = -6$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-ps1" value="c"> c) $k = \frac{3}{2}$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-ps1" value="d"> d) $k = -\frac{8}{3}$</label>
-        </div>
-        <p class="qcm-explication hidden text-xs md:text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg p-3">
-          <strong>Réponse a) $k = 6$ :</strong> $\vec{u} \cdot \vec{v} = 3 \times 4 + (-2)k = 12 - 2k = 0 \iff k = 6$.
-        </p>
-      </div>
-
-      <!-- Question PS2 -->
-      <div class="qcm-item space-y-2" data-correct="c">
-        <p class="font-semibold text-slate-900">2. Quelle est la distance du point $A(1, 2)$ à la droite $(D)$ d'équation $3x - 4y + 10 = 0$ ?</p>
-        <div class="space-y-1 text-sm text-slate-700 pl-2">
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-ps2" value="a"> a) $\frac{5}{7}$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-ps2" value="b"> b) $1$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-ps2" value="c"> c) $\frac{15}{5} = 3$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-ps2" value="d"> d) $5$</label>
-        </div>
-        <p class="qcm-explication hidden text-xs md:text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg p-3">
-          <strong>Réponse c) $3$ :</strong> $d(A, (D)) = \frac{|3(1) - 4(2) + 10|}{\sqrt{3^2 + (-4)^2}} = \frac{|3 - 8 + 10|}{5} = \frac{5}{5} = 1$ — attention à bien calculer : $|3 - 8 + 10| = 5$, donc $\frac{5}{5} = 1$ (la bonne valeur numérique est $1$ ; vérifiez l'option b) $1$ ou corrigez le texte de l'option c) selon votre choix).
-        </p>
-      </div>
-
-      <!-- Question PS3 -->
-      <div class="qcm-item space-y-2" data-correct="b">
-        <p class="font-semibold text-slate-900">3. Quel est le centre $\Omega$ du cercle $(\mathcal{C})$ d'équation $x^2 + y^2 - 6x + 4y - 3 = 0$ ?</p>
-        <div class="space-y-1 text-sm text-slate-700 pl-2">
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-ps3" value="a"> a) $\Omega(-3, 2)$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-ps3" value="b"> b) $\Omega(3, -2)$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-ps3" value="c"> c) $\Omega(6, -4)$</label>
-          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q-ps3" value="d"> d) $\Omega(-6, 4)$</label>
-        </div>
-        <p class="qcm-explication hidden text-xs md:text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg p-3">
-          <strong>Réponse b) $\Omega(3, -2)$ :</strong> $(x - 3)^2 - 9 + (y + 2)^2 - 4 - 3 = 0 \iff (x - 3)^2 + (y + 2)^2 = 16$, donc le centre est $\Omega(3, -2)$ et le rayon est $R = 4$.
-        </p>
-      </div>
-    </section>
-     <!-- Bouton de validation -->
-    <div class="text-center pt-4">
-      <button onclick="validerQCM()" class="px-8 py-3.5 rounded-xl text-base font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md transition">
-        Valider mon QCM et voir le corrigé
-      </button>
-    </div>
-  </main>
-
-  <!-- Pied de page -->
-  <footer class="border-t border-slate-200 bg-white py-8 px-4 text-center text-sm text-slate-500">
-    <p>© 2026 <strong>MathExcellence</strong> — Plateforme de Cours, Résumés & Exercices Corrigés de Mathématiques.</p>
-  </footer>
-
+  <main class="wrap" id="app"></main>
   <script>
-    const DUREE_INITIALE = 10 * 60; // 10 minutes en secondes
-    let tempsRestant = DUREE_INITIALE;
-    let intervalle = null;
-    let dejaValide = false;
+    const BRANCHES = {"lycee":{"id":"lycee","label":"QCM Lycée","shortLabel":"Lycée","description":"1ère Bac & 2ème Bac (BIOF / SE / SM) : dérivation, suites, trigonométrie et fonctions."},"concours":{"id":"concours","label":"QCM Concours","shortLabel":"Concours","description":"Entraînement chronométré type ENSA, ENSAM, FMP, FMD et CNC sur les grands classiques."},"superieur":{"id":"superieur","label":"QCM Supérieur","shortLabel":"Supérieur","description":"CPGE & Faculté (MPSI, PCSI, MIP) : DL, intégrales, équations différentielles et algèbre linéaire."}};
+    const TRACKS = [{"id":"derivation-1bac-biof","branch":"lycee","branchLabel":"QCM Lycée","title":"La Dérivation — 1BAC BIOF","level":"1ère Bac BIOF","subtitle":"Évaluation interactive complète : taux de variation, tangente, approximation affine, dérivées usuelles et dérivabilité à droite / à gauche.","durationMinutes":41,"questions":[{"id":1,"type":"mcq","typeLabel":"Choix multiple","prompt":"Quelle est la fonction affine tangente $u(x)$ de $f(x)=\\frac{1}{x}$ au point d’abscisse $a=2$ ?","options":[{"id":"A","label":"A","text":"$u(x)=-\\frac{x}{4}-1$"},{"id":"B","label":"B","text":"$u(x)=-\\frac{x}{2}+1$"},{"id":"C","label":"C","text":"$u(x)=-\\frac{x}{4}+1$"},{"id":"D","label":"D","text":"$u(x)=\\frac{x}{4}+\\frac{1}{2}$"}],"correctOptionId":"C","displayAnswer":"$u(x)=-\\frac{x}{4}+1$","explanation":"On a $f(2)=\\frac{1}{2}$ et $f'(x)=-\\frac{1}{x^2}$, d’où $f'(2)=-\\frac{1}{4}$. Donc $u(x)=-\\frac{1}{4}(x-2)+\\frac{1}{2}=-\\frac{x}{4}+\\frac{1}{2}+\\frac{1}{2}=-\\frac{x}{4}+1$."},{"id":2,"type":"calc","typeLabel":"Calcul","prompt":"Soit $f(x)=\\frac{1}{x}$. En utilisant la deuxième formulation $f'(a)=\\lim_{h\\to 0}\\frac{f(a+h)-f(a)}{h}$, calculer la valeur de $f'(2)$.","acceptedAnswers":["-1/4","-0.25","-0,25","-\\frac{1}{4}","-0.250"],"displayAnswer":"$-\\frac{1}{4}$ (soit $-0{,}25$)","placeholder":"Ex. -1/4 ou -0,25","explanation":"Pour $h\\neq 0$ et $2+h\\neq 0$, $\\frac{f(2+h)-f(2)}{h}=\\frac{\\frac{1}{2+h}-\\frac{1}{2}}{h}=\\frac{2-(2+h)}{2h(2+h)}=\\frac{-1}{2(2+h)}$. Lorsque $h\\to 0$, cette limite vaut $-\\frac{1}{4}$."},{"id":3,"type":"truefalse","typeLabel":"Vrai / Faux","prompt":"Sur la courbe représentative d’une fonction, le taux de variation $\\frac{f(x)-f(a)}{x-a}$ correspond géométriquement à la pente de la droite tangente en $a$.","options":[{"id":"A","label":"A","text":"Vrai"},{"id":"B","label":"B","text":"Faux"}],"correctOptionId":"B","displayAnswer":"Faux","explanation":"Le taux de variation $\\frac{f(x)-f(a)}{x-a}$ est la pente de la droite sécante $(AM)$ passant par $A(a,f(a))$ et $M(x,f(x))$. C’est sa limite quand $x\\to a$ qui donne la pente de la tangente en $a$."},{"id":4,"type":"calc","typeLabel":"Calcul","prompt":"En utilisant la fonction affine tangente de $f(x)=x^3$ en $a=1$, donner la valeur approchée de $(1{,}002)^3$.","acceptedAnswers":["1.006","1,006"],"displayAnswer":"$1{,}006$","placeholder":"Ex. 1,006","explanation":"On a $f(1)=1$ et $f'(x)=3x^2$, donc $f'(1)=3$. L’approximation affine en $1$ donne $u(x)=3(x-1)+1$. Pour $x=1{,}002$, $(1{,}002)^3 \\approx 3(0{,}002)+1 = 1{,}006$."},{"id":5,"type":"calc","typeLabel":"Calcul","prompt":"En utilisant l’approximation affine $f(a+h)\\approx f'(a)h+f(a)$ avec $f(x)=\\sqrt{x}$, calculer la valeur approchée de $\\sqrt{4{,}04}$.","acceptedAnswers":["2.01","2,01"],"displayAnswer":"$2{,}01$","placeholder":"Ex. 2,01","explanation":"On pose $a=4$ et $h=0{,}04$. On a $f(4)=2$ et $f'(x)=\\frac{1}{2\\sqrt{x}}$, donc $f'(4)=\\frac{1}{4}=0{,}25$. Ainsi $\\sqrt{4{,}04} \\approx 0{,}25 \\times 0{,}04 + 2 = 2{,}01$."},{"id":6,"type":"mcq","typeLabel":"Choix multiple","prompt":"Pour $d(t)=5t^2$ (en mètres, $t$ en secondes), quelle est la vitesse instantanée de la balle à l’instant $t=3$ s exprimée en km/h ?","options":[{"id":"A","label":"A","text":"60 km/h"},{"id":"B","label":"B","text":"120 km/h"},{"id":"C","label":"C","text":"108 km/h"},{"id":"D","label":"D","text":"30 km/h"}],"correctOptionId":"C","displayAnswer":"108 km/h","explanation":"La vitesse instantanée est $v(t)=d'(t)=10t$. À $t=3$ s, $v(3)=30\\text{ m/s}$. En multipliant par $3{,}6$ pour convertir en km/h : $30 \\times 3{,}6 = 108\\text{ km/h}$."},{"id":7,"type":"truefalse","typeLabel":"Vrai / Faux","prompt":"Une fonction $f$ est dérivable en un point $a$ si et seulement si elle est dérivable à droite et à gauche en $a$ et $f'_d(a)=f'_g(a)$.","options":[{"id":"A","label":"A","text":"Vrai"},{"id":"B","label":"B","text":"Faux"}],"correctOptionId":"A","displayAnswer":"Vrai","explanation":"C’est la caractérisation fondamentale de la dérivabilité en un point : la limite du taux de variation en $a$ existe et est finie si et seulement si les limites à droite et à gauche existent, sont finies et sont égales."},{"id":8,"type":"fill","typeLabel":"Texte à trous","prompt":"Si $f$ est dérivable en $a$, la fonction affine tangente à $f$ en $a$ s’écrit sous la forme $u(x)=f'(a)(x-a)+$ _____.","acceptedAnswers":["f(a)"],"displayAnswer":"$f(a)$","placeholder":"Complétez la formule…","explanation":"L’équation de la tangente au point d’abscisse $a$ est $y=f'(a)(x-a)+f(a)$. La fonction affine tangente associée est donc $u(x)=f'(a)(x-a)+f(a)$."},{"id":9,"type":"mcq","typeLabel":"Choix multiple","prompt":"Soit $f(x)=3x^2-x+5$. Quelle est la limite du taux de variation $\\lim_{x\\to -2}\\frac{f(x)-f(-2)}{x-(-2)}$ ?","options":[{"id":"A","label":"A","text":"-7"},{"id":"B","label":"B","text":"-13"},{"id":"C","label":"C","text":"19"},{"id":"D","label":"D","text":"13"}],"correctOptionId":"B","displayAnswer":"-13","explanation":"Cette limite est par définition $f'(-2)$. Comme $f'(x)=6x-1$, on obtient $f'(-2)=6(-2)-1=-13$."},{"id":10,"type":"mcq","typeLabel":"Choix multiple","prompt":"Quelle est la dérivée de la fonction sinus sur $\\mathbb{R}$ ?","options":[{"id":"A","label":"A","text":"$\\cos x$"},{"id":"B","label":"B","text":"$\\sin x$"},{"id":"C","label":"C","text":"$-\\cos x$"},{"id":"D","label":"D","text":"$-\\sin x$"}],"correctOptionId":"A","displayAnswer":"$\\cos x$","explanation":"Pour tout réel $x$, la fonction sinus est dérivable et $(\\sin x)' = \\cos x$."},{"id":11,"type":"mcq","typeLabel":"Choix multiple","prompt":"Quel est un vecteur directeur de la droite tangente à la courbe d’une fonction dérivable $f$ au point d’abscisse $a$ ?","options":[{"id":"A","label":"A","text":"$\\vec{u}(1;-f'(a))$"},{"id":"B","label":"B","text":"$\\vec{u}(a;f(a))$"},{"id":"C","label":"C","text":"$\\vec{u}(1;f'(a))$"},{"id":"D","label":"D","text":"$\\vec{u}(f'(a);1)$"}],"correctOptionId":"C","displayAnswer":"$\\vec{u}(1;f'(a))$","explanation":"Le coefficient directeur de la tangente au point d’abscisse $a$ est $m=f'(a)$. Toute droite de coefficient directeur $m$ est dirigée par le vecteur $\\vec{u}(1;m)$, soit $\\vec{u}(1;f'(a))$."},{"id":12,"type":"truefalse","typeLabel":"Vrai / Faux","prompt":"La fonction $f(x)=|2x^2+x-3|$ est dérivable en $a=1$.","options":[{"id":"A","label":"A","text":"Vrai"},{"id":"B","label":"B","text":"Faux"}],"correctOptionId":"B","displayAnswer":"Faux","explanation":"On factorise $2x^2+x-3=(x-1)(2x+3)$. Au voisinage de $1$, $2x+3>0$, donc $f(x)=(x-1)(2x+3)$ pour $x>1$ et $f(x)=-(x-1)(2x+3)$ pour $x\u003c1$. On obtient $f'_d(1)=5$ et $f'_g(1)=-5$. Comme $f'_d(1)\\neq f'_g(1)$, $f$ n’est pas dérivable en $1$."},{"id":13,"type":"calc","typeLabel":"Calcul","prompt":"Pour la loi horaire $d(t)=5t^2$, calculer l’expression de la vitesse moyenne $v_m(h)$ entre les instants $t=1$ et $t=1+h$ pour $h>0$.","acceptedAnswers":["10+5h","5h+10","5(h+2)","5(2+h)"],"displayAnswer":"$10+5h$","placeholder":"Ex. 10+5h","explanation":"On calcule $v_m(h)=\\frac{d(1+h)-d(1)}{h}=\\frac{5(1+2h+h^2)-5}{h}=\\frac{10h+5h^2}{h}=10+5h$."},{"id":14,"type":"mcq","typeLabel":"Choix multiple","prompt":"Soit $f$ une fonction définie au voisinage de $a$. Quelle condition nécessaire et suffisante assure que $f$ est dérivable en $a$ ?","options":[{"id":"A","label":"A","text":"La limite $\\lim_{x\\to a}\\frac{f(x)-f(a)}{x-a}$ existe et est finie."},{"id":"B","label":"B","text":"La limite $\\lim_{x\\to a}\\frac{f(x)-f(a)}{x-a}$ est égale à $+\\infty$ ou $-\\infty$."},{"id":"C","label":"C","text":"La fonction $f$ est strictement croissante au voisinage de $a$."},{"id":"D","label":"D","text":"La courbe passe obligatoirement par l’origine du repère."}],"correctOptionId":"A","displayAnswer":"La limite $\\lim_{x\\to a}\\frac{f(x)-f(a)}{x-a}$ existe et est finie.","explanation":"Par définition, $f$ est dérivable en $a$ si et seulement si le taux de variation $\\frac{f(x)-f(a)}{x-a}$ admet une limite réelle (finie) lorsque $x$ tend vers $a$."},{"id":15,"type":"truefalse","typeLabel":"Vrai / Faux","prompt":"La fonction $f(x)=\\sqrt{x-2}$ est dérivable à droite en $a=2$.","options":[{"id":"A","label":"A","text":"Vrai"},{"id":"B","label":"B","text":"Faux"}],"correctOptionId":"B","displayAnswer":"Faux","explanation":"Pour $x>2$, $\\frac{f(x)-f(2)}{x-2}=\\frac{\\sqrt{x-2}}{x-2}=\\frac{1}{\\sqrt{x-2}}\\xrightarrow[x\\to 2^+]{}+\\infty$. La limite étant infinie, $f$ n’est pas dérivable à droite en $2$ (demi-tangente verticale)."},{"id":16,"type":"mcq","typeLabel":"Choix multiple","prompt":"Que peut-on dire de la tangente à la courbe d’une fonction dérivable $f$ en un point $a$ où $f'(a)=0$ ?","options":[{"id":"A","label":"A","text":"Elle est horizontale, d’équation $y=f(a)$."},{"id":"B","label":"B","text":"Elle passe obligatoirement par l’origine du repère."},{"id":"C","label":"C","text":"Elle a un coefficient directeur égal à 1."},{"id":"D","label":"D","text":"Elle est verticale, d’équation $x=a$."}],"correctOptionId":"A","displayAnswer":"Elle est horizontale, d’équation $y=f(a)$.","explanation":"En remplaçant $f'(a)=0$ dans $y=f'(a)(x-a)+f(a)$, on obtient $y=f(a)$, qui est l’équation d’une droite horizontale."},{"id":17,"type":"mcq","typeLabel":"Choix multiple","prompt":"Pour la fonction $f(x)=x|x-3|$ en $a=3$, que valent les nombres dérivés à droite et à gauche ?","options":[{"id":"A","label":"A","text":"$f'_d(3)=3$ et $f'_g(3)=-3$"},{"id":"B","label":"B","text":"$f'_d(3)=0$ et $f'_g(3)=0$"},{"id":"C","label":"C","text":"$f'_d(3)=-3$ et $f'_g(3)=3$"},{"id":"D","label":"D","text":"$f'_d(3)=3$ et $f'_g(3)=3$"}],"correctOptionId":"A","displayAnswer":"$f'_d(3)=3$ et $f'_g(3)=-3$","explanation":"On a $f(3)=0$. Pour $x>3$, $\\frac{x(x-3)}{x-3}=x\\to 3$, donc $f'_d(3)=3$. Pour $x\u003c3$, $\\frac{-x(x-3)}{x-3}=-x\\to -3$, donc $f'_g(3)=-3$."},{"id":18,"type":"calc","typeLabel":"Calcul","prompt":"Donner une valeur approchée de $\\sqrt{9{,}06}$ en utilisant l’approximation affine en $9$.","acceptedAnswers":["3.01","3,01"],"displayAnswer":"$3{,}01$","placeholder":"Ex. 3,01","explanation":"Avec $f(x)=\\sqrt{x}$, $a=9$ et $h=0{,}06$, on a $f(9)=3$ et $f'(9)=\\frac{1}{2\\sqrt{9}}=\\frac{1}{6}$. Donc $\\sqrt{9{,}06}\\approx 3+\\frac{1}{6}\\times 0{,}06 = 3{,}01$."},{"id":19,"type":"calc","typeLabel":"Calcul","prompt":"En utilisant l’expression conjuguée, calculer la valeur de $f'(4)$ pour $f(x)=\\sqrt{x}$.","acceptedAnswers":["1/4","0.25","0,25","\\frac{1}{4}"],"displayAnswer":"$\\frac{1}{4}$ (soit $0{,}25$)","placeholder":"Ex. 1/4 ou 0,25","explanation":"Pour $x\\neq 4$ ($x\\geq 0$), $\\frac{\\sqrt{x}-2}{x-4}=\\frac{(\\sqrt{x}-2)(\\sqrt{x}+2)}{(x-4)(\\sqrt{x}+2)}=\\frac{x-4}{(x-4)(\\sqrt{x}+2)}=\\frac{1}{\\sqrt{x}+2}\\xrightarrow[x\\to 4]{}\\frac{1}{4}$."},{"id":20,"type":"mcq","typeLabel":"Choix multiple","prompt":"Soit la fonction définie par $f(x)=x^2+x+1$ si $x\u003c1$ et $f(x)=2x^2+1$ si $x\\geq 1$. Quelles sont les valeurs des dérivées à droite $f'_d(1)$ et à gauche $f'_g(1)$ ?","options":[{"id":"A","label":"A","text":"$f'_d(1)=2$ et $f'_g(1)=2$"},{"id":"B","label":"B","text":"$f'_d(1)=3$ et $f'_g(1)=4$"},{"id":"C","label":"C","text":"$f'_d(1)=4$ et $f'_g(1)=3$"},{"id":"D","label":"D","text":"$f'_d(1)=4$ et $f'_g(1)=4$"}],"correctOptionId":"C","displayAnswer":"$f'_d(1)=4$ et $f'_g(1)=3$","explanation":"On a $f(1)=3$ et $\\lim_{x\\to 1^-}f(x)=3$ ($f$ est continue en $1$). À droite, $\\frac{2x^2-2}{x-1}=2(x+1)\\to 4$, donc $f'_d(1)=4$. À gauche, $\\frac{x^2+x-2}{x-1}=x+2\\to 3$, donc $f'_g(1)=3$."},{"id":21,"type":"mcq","typeLabel":"Choix multiple","prompt":"Soit la fonction distance $d(t)=5t^2$. Quelle est la vitesse moyenne entre les instants $t=1$ et $t=2$ ?","options":[{"id":"A","label":"A","text":"10 m/s"},{"id":"B","label":"B","text":"20 m/s"},{"id":"C","label":"C","text":"5 m/s"},{"id":"D","label":"D","text":"15 m/s"}],"correctOptionId":"D","displayAnswer":"15 m/s","explanation":"On applique la formule $v_m=\\frac{d(2)-d(1)}{2-1}=\\frac{5(4)-5(1)}{1}=\\frac{20-5}{1}=15\\text{ m/s}$."},{"id":22,"type":"mcq","typeLabel":"Choix multiple","prompt":"Soit $f(x)=x^2$ si $x\\leq 1$ et $f(x)=2x-1$ si $x>1$. La fonction $f$ est-elle dérivable en $1$, et que vaut $f'(1)$ ?","options":[{"id":"A","label":"A","text":"Oui, et $f'(1)=1$"},{"id":"B","label":"B","text":"Non, la limite est infinie"},{"id":"C","label":"C","text":"Non, car les dérivées latérales sont distinctes"},{"id":"D","label":"D","text":"Oui, et $f'(1)=2$"}],"correctOptionId":"D","displayAnswer":"Oui, et $f'(1)=2$","explanation":"On a $f(1)=1$ et $\\lim_{x\\to 1^+}(2x-1)=1$. À gauche, $\\frac{x^2-1}{x-1}=x+1\\to 2$, donc $f'_g(1)=2$. À droite, $\\frac{(2x-1)-1}{x-1}=2$, donc $f'_d(1)=2$. Les deux sont égales, donc $f'(1)=2$."},{"id":23,"type":"mcq","typeLabel":"Choix multiple","prompt":"Pour la fonction $f(x)=x^3-2x$, quelle est la valeur du nombre dérivé $f'(1)$ obtenu via $\\lim_{h\\to 0}\\frac{f(1+h)-f(1)}{h}$ ?","options":[{"id":"A","label":"A","text":"0"},{"id":"B","label":"B","text":"2"},{"id":"C","label":"C","text":"1"},{"id":"D","label":"D","text":"3"}],"correctOptionId":"C","displayAnswer":"1","explanation":"On a $f(1)=-1$ et $f(1+h)=(1+h)^3-2(1+h)=h^3+3h^2+h-1$. Ainsi $\\frac{f(1+h)-f(1)}{h}=h^2+3h+1\\xrightarrow[h\\to 0]{}1$. (Vérification : $f'(x)=3x^2-2 \\implies f'(1)=1$.)"},{"id":24,"type":"calc","typeLabel":"Calcul","prompt":"Calculer la dérivée de la fonction $f_4(x)=\\frac{1}{x^3}$ sur $\\mathbb{R}^*$.","acceptedAnswers":["-3/x^4","-3/(x^4)","-\\frac{3}{x^4}","-3x^-4","-3x^{-4}"],"displayAnswer":"$-\\frac{3}{x^4}$","placeholder":"Ex. -3/x^4","explanation":"En utilisant $\\left(\\frac{1}{u}\\right)'=-\\frac{u'}{u^2}$ avec $u(x)=x^3$ ($u'(x)=3x^2$), on obtient $f_4'(x)=-\\frac{3x^2}{x^6}=-\\frac{3}{x^4}$ pour tout $x\\in\\mathbb{R}^*$."},{"id":25,"type":"truefalse","typeLabel":"Vrai / Faux","prompt":"Toute fonction continue en un point $a$ est obligatoirement dérivable en $a$.","options":[{"id":"A","label":"A","text":"Vrai"},{"id":"B","label":"B","text":"Faux"}],"correctOptionId":"B","displayAnswer":"Faux","explanation":"La réciproque est fausse ! Par exemple, $f(x)=|x|$ est continue en $0$, mais n’y est pas dérivable ($f'_d(0)=1\\neq -1=f'_g(0)$). En revanche, toute fonction dérivable en $a$ est continue en $a$."},{"id":26,"type":"mcq","typeLabel":"Choix multiple","prompt":"Quelle est l’équation réduite de la droite passant par le point $B(2,-1)$ et le point $C(4,5)$ ?","options":[{"id":"A","label":"A","text":"$y=-3x+5$"},{"id":"B","label":"B","text":"$y=2x-5$"},{"id":"C","label":"C","text":"$y=3x+5$"},{"id":"D","label":"D","text":"$y=3x-7$"}],"correctOptionId":"D","displayAnswer":"$y=3x-7$","explanation":"Le coefficient directeur est $m=\\frac{y_C-y_B}{x_C-x_B}=\\frac{5-(-1)}{4-2}=\\frac{6}{2}=3$. L’équation est donc $y=3(x-2)-1=3x-7$."},{"id":27,"type":"mcq","typeLabel":"Choix multiple","prompt":"Quelle est la dérivée de la fonction cosinus sur $\\mathbb{R}$ ?","options":[{"id":"A","label":"A","text":"$\\sin x$"},{"id":"B","label":"B","text":"$-\\sin x$"},{"id":"C","label":"C","text":"$\\cos x$"},{"id":"D","label":"D","text":"$-\\cos x$"}],"correctOptionId":"B","displayAnswer":"$-\\sin x$","explanation":"Pour tout réel $x$, la fonction cosinus est dérivable et $(\\cos x)' = -\\sin x$."},{"id":28,"type":"mcq","typeLabel":"Choix multiple","prompt":"Quelle est la formule donnant la dérivée de $\\tan x$ pour $x\\neq\\frac{\\pi}{2}+k\\pi$ ($k\\in\\mathbb{Z}$) ?","options":[{"id":"A","label":"A","text":"$\\cos^2 x-\\sin^2 x$"},{"id":"B","label":"B","text":"$\\frac{1}{\\sin^2 x}=1+\\cot^2 x$"},{"id":"C","label":"C","text":"$-\\frac{1}{\\cos^2 x}$"},{"id":"D","label":"D","text":"$\\frac{1}{\\cos^2 x}=1+\\tan^2 x$"}],"correctOptionId":"D","displayAnswer":"$\\frac{1}{\\cos^2 x}=1+\\tan^2 x$","explanation":"Puisque $\\tan x=\\frac{\\sin x}{\\cos x}$, la dérivée d’un quotient donne $(\\tan x)'=\\frac{\\cos^2 x+\\sin^2 x}{\\cos^2 x}=\\frac{1}{\\cos^2 x}=1+\\tan^2 x$."},{"id":29,"type":"calc","typeLabel":"Calcul","prompt":"Soit $f(x)=\\frac{2x^2+1}{x-1}$. Calculer le nombre dérivé $f'(2)$.","acceptedAnswers":["-1"],"displayAnswer":"$-1$","placeholder":"Ex. -1","explanation":"On a $f'(x)=\\frac{4x(x-1)-(2x^2+1)}{(x-1)^2}=\\frac{2x^2-4x-1}{(x-1)^2}$. En remplaçant $x$ par $2$ : $f'(2)=\\frac{8-8-1}{(2-1)^2}=-1$."},{"id":30,"type":"mcq","typeLabel":"Choix multiple","prompt":"Quelle est l’équation de la tangente à la courbe de $f(x)=x^2-4x+3$ au point d’abscisse $a=1$ ?","options":[{"id":"A","label":"A","text":"$y=2x-2$"},{"id":"B","label":"B","text":"$y=-x+1$"},{"id":"C","label":"C","text":"$y=-2x+2$"},{"id":"D","label":"D","text":"$y=-2x-2$"}],"correctOptionId":"C","displayAnswer":"$y=-2x+2$","explanation":"On calcule $f(1)=1-4+3=0$ et $f'(x)=2x-4$, donc $f'(1)=-2$. L’équation de la tangente est $y=-2(x-1)+0=-2x+2$."},{"id":31,"type":"mcq","typeLabel":"Choix multiple","prompt":"Quelle est la dérivée de la fonction $f(x)=\\cos(ax+b)$ avec $a\\neq 0$ ?","options":[{"id":"A","label":"A","text":"$-\\sin(ax+b)$"},{"id":"B","label":"B","text":"$a\\sin(ax+b)$"},{"id":"C","label":"C","text":"$-a\\cos(ax+b)$"},{"id":"D","label":"D","text":"$-a\\sin(ax+b)$"}],"correctOptionId":"D","displayAnswer":"$-a\\sin(ax+b)$","explanation":"Par dérivation composée $(\\cos(u))'=-u'\\sin(u)$ avec $u(x)=ax+b$ et $u'(x)=a$, on obtient $f'(x)=-a\\sin(ax+b)$."},{"id":32,"type":"calc","typeLabel":"Calcul","prompt":"Déterminer l’équation de la tangente à la courbe de $f(x)=x^2-x$ au point d’abscisse $2$ sous la forme réduite $y=mx+p$.","acceptedAnswers":["y=3x-4","3x-4"],"displayAnswer":"$y=3x-4$","placeholder":"Ex. y=3x-4","explanation":"On a $f(2)=4-2=2$ et $f'(x)=2x-1$, d’où $f'(2)=3$. La tangente a pour équation $y=3(x-2)+2=3x-4$."},{"id":33,"type":"short","typeLabel":"Réponse courte","prompt":"Comment qualifie-t-on le point $A(a,f(a))$ de la courbe lorsque les nombres dérivés à droite et à gauche en $a$ existent mais sont différents ($f'_d(a)\\neq f'_g(a)$) ?","acceptedAnswers":["point anguleux","anguleux","un point anguleux"],"displayAnswer":"Point anguleux","placeholder":"Nom du point…","explanation":"Lorsque $f'_d(a)$ et $f'_g(a)$ existent et sont distincts, la courbe admet deux demi-tangentes de pentes différentes au point $A(a,f(a))$ : on dit que $A$ est un point anguleux."},{"id":34,"type":"calc","typeLabel":"Calcul","prompt":"Calculer le nombre dérivé $f'(-1)$ de la fonction $f(x)=x^2+3x$.","acceptedAnswers":["1","+1"],"displayAnswer":"$1$","placeholder":"Ex. 1","explanation":"La dérivée de $f$ est $f'(x)=2x+3$. En $x=-1$, on trouve $f'(-1)=2(-1)+3=1$."},{"id":35,"type":"mcq","typeLabel":"Choix multiple","prompt":"Sur quel intervalle la fonction racine carrée $x\\mapsto\\sqrt{x}$ est-elle dérivable ?","options":[{"id":"A","label":"A","text":"$\\mathbb{R}$"},{"id":"B","label":"B","text":"$]0,+\\infty[$"},{"id":"C","label":"C","text":"$[0,+\\infty[$"},{"id":"D","label":"D","text":"$]-\\infty,0[$"}],"correctOptionId":"B","displayAnswer":"$]0,+\\infty[$","explanation":"La fonction $x\\mapsto\\sqrt{x}$ est continue sur $[0,+\\infty[$, mais n’est pas dérivable en $0$ (car $\\lim_{x\\to 0^+}\\frac{\\sqrt{x}}{x}=+\\infty$). Elle est donc dérivable uniquement sur $]0,+\\infty[$."}]},{"id":"suites-trigo-1bac","branch":"lycee","branchLabel":"QCM Lycée","title":"Suites & Trigonométrie — 1ère Bac","level":"1ère Bac SE / T","subtitle":"Suites arithmétiques et géométriques, sommes, monotonie, valeurs remarquables et formules trigonométriques.","durationMinutes":15,"questions":[{"id":1,"type":"mcq","typeLabel":"Choix multiple","prompt":"Soit $(u_n)$ une suite arithmétique de premier terme $u_0=3$ et de raison $r=5$. Que vaut $u_{10}$ ?","options":[{"id":"A","label":"A","text":"48"},{"id":"B","label":"B","text":"53"},{"id":"C","label":"C","text":"55"},{"id":"D","label":"D","text":"35"}],"correctOptionId":"B","displayAnswer":"53","explanation":"Pour une suite arithmétique, $u_n = u_0 + nr$. Donc $u_{10} = 3 + 10 \\times 5 = 53$."},{"id":2,"type":"mcq","typeLabel":"Choix multiple","prompt":"Pour une suite géométrique $(v_n)$ de premier terme $v_0=2$ et de raison $q=3$, que vaut la somme $S = v_0 + v_1 + v_2 + v_3$ ?","options":[{"id":"A","label":"A","text":"26"},{"id":"B","label":"B","text":"54"},{"id":"C","label":"C","text":"80"},{"id":"D","label":"D","text":"78"}],"correctOptionId":"C","displayAnswer":"80","explanation":"On applique $S = v_0 \\frac{q^4 - 1}{q - 1} = 2 \\times \\frac{81 - 1}{3 - 1} = 2 \\times 40 = 80$. (Vérification : $2+6+18+54=80$.)"},{"id":3,"type":"mcq","typeLabel":"Choix multiple","prompt":"Si $(u_n)$ vérifie $u_{n+1} - u_n = -\\frac{2}{n+1}$ pour tout $n \\in \\mathbb{N}$, alors la suite $(u_n)$ est :","options":[{"id":"A","label":"A","text":"Strictement décroissante"},{"id":"B","label":"B","text":"Strictement croissante"},{"id":"C","label":"C","text":"Constante"},{"id":"D","label":"D","text":"Non monotone"}],"correctOptionId":"A","displayAnswer":"Strictement décroissante","explanation":"Pour tout $n \\in \\mathbb{N}$, $n+1 > 0$, donc $-\\frac{2}{n+1} \u003c 0$. Ainsi $u_{n+1} \u003c u_n$ pour tout $n$ : $(u_n)$ est strictement décroissante."},{"id":4,"type":"mcq","typeLabel":"Choix multiple","prompt":"Quelle est la valeur exacte de $\\cos\\left(\\frac{5\\pi}{6}\\right)$ ?","options":[{"id":"A","label":"A","text":"$\\frac{\\sqrt{3}}{2}$"},{"id":"B","label":"B","text":"$-\\frac{\\sqrt{3}}{2}$"},{"id":"C","label":"C","text":"$-\\frac{1}{2}$"},{"id":"D","label":"D","text":"$\\frac{1}{2}$"}],"correctOptionId":"B","displayAnswer":"$-\\frac{\\sqrt{3}}{2}$","explanation":"Comme $\\frac{5\\pi}{6} = \\pi - \\frac{\\pi}{6}$, on a $\\cos\\left(\\pi - \\frac{\\pi}{6}\\right) = -\\cos\\left(\\frac{\\pi}{6}\\right) = -\\frac{\\sqrt{3}}{2}$."},{"id":5,"type":"mcq","typeLabel":"Choix multiple","prompt":"Pour tout réel $x$, l’expression $\\cos(2x)$ est égale à :","options":[{"id":"A","label":"A","text":"$2\\sin^2 x - 1$"},{"id":"B","label":"B","text":"$1 - \\cos^2 x$"},{"id":"C","label":"C","text":"$2\\sin x \\cos x$"},{"id":"D","label":"D","text":"$2\\cos^2 x - 1$"}],"correctOptionId":"D","displayAnswer":"$2\\cos^2 x - 1$","explanation":"Par formule de duplication : $\\cos(2x) = \\cos^2 x - \\sin^2 x = 2\\cos^2 x - 1 = 1 - 2\\sin^2 x$."},{"id":6,"type":"truefalse","typeLabel":"Vrai / Faux","prompt":"Toute suite réelle $(u_n)$ majorée est obligatoirement convergente.","options":[{"id":"A","label":"A","text":"Vrai"},{"id":"B","label":"B","text":"Faux"}],"correctOptionId":"B","displayAnswer":"Faux","explanation":"Contre-exemple : $u_n = (-1)^n$ est majorée par $1$, mais diverge. Il faut en plus qu’elle soit croissante (théorème de la convergence monotone)."},{"id":7,"type":"calc","typeLabel":"Calcul","prompt":"Calculer la somme $S = 1 + 2 + 3 + \\dots + 20$.","acceptedAnswers":["210"],"displayAnswer":"$210$","placeholder":"Ex. 210","explanation":"On utilise la somme des $n$ premiers entiers naturels non nuls : $S = \\frac{20 \\times 21}{2} = 10 \\times 21 = 210$."},{"id":8,"type":"mcq","typeLabel":"Choix multiple","prompt":"Dans l’intervalle $[0, 2\\pi[$, combien de solutions possède l’équation $\\sin x = \\frac{1}{2}$ ?","options":[{"id":"A","label":"A","text":"1 solution"},{"id":"B","label":"B","text":"2 solutions"},{"id":"C","label":"C","text":"3 solutions"},{"id":"D","label":"D","text":"Aucune solution"}],"correctOptionId":"B","displayAnswer":"2 solutions","explanation":"Sur $[0, 2\\pi[$, les solutions de $\\sin x = \\frac{1}{2}$ sont $x = \\frac{\\pi}{6}$ et $x = \\pi - \\frac{\\pi}{6} = \\frac{5\\pi}{6}$."},{"id":9,"type":"mcq","typeLabel":"Choix multiple","prompt":"Soit $(u_n)$ une suite géométrique à raison positive $q > 0$ telle que $u_2 = 12$ et $u_4 = 48$. Que vaut $q$ ?","options":[{"id":"A","label":"A","text":"4"},{"id":"B","label":"B","text":"18"},{"id":"C","label":"C","text":"2"},{"id":"D","label":"D","text":"3"}],"correctOptionId":"C","displayAnswer":"2","explanation":"On a $u_4 = u_2 \\cdot q^{4-2} = u_2 \\cdot q^2$, donc $q^2 = \\frac{48}{12} = 4$. Comme $q > 0$, on obtient $q = 2$."},{"id":10,"type":"calc","typeLabel":"Calcul","prompt":"Soit $x \\in [0, \\pi]$ tel que $\\cos x = \\frac{3}{5}$. Calculer la valeur exacte de $\\sin x$.","acceptedAnswers":["4/5","0.8","0,8","\\frac{4}{5}"],"displayAnswer":"$\\frac{4}{5}$ (soit $0{,}8$)","placeholder":"Ex. 4/5 ou 0,8","explanation":"Sur $[0, \\pi]$, $\\sin x \\ge 0$. Donc $\\sin x = \\sqrt{1 - \\cos^2 x} = \\sqrt{1 - \\frac{9}{25}} = \\sqrt{\\frac{16}{25}} = \\frac{4}{5}$."}]},{"id":"concours-analyse-flash","branch":"concours","branchLabel":"QCM Concours","title":"Analyse Express — ENSA / ENSAM / FMP","level":"Concours post-Bac","subtitle":"Questions rapides sur les limites usuelles, formes indéterminées, exponentielle, logarithme et intégration.","durationMinutes":15,"questions":[{"id":1,"type":"mcq","typeLabel":"Choix multiple","prompt":"Calculer la limite $\\lim_{x\\to 0} \\frac{\\sin(3x)}{2x}$.","options":[{"id":"A","label":"A","text":"$0$"},{"id":"B","label":"B","text":"$\\frac{2}{3}$"},{"id":"C","label":"C","text":"$\\frac{3}{2}$"},{"id":"D","label":"D","text":"$1$"}],"correctOptionId":"C","displayAnswer":"$\\frac{3}{2}$","explanation":"On écrit $\\frac{\\sin(3x)}{2x} = \\frac{3}{2} \\cdot \\frac{\\sin(3x)}{3x}$. Comme $\\lim_{x\\to 0}\\frac{\\sin(3x)}{3x} = 1$, la limite vaut $\\frac{3}{2}$."},{"id":2,"type":"mcq","typeLabel":"Choix multiple","prompt":"Calculer la limite $\\lim_{x\\to 0} \\frac{1 - \\cos x}{x^2}$.","options":[{"id":"A","label":"A","text":"$1$"},{"id":"B","label":"B","text":"$\\frac{1}{2}$"},{"id":"C","label":"C","text":"$0$"},{"id":"D","label":"D","text":"$-\\frac{1}{2}$"}],"correctOptionId":"B","displayAnswer":"$\\frac{1}{2}$","explanation":"C’est une limite usuelle : $1 - \\cos x = 2\\sin^2(x/2)$, donc $\\frac{1-\\cos x}{x^2} = \\frac{1}{2}\\left(\\frac{\\sin(x/2)}{x/2}\\right)^2 \\to \\frac{1}{2}$."},{"id":3,"type":"mcq","typeLabel":"Choix multiple","prompt":"Calculer $\\lim_{x\\to +\\infty} \\frac{\\ln(x^3)}{x}$.","options":[{"id":"A","label":"A","text":"$0$"},{"id":"B","label":"B","text":"$3$"},{"id":"C","label":"C","text":"$+\\infty$"},{"id":"D","label":"D","text":"$1$"}],"correctOptionId":"A","displayAnswer":"$0$","explanation":"Pour $x > 0$, $\\frac{\\ln(x^3)}{x} = 3\\frac{\\ln x}{x}$. Par croissances comparées, $\\lim_{x\\to +\\infty}\\frac{\\ln x}{x} = 0$."},{"id":4,"type":"mcq","typeLabel":"Choix multiple","prompt":"Quelle est la valeur de $\\lim_{x\\to 0} \\frac{e^{2x} - 1}{x}$ ?","options":[{"id":"A","label":"A","text":"$1$"},{"id":"B","label":"B","text":"$\\frac{1}{2}$"},{"id":"C","label":"C","text":"$0$"},{"id":"D","label":"D","text":"$2$"}],"correctOptionId":"D","displayAnswer":"$2$","explanation":"On écrit $\\frac{e^{2x}-1}{x} = 2\\cdot\\frac{e^{2x}-1}{2x} \\xrightarrow[x\\to 0]{} 2 \\times 1 = 2$."},{"id":5,"type":"mcq","typeLabel":"Choix multiple","prompt":"Calculer $\\lim_{n\\to +\\infty} \\left(1 + \\frac{2}{n}\\right)^n$.","options":[{"id":"A","label":"A","text":"$1$"},{"id":"B","label":"B","text":"$e$"},{"id":"C","label":"C","text":"$e^2$"},{"id":"D","label":"D","text":"$+\\infty$"}],"correctOptionId":"C","displayAnswer":"$e^2$","explanation":"En passant à l’exponentielle : $n\\ln\\left(1+\\frac{2}{n}\\right) = 2\\cdot\\frac{\\ln(1+2/n)}{2/n} \\to 2$. Donc la limite vaut $e^2$."},{"id":6,"type":"calc","typeLabel":"Calcul","prompt":"Calculer l’intégrale $I = \\int_0^1 (3x^2 + 1)\\,dx$.","acceptedAnswers":["2"],"displayAnswer":"$2$","placeholder":"Ex. 2","explanation":"Une primitive de $3x^2 + 1$ est $x^3 + x$. Ainsi $I = [x^3 + x]_0^1 = (1 + 1) - 0 = 2$."},{"id":7,"type":"mcq","typeLabel":"Choix multiple","prompt":"Quelle est la dérivée de $f(x) = \\ln(x^2 + 1)$ sur $\\mathbb{R}$ ?","options":[{"id":"A","label":"A","text":"$\\frac{2x}{x^2+1}$"},{"id":"B","label":"B","text":"$\\frac{1}{x^2+1}$"},{"id":"C","label":"C","text":"$\\frac{x}{x^2+1}$"},{"id":"D","label":"D","text":"$\\frac{2}{x^2+1}$"}],"correctOptionId":"A","displayAnswer":"$\\frac{2x}{x^2+1}$","explanation":"Par formule $(\\ln u)' = \\frac{u'}{u}$ avec $u(x) = x^2 + 1$ ($u'(x) = 2x$), on obtient $f'(x) = \\frac{2x}{x^2+1}$."},{"id":8,"type":"mcq","typeLabel":"Choix multiple","prompt":"Calculer $\\lim_{x\\to +\\infty} \\left(\\sqrt{x^2 + 4x} - x\\right)$.","options":[{"id":"A","label":"A","text":"$0$"},{"id":"B","label":"B","text":"$2$"},{"id":"C","label":"C","text":"$4$"},{"id":"D","label":"D","text":"$+\\infty$"}],"correctOptionId":"B","displayAnswer":"$2$","explanation":"Avec le conjugué : $\\frac{(x^2+4x)-x^2}{\\sqrt{x^2+4x}+x} = \\frac{4x}{x(\\sqrt{1+4/x}+1)} = \\frac{4}{\\sqrt{1+4/x}+1} \\to \\frac{4}{2} = 2$."},{"id":9,"type":"mcq","typeLabel":"Choix multiple","prompt":"Soit $f(x) = x e^{-x}$. Sur quel intervalle $f$ est-elle croissante ?","options":[{"id":"A","label":"A","text":"$[0, +\\infty[$"},{"id":"B","label":"B","text":"$[1, +\\infty[$"},{"id":"C","label":"C","text":"$\\mathbb{R}$"},{"id":"D","label":"D","text":"$]-\\infty, 1]$"}],"correctOptionId":"D","displayAnswer":"$]-\\infty, 1]$","explanation":"On a $f'(x) = e^{-x} - xe^{-x} = (1-x)e^{-x}$. Comme $e^{-x} > 0$, $f'(x) \\ge 0 \\iff x \\le 1$."},{"id":10,"type":"calc","typeLabel":"Calcul","prompt":"Calculer l’intégrale $J = \\int_1^e \\frac{1}{x}\\,dx$.","acceptedAnswers":["1"],"displayAnswer":"$1$","placeholder":"Ex. 1","explanation":"On a $J = [\\ln x]_1^e = \\ln(e) - \\ln(1) = 1 - 0 = 1$."}]},{"id":"concours-complexes-algebre","branch":"concours","branchLabel":"QCM Concours","title":"Complexes, Probabilités & Séries","level":"Concours post-Bac","subtitle":"Calcul dans ℂ, géométrie complexe, dénombrement, probabilités classiques et sommes géométriques.","durationMinutes":15,"questions":[{"id":1,"type":"mcq","typeLabel":"Choix multiple","prompt":"Quel est le module du nombre complexe $z = 3 - 4i$ ?","options":[{"id":"A","label":"A","text":"$1$"},{"id":"B","label":"B","text":"$7$"},{"id":"C","label":"C","text":"$5$"},{"id":"D","label":"D","text":"$25$"}],"correctOptionId":"C","displayAnswer":"$5$","explanation":"On a $|z| = \\sqrt{3^2 + (-4)^2} = \\sqrt{9 + 16} = \\sqrt{25} = 5$."},{"id":2,"type":"mcq","typeLabel":"Choix multiple","prompt":"Quel est un argument de $z = 1 + i\\sqrt{3}$ ?","options":[{"id":"A","label":"A","text":"$\\frac{\\pi}{6}$"},{"id":"B","label":"B","text":"$\\frac{\\pi}{3}$"},{"id":"C","label":"C","text":"$\\frac{\\pi}{4}$"},{"id":"D","label":"D","text":"$\\frac{2\\pi}{3}$"}],"correctOptionId":"B","displayAnswer":"$\\frac{\\pi}{3}$","explanation":"On a $|z| = \\sqrt{1 + 3} = 2$, donc $z = 2\\left(\\frac{1}{2} + i\\frac{\\sqrt{3}}{2}\\right) = 2e^{i\\pi/3}$."},{"id":3,"type":"mcq","typeLabel":"Choix multiple","prompt":"Quelle est la forme algébrique de $z = \\frac{1 + i}{1 - i}$ ?","options":[{"id":"A","label":"A","text":"$-i$"},{"id":"B","label":"B","text":"$1$"},{"id":"C","label":"C","text":"$-1$"},{"id":"D","label":"D","text":"$i$"}],"correctOptionId":"D","displayAnswer":"$i$","explanation":"En multipliant par le conjugué : $\\frac{(1+i)^2}{(1-i)(1+i)} = \\frac{1 + 2i - 1}{2} = \\frac{2i}{2} = i$."},{"id":4,"type":"mcq","typeLabel":"Choix multiple","prompt":"Quelle est la valeur de $i^{2026}$ ?","options":[{"id":"A","label":"A","text":"$-1$"},{"id":"B","label":"B","text":"$1$"},{"id":"C","label":"C","text":"$i$"},{"id":"D","label":"D","text":"$-i$"}],"correctOptionId":"A","displayAnswer":"$-1$","explanation":"Comme $2026 = 4 \\times 506 + 2$ et $i^4 = 1$, on obtient $i^{2026} = i^2 = -1$."},{"id":5,"type":"mcq","typeLabel":"Choix multiple","prompt":"Soit $z = e^{i\\frac{\\pi}{4}}$. Que vaut $z^4$ ?","options":[{"id":"A","label":"A","text":"$1$"},{"id":"B","label":"B","text":"$i$"},{"id":"C","label":"C","text":"$-1$"},{"id":"D","label":"D","text":"$-i$"}],"correctOptionId":"C","displayAnswer":"$-1$","explanation":"Par la formule de Moivre : $z^4 = e^{i\\cdot 4\\cdot\\frac{\\pi}{4}} = e^{i\\pi} = -1$."},{"id":6,"type":"calc","typeLabel":"Calcul","prompt":"Calculer la combinaison $\\binom{6}{2}$ (ou $C_6^2$).","acceptedAnswers":["15"],"displayAnswer":"$15$","placeholder":"Ex. 15","explanation":"On calcule $\\binom{6}{2} = \\frac{6 \\times 5}{2!} = \\frac{30}{2} = 15$."},{"id":7,"type":"mcq","typeLabel":"Choix multiple","prompt":"Une urne contient $3$ boules rouges et $5$ boules bleues. On tire $2$ boules simultanément. Quelle est la probabilité d’obtenir $2$ boules rouges ?","options":[{"id":"A","label":"A","text":"$\\frac{3}{8}$"},{"id":"B","label":"B","text":"$\\frac{3}{28}$"},{"id":"C","label":"C","text":"$\\frac{9}{64}$"},{"id":"D","label":"D","text":"$\\frac{1}{14}$"}],"correctOptionId":"B","displayAnswer":"$\\frac{3}{28}$","explanation":"Il y a $\\binom{8}{2} = 28$ tirages possibles et $\\binom{3}{2} = 3$ tirages favorables. Donc $P = \\frac{3}{28}$."},{"id":8,"type":"mcq","typeLabel":"Choix multiple","prompt":"Dans le plan complexe, l’ensemble des points $M(z)$ vérifiant $|z - 2i| = 3$ est :","options":[{"id":"A","label":"A","text":"Le cercle de centre $A(0;2)$ et de rayon $3$"},{"id":"B","label":"B","text":"Le cercle de centre $A(2;0)$ et de rayon $3$"},{"id":"C","label":"C","text":"La médiatrice d’un segment"},{"id":"D","label":"D","text":"Le cercle de centre $A(0;-2)$ et de rayon $9$"}],"correctOptionId":"A","displayAnswer":"Le cercle de centre $A(0;2)$ et de rayon $3$","explanation":"En posant $z_A = 2i$ (soit $A(0;2)$), l’égalité s’écrit $AM = 3$. C’est donc le cercle de centre $A(0;2)$ et de rayon $3$."},{"id":9,"type":"truefalse","typeLabel":"Vrai / Faux","prompt":"Pour tous nombres complexes $z_1$ et $z_2$, on a $|z_1 + z_2| = |z_1| + |z_2|$.","options":[{"id":"A","label":"A","text":"Vrai"},{"id":"B","label":"B","text":"Faux"}],"correctOptionId":"B","displayAnswer":"Faux","explanation":"C’est une inégalité triangulaire : $|z_1 + z_2| \\le |z_1| + |z_2|$. Par exemple, pour $z_1=1$ et $z_2=-1$, $|z_1+z_2|=0 \\neq 2$."},{"id":10,"type":"calc","typeLabel":"Calcul","prompt":"Calculer la somme infinie de la série géométrique $S = 1 + \\frac{1}{2} + \\frac{1}{4} + \\frac{1}{8} + \\dots$","acceptedAnswers":["2"],"displayAnswer":"$2$","placeholder":"Ex. 2","explanation":"Pour $|q| \u003c 1$, $\\sum_{n=0}^{+\\infty} q^n = \\frac{1}{1-q}$. Ici $q = \\frac{1}{2}$, donc $S = \\frac{1}{1 - 1/2} = 2$."}]},{"id":"superieur-analyse-cpge","branch":"superieur","branchLabel":"QCM Supérieur","title":"Analyse — DL, Intégration & Équa. diff.","level":"CPGE · MPSI / PCSI / MIP","subtitle":"Développements limités de Taylor-Young, sommes de Riemann, Rolle, intégration par parties et équations différentielles.","durationMinutes":20,"questions":[{"id":1,"type":"mcq","typeLabel":"Choix multiple","prompt":"Quel est le développement limité à l’ordre $3$ en $0$ de $e^x$ ?","options":[{"id":"A","label":"A","text":"$1 + x + \\frac{x^2}{2} + \\frac{x^3}{3} + o(x^3)$"},{"id":"B","label":"B","text":"$1 + x + \\frac{x^2}{2} + \\frac{x^3}{6} + o(x^3)$"},{"id":"C","label":"C","text":"$1 - x + \\frac{x^2}{2} - \\frac{x^3}{6} + o(x^3)$"},{"id":"D","label":"D","text":"$x + \\frac{x^2}{2} + \\frac{x^3}{6} + o(x^3)$"}],"correctOptionId":"B","displayAnswer":"$1 + x + \\frac{x^2}{2} + \\frac{x^3}{6} + o(x^3)$","explanation":"La formule de Taylor-Young pour $e^x$ donne $\\sum_{k=0}^n \\frac{x^k}{k!} + o(x^n)$. Avec $3! = 6$, on obtient $1 + x + \\frac{x^2}{2} + \\frac{x^3}{6} + o(x^3)$."},{"id":2,"type":"mcq","typeLabel":"Choix multiple","prompt":"Quel est le développement limité à l’ordre $3$ en $0$ de $\\sin x$ ?","options":[{"id":"A","label":"A","text":"$x + \\frac{x^3}{6} + o(x^3)$"},{"id":"B","label":"B","text":"$1 - \\frac{x^2}{2} + o(x^3)$"},{"id":"C","label":"C","text":"$x - \\frac{x^3}{6} + o(x^3)$"},{"id":"D","label":"D","text":"$x - \\frac{x^3}{3} + o(x^3)$"}],"correctOptionId":"C","displayAnswer":"$x - \\frac{x^3}{6} + o(x^3)$","explanation":"La fonction sinus est impaire : son DL à l’ordre $3$ en $0$ est $x - \\frac{x^3}{3!} + o(x^3) = x - \\frac{x^3}{6} + o(x^3)$."},{"id":3,"type":"mcq","typeLabel":"Choix multiple","prompt":"En utilisant un DL, calculer $\\lim_{x\\to 0} \\frac{e^x - 1 - x}{x^2}$.","options":[{"id":"A","label":"A","text":"$\\frac{1}{2}$"},{"id":"B","label":"B","text":"$1$"},{"id":"C","label":"C","text":"$0$"},{"id":"D","label":"D","text":"$-\\frac{1}{2}$"}],"correctOptionId":"A","displayAnswer":"$\\frac{1}{2}$","explanation":"Comme $e^x = 1 + x + \\frac{x^2}{2} + o(x^2)$, le quotient vaut $\\frac{1}{2} + o(1) \\xrightarrow[x\\to 0]{} \\frac{1}{2}$."},{"id":4,"type":"mcq","typeLabel":"Choix multiple","prompt":"Quelle est la limite de la somme de Riemann $S_n = \\frac{1}{n} \\sum_{k=1}^n \\frac{k}{n}$ lorsque $n \\to +\\infty$ ?","options":[{"id":"A","label":"A","text":"$0$"},{"id":"B","label":"B","text":"$1$"},{"id":"C","label":"C","text":"$2$"},{"id":"D","label":"D","text":"$\\frac{1}{2}$"}],"correctOptionId":"D","displayAnswer":"$\\frac{1}{2}$","explanation":"La fonction $x \\mapsto x$ est continue sur $[0,1]$, donc $S_n \\to \\int_0^1 x\\,dx = \\left[\\frac{x^2}{2}\\right]_0^1 = \\frac{1}{2}$."},{"id":5,"type":"mcq","typeLabel":"Choix multiple","prompt":"Quelle est la solution générale sur $\\mathbb{R}$ de l’équation différentielle $y' + 2y = 0$ ?","options":[{"id":"A","label":"A","text":"$y(x) = C e^{2x}$"},{"id":"B","label":"B","text":"$y(x) = C e^{-2x}$"},{"id":"C","label":"C","text":"$y(x) = C x - 2$"},{"id":"D","label":"D","text":"$y(x) = -2C e^{x}$"}],"correctOptionId":"B","displayAnswer":"$y(x) = C e^{-2x}$ ($C\\in\\mathbb{R}$)","explanation":"L’équation homogène $y' + ay = 0$ a pour solutions $y(x) = C e^{-ax}$. Ici $a = 2$, d’où $y(x) = C e^{-2x}$."},{"id":6,"type":"mcq","typeLabel":"Choix multiple","prompt":"Quelles sont les racines de l’équation caractéristique associée à $y'' - 5y' + 6y = 0$ ?","options":[{"id":"A","label":"A","text":"$-2$ et $-3$"},{"id":"B","label":"B","text":"$1$ et $6$"},{"id":"C","label":"C","text":"$2$ et $3$"},{"id":"D","label":"D","text":"$-1$ et $6$"}],"correctOptionId":"C","displayAnswer":"$2$ et $3$","explanation":"L’équation caractéristique est $r^2 - 5r + 6 = 0$, soit $(r-2)(r-3)=0$. Les racines sont $r_1 = 2$ et $r_2 = 3$."},{"id":7,"type":"truefalse","typeLabel":"Vrai / Faux","prompt":"D’après le théorème de Rolle, si $f$ est continue sur $[a,b]$, dérivable sur $]a,b[$ et $f(a)=f(b)$, alors il existe un unique $c \\in ]a,b[$ tel que $f'(c)=0$.","options":[{"id":"A","label":"A","text":"Vrai"},{"id":"B","label":"B","text":"Faux"}],"correctOptionId":"B","displayAnswer":"Faux","explanation":"Le théorème de Rolle garantit l’existence d’au moins un réel $c \\in ]a,b[$ tel que $f'(c)=0$, mais jamais son unicité (ex. $\\sin x$ sur $[0, 2\\pi]$)."},{"id":8,"type":"calc","typeLabel":"Calcul","prompt":"Calculer $I = \\int_0^1 x e^x\\,dx$ par intégration par parties.","acceptedAnswers":["1"],"displayAnswer":"$1$","placeholder":"Ex. 1","explanation":"En posant $u(x)=x$ et $v'(x)=e^x$, on obtient $I = [x e^x]_0^1 - \\int_0^1 e^x\\,dx = e - (e - 1) = 1$."},{"id":9,"type":"mcq","typeLabel":"Choix multiple","prompt":"Pour $a \u003c b$ dans $\\mathbb{R}$, quelle est la borne supérieure de l’intervalle ouvert $]a, b[$ ?","options":[{"id":"A","label":"A","text":"$b$ (sans être un maximum)"},{"id":"B","label":"B","text":"$b$ (qui est un maximum)"},{"id":"C","label":"C","text":"Elle n’existe pas"},{"id":"D","label":"D","text":"$a$"}],"correctOptionId":"A","displayAnswer":"$b$ (sans être un maximum)","explanation":"Le réel $b$ est le plus petit des majorants de $]a, b[$, donc $\\sup(]a,b[) = b$. Comme $b \\notin ]a,b[$, il n’y a pas de maximum."},{"id":10,"type":"mcq","typeLabel":"Choix multiple","prompt":"Quelle est la dérivée $n$-ième de $f(x) = \\frac{1}{1-x}$ sur $]-1, 1[$ ?","options":[{"id":"A","label":"A","text":"$\\frac{(-1)^n n!}{(1-x)^{n+1}}$"},{"id":"B","label":"B","text":"$\\frac{n}{(1-x)^{n+1}}$"},{"id":"C","label":"C","text":"$\\frac{1}{(1-x)^{n+1}}$"},{"id":"D","label":"D","text":"$\\frac{n!}{(1-x)^{n+1}}$"}],"correctOptionId":"D","displayAnswer":"$\\frac{n!}{(1-x)^{n+1}}$","explanation":"Par récurrence : $f'(x) = (1-x)^{-2}$, $f''(x) = 2(1-x)^{-3}$, et en général $f^{(n)}(x) = \\frac{n!}{(1-x)^{n+1}}$."}]},{"id":"superieur-algebre-cpge","branch":"superieur","branchLabel":"QCM Supérieur","title":"Algèbre linéaire, Matrices & Arithmétique","level":"CPGE · MPSI / PCSI / MIP","subtitle":"Théorème du rang, déterminants, inversibilité, polynômes, Bézout et espaces euclidiens.","durationMinutes":20,"questions":[{"id":1,"type":"mcq","typeLabel":"Choix multiple","prompt":"Soit $f : E \\to F$ une application linéaire avec $E$ de dimension finie. D’après le théorème du rang :","options":[{"id":"A","label":"A","text":"$\\dim F = \\dim(\\ker f) + \\operatorname{rg}(f)$"},{"id":"B","label":"B","text":"$\\dim E = \\dim(\\ker f) + \\operatorname{rg}(f)$"},{"id":"C","label":"C","text":"$\\dim E = \\dim(\\ker f) - \\operatorname{rg}(f)$"},{"id":"D","label":"D","text":"$\\operatorname{rg}(f) = \\dim E + \\dim(\\ker f)$"}],"correctOptionId":"B","displayAnswer":"$\\dim E = \\dim(\\ker f) + \\operatorname{rg}(f)$","explanation":"Le théorème du rang relie la dimension de l’espace de départ $E$ à celle du noyau et au rang (dimension de l’image)."},{"id":2,"type":"mcq","typeLabel":"Choix multiple","prompt":"Une matrice carrée $A \\in \\mathcal{M}_n(\\mathbb{R})$ est inversible si et seulement si :","options":[{"id":"A","label":"A","text":"$\\operatorname{tr}(A) \\neq 0$"},{"id":"B","label":"B","text":"$\\det(A) = 0$"},{"id":"C","label":"C","text":"$\\det(A) \\neq 0$"},{"id":"D","label":"D","text":"$A$ est symétrique"}],"correctOptionId":"C","displayAnswer":"$\\det(A) \\neq 0$","explanation":"Une matrice carrée est inversible si et seulement si son déterminant est non nul (ou de façon équivalente si $\\operatorname{rg}(A) = n$)."},{"id":3,"type":"calc","typeLabel":"Calcul","prompt":"Calculer le déterminant de la matrice $A = \\begin{pmatrix} 3 & 5 \\\\ 1 & 4 \\end{pmatrix}$.","acceptedAnswers":["7"],"displayAnswer":"$7$","placeholder":"Ex. 7","explanation":"Pour une matrice $2\\times 2$, $\\det\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix} = ad - bc = 3 \\times 4 - 5 \\times 1 = 12 - 5 = 7$."},{"id":4,"type":"mcq","typeLabel":"Choix multiple","prompt":"Dans $\\mathbb{R}^3$, la famille formée par $u=(1,0,0)$, $v=(1,1,0)$ et $w=(2,1,0)$ est :","options":[{"id":"A","label":"A","text":"Liée"},{"id":"B","label":"B","text":"Libre"},{"id":"C","label":"C","text":"Une base de $\\mathbb{R}^3$"},{"id":"D","label":"D","text":"Orthonormée"}],"correctOptionId":"A","displayAnswer":"Liée","explanation":"On remarque que $w = u + v$ (soit $u + v - w = 0$), donc la famille est liée et ne peut pas former une base de $\\mathbb{R}^3$."},{"id":5,"type":"mcq","typeLabel":"Choix multiple","prompt":"Soit $P \\in \\mathbb{R}[X]$ et $a \\in \\mathbb{R}$. Le réel $a$ est racine double (multiplicité $2$) de $P$ si et seulement si :","options":[{"id":"A","label":"A","text":"$P(a)=0$ et $P'(a)\\neq 0$"},{"id":"B","label":"B","text":"$P(a)=P'(a)=P''(a)=0$"},{"id":"C","label":"C","text":"$P(a)\\neq 0$ et $P'(a)=0$"},{"id":"D","label":"D","text":"$P(a)=0$, $P'(a)=0$ et $P''(a)\\neq 0$"}],"correctOptionId":"D","displayAnswer":"$P(a)=0$, $P'(a)=0$ et $P''(a)\\neq 0$","explanation":"Un réel $a$ est racine d’ordre exactement $k$ d’un polynôme $P$ ssi $P(a) = P'(a) = \\dots = P^{(k-1)}(a) = 0$ et $P^{(k)}(a) \\neq 0$."},{"id":6,"type":"mcq","typeLabel":"Choix multiple","prompt":"Pour toutes matrices carrées $A, B \\in \\mathcal{M}_n(\\mathbb{R})$, que vaut $\\det(AB)$ ?","options":[{"id":"A","label":"A","text":"$\\det(A) + \\det(B)$"},{"id":"B","label":"B","text":"$\\det(A)\\det(B)$"},{"id":"C","label":"C","text":"$\\det(A)^n \\det(B)$"},{"id":"D","label":"D","text":"$\\det(B) - \\det(A)$"}],"correctOptionId":"B","displayAnswer":"$\\det(A)\\det(B)$","explanation":"Le déterminant est un morphisme multiplicatif : $\\det(AB) = \\det(A)\\det(B)$ (en revanche, il n’est pas linéaire pour l’addition)."},{"id":7,"type":"truefalse","typeLabel":"Vrai / Faux","prompt":"L’ensemble $F = \\{(x,y) \\in \\mathbb{R}^2 \\mid x + y = 1\\}$ est un sous-espace vectoriel de $\\mathbb{R}^2$.","options":[{"id":"A","label":"A","text":"Vrai"},{"id":"B","label":"B","text":"Faux"}],"correctOptionId":"B","displayAnswer":"Faux","explanation":"Tout sous-espace vectoriel doit contenir le vecteur nul. Or $0 + 0 = 0 \\neq 1$, donc $(0,0) \\notin F$ : $F$ est un sous-espace affine, pas vectoriel."},{"id":8,"type":"mcq","typeLabel":"Choix multiple","prompt":"Dans $\\mathbb{Z}$, d’après le théorème de Bézout, deux entiers $a$ et $b$ sont premiers entre eux si et seulement si :","options":[{"id":"A","label":"A","text":"$ab = 1$"},{"id":"B","label":"B","text":"$a$ et $b$ sont impairs"},{"id":"C","label":"C","text":"$\\exists (u,v) \\in \\mathbb{Z}^2,\\; au + bv = 1$"},{"id":"D","label":"D","text":"$\\operatorname{pgcd}(a,b) = a$"}],"correctOptionId":"C","displayAnswer":"$\\exists (u,v) \\in \\mathbb{Z}^2,\\; au + bv = 1$","explanation":"Le théorème de Bézout affirme que $\\operatorname{pgcd}(a,b) = 1 \\iff \\exists (u,v) \\in \\mathbb{Z}^2,\\; au + bv = 1$."},{"id":9,"type":"mcq","typeLabel":"Choix multiple","prompt":"Quel est le rang de la matrice $M = \\begin{pmatrix} 1 & 2 \\\\ 2 & 4 \\end{pmatrix}$ ?","options":[{"id":"A","label":"A","text":"$1$"},{"id":"B","label":"B","text":"$0$"},{"id":"C","label":"C","text":"$2$"},{"id":"D","label":"D","text":"$4$"}],"correctOptionId":"A","displayAnswer":"$1$","explanation":"La matrice est non nulle et ses deux colonnes sont proportionnelles ($C_2 = 2C_1$), donc $\\operatorname{rg}(M) = 1$."},{"id":10,"type":"calc","typeLabel":"Calcul","prompt":"Calculer le produit scalaire usuel $\\langle u, v \\rangle$ dans $\\mathbb{R}^3$ pour $u=(2,-1,3)$ et $v=(1,4,2)$.","acceptedAnswers":["4"],"displayAnswer":"$4$","placeholder":"Ex. 4","explanation":"On calcule $\\langle u, v \\rangle = 2\\times 1 + (-1)\\times 4 + 3\\times 2 = 2 - 4 + 6 = 4$."}]}];
+    const app = document.getElementById('app');
+    const scoreEl = document.getElementById('score');
+    const timerEl = document.getElementById('timer');
+    const backBtn = document.getElementById('back-btn');
 
-    function formaterTemps(sec) {
-      const m = String(Math.floor(sec / 60)).padStart(2, '0');
-      const s = String(sec % 60).padStart(2, '0');
-      return `${m}:${s}`;
+    let selectedBranch = 'lycee';
+    let activeTrack = null;
+    let answers = {};
+    let checked = {};
+    let seconds = 0;
+    let timerId = null;
+
+    function norm(s) {
+      return String(s || '').trim().toLowerCase().replace(/\s+/g, '').replace(/,/g, '.').replace(/−/g, '-');
     }
-
-    function demarrerQCM() {
-      if (intervalle || dejaValide) return;
-      document.getElementById('btn-start').disabled = true;
-      document.getElementById('btn-start').classList.add('opacity-50');
-      intervalle = setInterval(() => {
-        tempsRestant--;
-        document.getElementById('timer-display').textContent = formaterTemps(Math.max(0, tempsRestant));
-        if (tempsRestant <= 0) {
-          clearInterval(intervalle);
-          validerQCM();
-        }
+    function isRight(q) {
+      const a = answers[q.id];
+      if (!a) return false;
+      if (q.options) return a === q.correctOptionId;
+      return (q.acceptedAnswers || []).some(v => norm(v) === norm(a));
+    }
+    function renderMath() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(app, { delimiters: [{left:'$',right:'$',display:false}], throwOnError:false });
+      }
+    }
+    function stopTimer() {
+      if (timerId) { clearInterval(timerId); timerId = null; }
+    }
+    function startTimer() {
+      stopTimer();
+      timerId = setInterval(() => {
+        if (seconds > 0) seconds--;
+        const m = String(Math.floor(seconds / 60)).padStart(2, '0');
+        const s = String(seconds % 60).padStart(2, '0');
+        timerEl.textContent = m + ':' + s;
       }, 1000);
     }
-
-    function validerQCM() {
-      if (dejaValide) return;
-      dejaValide = true;
-      clearInterval(intervalle);
-
-      const questions = document.querySelectorAll('.qcm-question');
-      let points = 0;
-      const totalPoints = questions.length * 2;
-
-      questions.forEach(q => {
-        const bonneReponse = q.dataset.correct;
-        const coche = q.querySelector('input[type="radio"]:checked');
-        const explication = q.querySelector('.explication');
-        explication.classList.remove('hidden');
-
-        if (coche && coche.value === bonneReponse) {
-          points += 2;
-          q.classList.add('border-emerald-400');
-        } else {
-          q.classList.add('border-rose-300');
-        }
-      });
-
-      const box = document.getElementById('resultat-box');
-      const scoreTexte = document.getElementById('score-texte');
-      const messageScore = document.getElementById('message-score');
-
-      scoreTexte.textContent = `${points} / ${totalPoints} points`;
-      if (points >= 8) {
-        messageScore.textContent = "Excellent niveau ! Vos réflexes de concours sont bien en place.";
-      } else if (points >= 5) {
-        messageScore.textContent = "Bon travail ! Relisez les explications ci-dessous pour consolider vos acquis.";
-      } else {
-        messageScore.textContent = "Prenez le temps de consulter les fiches de cours et les corrections détaillées pour progresser.";
+    function updateHeader() {
+      if (!activeTrack) {
+        scoreEl.style.display = 'none';
+        timerEl.style.display = 'none';
+        backBtn.style.display = 'none';
+        return;
       }
-
-      box.classList.remove('hidden');
-      box.scrollIntoView({ behavior: 'smooth' });
+      let ok = 0, done = 0;
+      activeTrack.questions.forEach(q => { if (checked[q.id]) { done++; if (isRight(q)) ok++; } });
+      scoreEl.textContent = 'Score : ' + ok + ' / ' + done + ' (' + activeTrack.questions.length + ')';
+      scoreEl.style.display = 'inline-block';
+      const m = String(Math.floor(seconds / 60)).padStart(2, '0');
+      const s = String(seconds % 60).padStart(2, '0');
+      timerEl.textContent = m + ':' + s;
+      timerEl.style.display = 'inline-block';
+      backBtn.style.display = 'inline-block';
     }
-
-    function reinitialiserQCM() {
-      clearInterval(intervalle);
-      intervalle = null;
-      dejaValide = false;
-      tempsRestant = DUREE_INITIALE;
-      document.getElementById('timer-display').textContent = formaterTemps(tempsRestant);
-      const btnStart = document.getElementById('btn-start');
-      btnStart.disabled = false;
-      btnStart.classList.remove('opacity-50');
-
-      document.getElementById('resultat-box').classList.add('hidden');
-      document.querySelectorAll('.qcm-question').forEach(q => {
-        q.classList.remove('border-emerald-400', 'border-rose-300');
-        q.querySelectorAll('input[type="radio"]').forEach(r => (r.checked = false));
-        q.querySelector('.explication').classList.add('hidden');
-      });
+    function renderHub() {
+      stopTimer();
+      activeTrack = null;
+      updateHeader();
+      const order = ['lycee', 'concours', 'superieur'];
+      const branchCards = order.map(id => {
+        const b = BRANCHES[id];
+        const ts = TRACKS.filter(t => t.branch === id);
+        const totalQ = ts.reduce((acc, t) => acc + t.questions.length, 0);
+        return '<button type="button" class="branch ' + (selectedBranch === id ? 'active' : '') + '" data-branch="' + id + '">' +
+          '<div class="count">' + ts.length + ' séries · ' + totalQ + ' questions</div>' +
+          '<h2>' + b.label + '</h2><p>' + b.description + '</p></button>';
+      }).join('');
+      const packs = TRACKS.filter(t => t.branch === selectedBranch).map(t =>
+        '<article class="card"><div class="pack-meta"><span>' + t.level + '</span><span>' + t.questions.length + ' q. · ' + t.durationMinutes + ' min</span></div>' +
+        '<h3>' + t.title + '</h3><p>' + t.subtitle + '</p>' +
+        '<button type="button" class="btn" data-open="' + t.id + '">Commencer le QCM →</button></article>'
+      ).join('');
+      app.innerHTML = '<h1>QCM Chronométré — Lycée, Concours & Supérieur</h1>' +
+        '<p class="lead">Choisissez votre branche puis lancez une série interactive avec chronomètre et corrections détaillées.</p>' +
+        '<div class="branches">' + branchCards + '</div>' +
+        '<div class="packs">' + packs + '</div>';
     }
+    function renderTrack() {
+      updateHeader();
+      const cards = activeTrack.questions.map(q => {
+        const chk = !!checked[q.id];
+        const ok = chk && isRight(q);
+        const val = answers[q.id] || '';
+        const body = q.options
+          ? '<div class="opts">' + q.options.map(o => {
+              let cls = 'opt';
+              if (chk) {
+                if (o.id === q.correctOptionId) cls += ' correct';
+                else if (o.id === val) cls += ' wrong';
+              } else if (o.id === val) cls += ' selected';
+              return '<button type="button" class="' + cls + '" data-q="' + q.id + '" data-opt="' + o.id + '"><strong>' + o.label + '.</strong><span>' + o.text + '</span></button>';
+            }).join('') + '</div>'
+          : '<input type="text" data-input="' + q.id + '" value="' + val.replace(/"/g, '&quot;') + '" placeholder="' + (q.placeholder || 'Votre réponse…') + '" />';
+        const exp = chk
+          ? '<div class="exp ' + (ok ? 'ok' : 'err') + '"><strong>' + (ok ? 'Correct ! ' : 'Réponse attendue : ' + q.displayAnswer + '. ') + '</strong>' + q.explanation + '</div>'
+          : '';
+        return '<article class="card"><div class="q-meta"><span>' + q.typeLabel + '</span><span>' + q.id + ' / ' + activeTrack.questions.length + '</span></div>' +
+          '<p class="q-prompt">' + q.prompt + '</p>' + body +
+          '<div class="actions"><button type="button" class="btn" data-check="' + q.id + '">Vérifier</button>' +
+          '<button type="button" class="btn-outline" data-show="' + q.id + '">Voir la réponse</button></div>' + exp + '</article>';
+      }).join('');
+      app.innerHTML = '<h1>' + activeTrack.title + '</h1><p class="lead">' + activeTrack.subtitle + '</p>' + cards;
+      renderMath();
+    }
+    backBtn.addEventListener('click', renderHub);
+    app.addEventListener('click', e => {
+      const b = e.target.closest('[data-branch]');
+      if (b) { selectedBranch = b.dataset.branch; renderHub(); return; }
+      const o = e.target.closest('[data-open]');
+      if (o) {
+        activeTrack = TRACKS.find(t => t.id === o.dataset.open);
+        answers = {}; checked = {}; seconds = activeTrack.durationMinutes * 60;
+        renderTrack(); startTimer(); window.scrollTo(0, 0); return;
+      }
+      const opt = e.target.closest('[data-opt]');
+      if (opt) { answers[opt.dataset.q] = opt.dataset.opt; renderTrack(); return; }
+      const chk = e.target.closest('[data-check]');
+      if (chk) { checked[chk.dataset.check] = true; renderTrack(); return; }
+      const shw = e.target.closest('[data-show]');
+      if (shw) { checked[shw.dataset.show] = true; renderTrack(); return; }
+    });
+    app.addEventListener('input', e => {
+      if (e.target.dataset.input) { answers[e.target.dataset.input] = e.target.value; }
+    });
+    window.addEventListener('load', renderHub);
   </script>
-  <script>
-document.addEventListener("DOMContentLoaded", () => {
-  document.querySelectorAll(".qcm-item").forEach((item) => {
-    const expected = item.getAttribute("data-correct");
-    const explanation = item.querySelector(".qcm-explication");
-    item.querySelectorAll('input[type="radio"]').forEach((radio) => {
-      radio.addEventListener("change", () => {
-        if (explanation) {
-          explanation.classList.remove("hidden");
-          if (window.MathJax && MathJax.typesetPromise) {
-            MathJax.typesetPromise([explanation]).catch(() => {});
-          }
-        }
-        item.querySelectorAll("label").forEach((lbl) => {
-          lbl.classList.remove("font-bold", "text-emerald-700", "text-rose-600");
-        });
-        const chosenLabel = radio.closest("label");
-        if (chosenLabel) {
-          if (radio.value === expected) {
-            chosenLabel.classList.add("font-bold", "text-emerald-700");
-          } else {
-            chosenLabel.classList.add("font-bold", "text-rose-600");
-          }
-        }
-      });
-    });
-  });
-});
-</script>
-  <script>
-document.addEventListener("DOMContentLoaded", () => {
-  const items = document.querySelectorAll(".qcm-item");
-
-  // Affichage immédiat d'une explication individuelle au clic sur un choix
-  items.forEach((item) => {
-    const expected = (item.getAttribute("data-correct") || "").trim().toLowerCase();
-    const explanation = item.querySelector(".qcm-explication");
-
-    item.querySelectorAll('input[type="radio"]').forEach((radio) => {
-      radio.addEventListener("change", () => {
-        if (explanation) {
-          explanation.classList.remove("hidden");
-        }
-        item.querySelectorAll("label").forEach((lbl) => {
-          lbl.classList.remove("font-bold", "text-emerald-700", "text-rose-600");
-        });
-        const chosenLabel = radio.closest("label");
-        if (chosenLabel) {
-          if (radio.value.trim().toLowerCase() === expected) {
-            chosenLabel.classList.add("font-bold", "text-emerald-700");
-          } else {
-            chosenLabel.classList.add("font-bold", "text-rose-600");
-          }
-        }
-        if (window.MathJax && MathJax.typesetPromise && explanation) {
-          MathJax.typesetPromise([explanation]).catch(() => {});
-        }
-      });
-    });
-  });
-
-  // Validation globale au clic sur le bouton de validation
-  const validateBtn =
-    document.getElementById("btn-valider-qcm") ||
-    Array.from(document.querySelectorAll("button")).find((b) =>
-      /valider/i.test(b.textContent || "")
-    );
-
-  if (validateBtn) {
-    validateBtn.addEventListener("click", (e) => {
-      e.preventDefault();
-      let score = 0;
-      let total = 0;
-
-      items.forEach((item) => {
-        const expected = (item.getAttribute("data-correct") || "").trim().toLowerCase();
-        if (!expected) return;
-        total += 1;
-
-        const checked = item.querySelector('input[type="radio"]:checked');
-        const explanation = item.querySelector(".qcm-explication");
-
-        item.querySelectorAll("label").forEach((lbl) => {
-          lbl.classList.remove("font-bold", "text-emerald-700", "text-rose-600");
-          const inp = lbl.querySelector('input[type="radio"]');
-          if (inp && inp.value.trim().toLowerCase() === expected) {
-            lbl.classList.add("font-bold", "text-emerald-700");
-          }
-        });
-
-        if (checked) {
-          if (checked.value.trim().toLowerCase() === expected) {
-            score += 1;
-          } else {
-            const badLbl = checked.closest("label");
-            if (badLbl) {
-              badLbl.classList.remove("text-emerald-700");
-              badLbl.classList.add("font-bold", "text-rose-600");
-            }
-          }
-        }
-
-        if (explanation) {
-          explanation.classList.remove("hidden");
-        }
-      });
-
-      let resultBox = document.getElementById("qcm-resultat-global");
-      if (!resultBox) {
-        resultBox = document.createElement("div");
-        resultBox.id = "qcm-resultat-global";
-        resultBox.className =
-          "mt-6 p-5 rounded-2xl bg-indigo-50 border border-indigo-200 text-indigo-950 font-semibold text-center";
-        validateBtn.parentElement.appendChild(resultBox);
-      }
-      resultBox.textContent = `Score obtenu : ${score} / ${total}`;
-
-      if (window.MathJax && MathJax.typesetPromise) {
-        MathJax.typesetPromise().catch(() => {});
-      }
-    });
-  }
-});
-</script>
 </body>
 </html>
