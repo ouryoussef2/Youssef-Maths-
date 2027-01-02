@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vidéos de cours — MathExcellence</title>
+  <style>
+    :root { --paper:#F7F6F2; --ink:#111827; --muted:#4B5563; --line:#E5E7EB; --cobalt:#1E3A8A; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--paper); color:var(--ink); line-height:1.5; }
+    header { background:#fff; border-bottom:1px solid var(--line); padding:18px 24px; }
+    .wrap { max-width:1120px; margin:0 auto; }
+    .nav { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+    .brand { font-size:1.25rem; font-weight:700; color:var(--cobalt); text-decoration:none; }
+    .links a { margin-left:16px; color:var(--muted); text-decoration:none; font-size:0.95rem; }
+    .links a:hover { color:var(--cobalt); }
+    main { padding:40px 24px 64px; }
+    h1 { font-size:clamp(1.75rem,3vw,2.5rem); margin:0 0 8px; }
+    .lead { color:var(--muted); max-width:64ch; margin:0 0 32px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:20px; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+    .frame-wrap { position:relative; aspect-ratio:16/9; background:#0F172A; }
+    .frame-wrap iframe, .frame-wrap video { position:absolute; inset:0; width:100%; height:100%; border:0; }
+    .body { padding:16px 18px; }
+    .meta { font-size:0.78rem; font-weight:600; color:var(--cobalt); margin-bottom:6px; }
+    .card h2 { font-size:1.1rem; margin:0 0 6px; }
+    .card p { font-size:0.9rem; color:var(--muted); margin:0; }
+    .empty { background:#fff; border:1px solid var(--line); border-radius:10px; padding:32px; text-align:center; color:var(--muted); }
+    footer { border-top:1px solid var(--line); padding:24px; color:var(--muted); font-size:0.85rem; text-align:center; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="./index.html">MathExcellence</a>
+      <nav class="links">
+        <a href="./index.html">Accueil</a>
+        <a href="./bibliotheque.html">Bibliothèque</a>
+        <a href="./devoirs.html">Devoirs</a>
+        <a href="./qcm.html">QCM</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>Vidéos de cours — Lycée</h1>
+    <p class="lead">Explications vidéo classées par chapitre pour réviser les cours de 1ère Bac Sciences Expérimentales et Technologies.</p>
+    <div class="grid">
+        <article class="card">
+          <div class="frame-wrap"><video src="https://ouryoussef2.github.io/Youssef-Maths-/derivation_1bac_video.mp4" controls playsinline preload="metadata"></video></div>
+          <div class="body">
+            <div class="meta">Dérivation d’une fonction numérique · Vidéo en ligne</div>
+            <h2>Cours vidéo — Dérivation (1ère Bac)</h2>
+            <p>Vidéo de cours hébergée directement sur votre dépôt GitHub (derivation_1bac_video.mp4).</p>
+          </div>
+        </article></div>
+  </main>
+  <footer>MathExcellence — Youssef-Maths- · Page statique compatible GitHub Pages</footer>
+</body>
+</html>
